@@ -1,1350 +1,1350 @@
-!DOCTYPE html
-html lang=de
-head
-  meta charset=UTF-8 
-  meta name=viewport content=width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no 
-  meta name=theme-color content=#0f172a 
-  meta name=apple-mobile-web-app-capable content=yes 
-  meta name=apple-mobile-web-app-status-bar-style content=black-translucent 
-  link
-    rel=manifest
-    href=dataapplicationmanifest+json,%7B%22name%22%3A%22Stundenzettel%20%E2%80%93%20Fa.%20Reizer%22%2C%22short_name%22%3A%22Reizer%20Std.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D
-  
-  titleStundenzettel – Fa. Reizertitle
-  style
-    root {
-      --bg #f1f5f9;
-      --surface #ffffff;
-      --surface-alt #f8fafc;
-      --border #cbd5e1;
-      --border-light #e2e8f0;
-      --text #0f172a;
-      --text-muted #475569;
-      --primary #1d4ed8;
-      --primary-soft #dbeafe;
-      --success #15803d;
-      --success-soft #dcfce7;
-      --warning #b45309;
-      --warning-soft #fef3c7;
-      --danger #b91c1c;
-      --danger-soft #fee2e2;
-      --shadow-sm 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md 0 4px 12px rgba(15, 23, 42, 0.1);
-      --radius 14px;
-      --radius-sm 10px;
-      --font -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22Stundenzettel%20%E2%80%93%20Fa.%20Reizer%22%2C%22short_name%22%3A%22Reizer%20Std.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D"
+  />
+  <title>Stundenzettel – Fa. Reizer</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    @media (prefers-color-scheme dark) {
-      rootnot([data-theme=light]) {
-        --bg #0b1120;
-        --surface #1e293b;
-        --surface-alt #0f172a;
-        --border #334155;
-        --border-light #273549;
-        --text #f8fafc;
-        --text-muted #94a3b8;
-        --primary #3b82f6;
-        --primary-soft #1e3a8a;
-        --success #22c55e;
-        --success-soft #14532d;
-        --warning #f59e0b;
-        --warning-soft #451a03;
-        --danger #ef4444;
-        --danger-soft #450a0a;
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #1e293b;
+        --surface-alt: #0f172a;
+        --border: #334155;
+        --border-light: #273549;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-soft: #1e3a8a;
+        --success: #22c55e;
+        --success-soft: #14532d;
+        --warning: #f59e0b;
+        --warning-soft: #451a03;
+        --danger: #ef4444;
+        --danger-soft: #450a0a;
       }
     }
 
-    [data-theme=dark] {
-      --bg #0b1120;
-      --surface #1e293b;
-      --surface-alt #0f172a;
-      --border #334155;
-      --border-light #273549;
-      --text #f8fafc;
-      --text-muted #94a3b8;
-      --primary #3b82f6;
-      --primary-soft #1e3a8a;
-      --success #22c55e;
-      --success-soft #14532d;
-      --warning #f59e0b;
-      --warning-soft #451a03;
-      --danger #ef4444;
-      --danger-soft #450a0a;
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --border: #334155;
+      --border-light: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: #1e3a8a;
+      --success: #22c55e;
+      --success-soft: #14532d;
+      --warning: #f59e0b;
+      --warning-soft: #451a03;
+      --danger: #ef4444;
+      --danger-soft: #450a0a;
     }
 
-     {
-      box-sizing border-box;
-      -webkit-tap-highlight-color transparent;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      margin 0;
-      font-family var(--font);
-      background-color var(--bg);
-      color var(--text);
-      line-height 1.45;
-      padding-bottom 48px;
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
     }
 
     .app-container {
-      max-width 760px;
-      margin 0 auto;
-      padding 12px;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px;
     }
 
     .app-header {
-      background linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color #ffffff;
-      border-radius var(--radius);
-      padding 16px;
-      margin-bottom 14px;
-      box-shadow var(--shadow-md);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
     }
 
     .header-top {
-      display flex;
-      justify-content space-between;
-      align-items center;
-      gap 10px;
-      margin-bottom 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .brand {
-      display flex;
-      align-items center;
-      gap 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .brand-logo-wrap {
-      background #ffffff;
-      border-radius 10px;
-      padding 5px 10px;
-      display flex;
-      align-items center;
-      justify-content center;
-      min-height 40px;
-      flex-shrink 0;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      flex-shrink: 0;
     }
 
     .brand-logo {
-      height 26px;
-      width auto;
-      display block;
-      object-fit contain;
+      height: 26px;
+      width: auto;
+      display: block;
+      object-fit: contain;
     }
 
     .brand-logo-fallback {
-      font-weight 800;
-      font-size 0.95rem;
-      color #0f172a;
-      letter-spacing 0.05em;
-      display none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0f172a;
+      letter-spacing: 0.05em;
+      display: none;
     }
 
     .brand-title {
-      font-size 1.25rem;
-      font-weight 700;
-      margin 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
     }
 
     .brand-sub {
-      font-size 0.78rem;
-      color #94a3b8;
-      margin 0;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin: 0;
     }
 
     .header-actions {
-      display flex;
-      gap 8px;
+      display: flex;
+      gap: 8px;
     }
 
     .icon-btn {
-      background rgba(255, 255, 255, 0.12);
-      border 1px solid rgba(255, 255, 255, 0.15);
-      color #ffffff;
-      border-radius 10px;
-      width 40px;
-      height 40px;
-      display flex;
-      align-items center;
-      justify-content center;
-      cursor pointer;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
     .month-bar {
-      display flex;
-      align-items center;
-      justify-content space-between;
-      background rgba(255, 255, 255, 0.08);
-      border-radius 10px;
-      padding 6px;
-      margin-bottom 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 6px;
+      margin-bottom: 12px;
     }
 
     .month-nav-btn {
-      background rgba(255, 255, 255, 0.12);
-      border none;
-      color #fff;
-      width 38px;
-      height 36px;
-      border-radius 8px;
-      font-size 1.2rem;
-      font-weight 700;
-      cursor pointer;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 38px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .month-label {
-      font-size 1.05rem;
-      font-weight 600;
+      font-size: 1.05rem;
+      font-weight: 600;
     }
 
     .kpi-row {
-      display grid;
-      grid-template-columns repeat(4, 1fr);
-      gap 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
     }
 
-    @media (max-width 520px) {
+    @media (max-width: 520px) {
       .kpi-row {
-        grid-template-columns repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     .kpi-box {
-      background rgba(255, 255, 255, 0.07);
-      border-radius 10px;
-      padding 8px 6px;
-      text-align center;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
     }
 
     .kpi-value {
-      font-size 1.04rem;
-      font-weight 700;
-      color #38bdf8;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #38bdf8;
     }
 
     .kpi-label {
-      font-size 0.68rem;
-      color #cbd5e1;
-      text-transform uppercase;
-      letter-spacing 0.03em;
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .action-bar {
-      display grid;
-      grid-template-columns repeat(3, 1fr);
-      gap 8px;
-      margin-bottom 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .btn-action {
-      background var(--surface);
-      color var(--text);
-      border 1px solid var(--border-light);
-      border-radius var(--radius-sm);
-      padding 10px 8px;
-      font-size 0.85rem;
-      font-weight 600;
-      display flex;
-      flex-direction column;
-      align-items center;
-      justify-content center;
-      gap 5px;
-      cursor pointer;
-      box-shadow var(--shadow-sm);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
     }
 
     .btn-action svg {
-      width 20px;
-      height 20px;
-      color var(--primary);
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
     }
 
     .card {
-      background var(--surface);
-      border 1px solid var(--border-light);
-      border-radius var(--radius);
-      padding 16px;
-      margin-bottom 14px;
-      box-shadow var(--shadow-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
     }
 
     .tabs {
-      display grid;
-      grid-template-columns 1fr 1fr;
-      background var(--surface-alt);
-      border 1px solid var(--border-light);
-      border-radius 12px;
-      padding 4px;
-      margin-bottom 16px;
-      gap 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+      gap: 4px;
     }
 
     .tab-btn {
-      border none;
-      background transparent;
-      color var(--text-muted);
-      font-size 0.92rem;
-      font-weight 600;
-      padding 10px 8px;
-      border-radius 9px;
-      cursor pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 9px;
+      cursor: pointer;
     }
 
     .tab-btn.active {
-      background var(--primary);
-      color #ffffff;
+      background: var(--primary);
+      color: #ffffff;
     }
 
-    .tab-panel { display none; }
-    .tab-panel.active { display block; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     .timer-box {
-      text-align center;
-      padding 10px 0 6px;
+      text-align: center;
+      padding: 10px 0 6px;
     }
 
     .timer-status {
-      display inline-flex;
-      align-items center;
-      gap 6px;
-      font-size 0.85rem;
-      font-weight 600;
-      padding 5px 12px;
-      border-radius 999px;
-      background var(--surface-alt);
-      color var(--text-muted);
-      margin-bottom 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    .timer-status.running { background var(--success-soft); color var(--success); }
-    .timer-status.paused { background var(--warning-soft); color var(--warning); }
+    .timer-status.running { background: var(--success-soft); color: var(--success); }
+    .timer-status.paused { background: var(--warning-soft); color: var(--warning); }
 
     .status-dot {
-      width 9px;
-      height 9px;
-      border-radius 50%;
-      background currentColor;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
     }
 
     .timer-display {
-      font-size 2.5rem;
-      font-weight 800;
-      font-variant-numeric tabular-nums;
-      margin 6px 0 8px;
-      color var(--text);
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 8px;
+      color: var(--text);
     }
 
     .timer-meta {
-      font-size 0.85rem;
-      color var(--text-muted);
-      margin-bottom 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
     }
 
     .timer-controls {
-      display flex;
-      gap 10px;
-      justify-content center;
-      flex-wrap wrap;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     .btn {
-      border none;
-      border-radius var(--radius-sm);
-      font-size 0.96rem;
-      font-weight 700;
-      padding 13px 18px;
-      cursor pointer;
-      display inline-flex;
-      align-items center;
-      justify-content center;
-      gap 8px;
-      min-height 48px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 13px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
     }
 
-    .btn-block { width 100%; }
-    .btn-primary { background var(--primary); color #ffffff; }
-    .btn-success { background var(--success); color #ffffff; }
-    .btn-warning { background var(--warning); color #ffffff; }
-    .btn-danger { background var(--danger); color #ffffff; }
-    .btn-outline { background transparent; color var(--text); border 1px solid var(--border); }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-warning { background: var(--warning); color: #ffffff; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
     .form-grid {
-      display grid;
-      grid-template-columns 1fr 1fr;
-      gap 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .form-group {
-      display flex;
-      flex-direction column;
-      gap 5px;
-      margin-bottom 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
     }
 
-    .form-grid .form-group { margin-bottom 0; }
-    .form-group.full { grid-column 1  -1; }
+    .form-grid .form-group { margin-bottom: 0; }
+    .form-group.full { grid-column: 1 / -1; }
 
     label {
-      font-size 0.84rem;
-      font-weight 600;
-      color var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     input, textarea, select {
-      width 100%;
-      font-family inherit;
-      font-size 1rem;
-      padding 11px 12px;
-      border 1px solid var(--border);
-      border-radius var(--radius-sm);
-      background var(--surface-alt);
-      color var(--text);
-      min-height 44px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+      min-height: 44px;
     }
 
-    inputfocus, textareafocus, selectfocus {
-      outline none;
-      border-color var(--primary);
-      box-shadow 0 0 0 3px var(--primary-soft);
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    textarea { resize vertical; min-height 68px; }
+    textarea { resize: vertical; min-height: 68px; }
 
     .calc-preview {
-      background var(--primary-soft);
-      color var(--text);
-      border-radius var(--radius-sm);
-      padding 12px 14px;
-      margin 14px 0;
-      display flex;
-      flex-direction column;
-      gap 5px;
-      font-weight 600;
-      font-size 0.92rem;
+      background: var(--primary-soft);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-weight: 600;
+      font-size: 0.92rem;
     }
 
     .calc-row {
-      display flex;
-      justify-content space-between;
-      align-items center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .calc-row.highlight {
-      border-top 1px solid rgba(59, 130, 246, 0.25);
-      padding-top 5px;
-      font-size 1rem;
-      font-weight 800;
+      border-top: 1px solid rgba(59, 130, 246, 0.25);
+      padding-top: 5px;
+      font-size: 1rem;
+      font-weight: 800;
     }
 
     .calc-sub {
-      font-size 0.84rem;
-      color var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
     .emp-picker-row {
-      display flex;
-      gap 8px;
-      align-items stretch;
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
     }
 
-    .emp-picker-row select { flex 1; }
+    .emp-picker-row select { flex: 1; }
 
     .emp-count-badge {
-      display inline-flex;
-      align-items center;
-      gap 6px;
-      background var(--primary-soft);
-      color var(--primary);
-      font-size 0.82rem;
-      font-weight 700;
-      padding 4px 10px;
-      border-radius 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    [data-theme=dark] .emp-count-badge { color #93c5fd; }
+    [data-theme="dark"] .emp-count-badge { color: #93c5fd; }
 
     .emp-chips {
-      display flex;
-      flex-wrap wrap;
-      gap 8px;
-      margin-top 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
     }
 
     .emp-chip {
-      display inline-flex;
-      align-items center;
-      gap 6px;
-      background var(--surface);
-      border 1px solid var(--border);
-      color var(--text);
-      border-radius 999px;
-      padding 6px 12px;
-      font-size 0.88rem;
-      font-weight 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     .emp-chip-remove {
-      background none;
-      border none;
-      color var(--danger);
-      font-size 1rem;
-      font-weight 800;
-      line-height 1;
-      padding 0 2px;
-      cursor pointer;
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
     }
 
     .checkbox-card {
-      display flex;
-      align-items center;
-      gap 12px;
-      background var(--surface-alt);
-      border 1.5px solid var(--border);
-      border-radius var(--radius-sm);
-      padding 13px 14px;
-      cursor pointer;
-      user-select none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      cursor: pointer;
+      user-select: none;
     }
 
     .checkbox-card.checked {
-      border-color var(--warning);
-      background var(--warning-soft);
+      border-color: var(--warning);
+      background: var(--warning-soft);
     }
 
-    .checkbox-card input[type=checkbox] {
-      width 24px;
-      height 24px;
-      min-height 24px;
-      margin 0;
-      accent-color var(--warning);
-      flex-shrink 0;
-      cursor pointer;
+    .checkbox-card input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-height: 24px;
+      margin: 0;
+      accent-color: var(--warning);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
     .checkbox-card-text {
-      font-size 0.96rem;
-      font-weight 700;
-      color var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .choice-grid {
-      display grid;
-      grid-template-columns 1fr 1fr;
-      gap 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .choice-card {
-      display flex;
-      align-items center;
-      gap 10px;
-      background var(--surface-alt);
-      border 1.5px solid var(--border);
-      border-radius var(--radius-sm);
-      padding 12px 14px;
-      cursor pointer;
-      user-select none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
     }
 
     .choice-card.checked-yes {
-      border-color var(--warning);
-      background var(--warning-soft);
+      border-color: var(--warning);
+      background: var(--warning-soft);
     }
 
     .choice-card.checked-no {
-      border-color var(--primary);
-      background var(--primary-soft);
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
-    .choice-card input[type=radio] {
-      width 22px;
-      height 22px;
-      min-height 22px;
-      margin 0;
-      accent-color var(--primary);
-      flex-shrink 0;
-      cursor pointer;
+    .choice-card input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      margin: 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
     .field-invalid {
-      border-color var(--danger) !important;
-      box-shadow 0 0 0 3px var(--danger-soft) !important;
+      border-color: var(--danger) !important;
+      box-shadow: 0 0 0 3px var(--danger-soft) !important;
     }
 
     .sig-box {
-      background var(--surface-alt);
-      border 1.5px solid var(--border);
-      border-radius var(--radius-sm);
-      padding 10px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
     }
 
     .sig-canvas {
-      width 100%;
-      height 150px;
-      display block;
-      background #ffffff;
-      border 1px dashed var(--border);
-      border-radius 8px;
-      touch-action none;
-      cursor crosshair;
+      width: 100%;
+      height: 150px;
+      display: block;
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      touch-action: none;
+      cursor: crosshair;
     }
 
     .sig-toolbar {
-      display flex;
-      justify-content space-between;
-      align-items center;
-      gap 8px;
-      margin-top 8px;
-      font-size 0.8rem;
-      color var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     .sig-preview-img {
-      max-height 54px;
-      max-width 180px;
-      background #ffffff;
-      border 1px solid var(--border);
-      border-radius 6px;
-      padding 2px 6px;
-      display block;
-      margin-top 6px;
+      max-height: 54px;
+      max-width: 180px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      display: block;
+      margin-top: 6px;
     }
 
     .edit-banner {
-      display none;
-      background var(--warning-soft);
-      color var(--warning);
-      border 1px solid var(--warning);
-      border-radius var(--radius-sm);
-      padding 9px 12px;
-      font-size 0.88rem;
-      font-weight 600;
-      margin-bottom 12px;
-      align-items center;
-      justify-content space-between;
+      display: none;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .edit-banner.active { display flex; }
+    .edit-banner.active { display: flex; }
 
     .section-header {
-      display flex;
-      justify-content space-between;
-      align-items center;
-      margin-bottom 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
-    .section-title { font-size 1.05rem; font-weight 700; margin 0; }
-    .entry-list { display flex; flex-direction column; gap 10px; }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .entry-list { display: flex; flex-direction: column; gap: 10px; }
 
     .entry-card {
-      background var(--surface-alt);
-      border 1px solid var(--border-light);
-      border-left 4px solid var(--primary);
-      border-radius var(--radius-sm);
-      padding 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px;
     }
 
     .entry-top {
-      display flex;
-      justify-content space-between;
-      align-items flex-start;
-      gap 8px;
-      margin-bottom 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .entry-date {
-      font-size 0.82rem;
-      font-weight 700;
-      color var(--text-muted);
-      text-transform uppercase;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
 
     .entry-file-no {
-      display inline-block;
-      background var(--surface);
-      border 1px solid var(--border);
-      border-radius 6px;
-      padding 1px 6px;
-      font-size 0.76rem;
-      font-weight 700;
-      color var(--text);
-      margin-left 6px;
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-left: 6px;
     }
 
     .entry-hours {
-      font-size 1.05rem;
-      font-weight 800;
-      color var(--primary);
-      white-space nowrap;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
     }
 
-    .entry-project { font-size 1rem; font-weight 700; margin-bottom 4px; }
+    .entry-project { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
 
     .entry-meta {
-      font-size 0.84rem;
-      color var(--text-muted);
-      display flex;
-      flex-wrap wrap;
-      gap 6px 14px;
-      margin-bottom 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-bottom: 6px;
     }
 
     .entry-badge-row {
-      display flex;
-      flex-wrap wrap;
-      gap 6px;
-      margin 6px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0;
     }
 
     .badge-emp {
-      display inline-flex;
-      align-items center;
-      gap 5px;
-      background var(--primary-soft);
-      color var(--primary);
-      font-size 0.8rem;
-      font-weight 700;
-      padding 3px 9px;
-      border-radius 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
     }
 
     .badge-disposal {
-      display inline-flex;
-      align-items center;
-      gap 5px;
-      background var(--warning-soft);
-      color var(--warning);
-      border 1px solid var(--warning);
-      font-size 0.8rem;
-      font-weight 700;
-      padding 3px 9px;
-      border-radius 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
     }
 
-    [data-theme=dark] .badge-emp { color #93c5fd; }
+    [data-theme="dark"] .badge-emp { color: #93c5fd; }
 
-    .entry-notes { font-size 0.9rem; margin 6px 0; white-space pre-wrap; }
+    .entry-notes { font-size: 0.9rem; margin: 6px 0; white-space: pre-wrap; }
 
     .entry-material {
-      font-size 0.83rem;
-      color var(--text-muted);
-      background var(--surface);
-      border-radius 6px;
-      padding 6px 8px;
-      margin-top 6px;
-      border 1px dashed var(--border);
-      white-space pre-wrap;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      border: 1px dashed var(--border);
+      white-space: pre-wrap;
     }
 
     .entry-actions {
-      display flex;
-      justify-content flex-end;
-      gap 8px;
-      margin-top 10px;
-      padding-top 8px;
-      border-top 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
     }
 
     .btn-sm {
-      padding 6px 12px;
-      font-size 0.82rem;
-      font-weight 600;
-      border-radius 8px;
-      border 1px solid var(--border);
-      background var(--surface);
-      color var(--text);
-      cursor pointer;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
     }
 
     .btn-sm.danger {
-      color var(--danger);
-      border-color var(--danger-soft);
-      background var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-soft);
+      background: var(--danger-soft);
     }
 
     .empty-state {
-      text-align center;
-      padding 28px 12px;
-      color var(--text-muted);
-      font-size 0.94rem;
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
     }
 
     .modal-backdrop {
-      display none;
-      position fixed;
-      inset 0;
-      background rgba(15, 23, 42, 0.6);
-      z-index 100;
-      align-items center;
-      justify-content center;
-      padding 16px;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .modal-backdrop.open { display flex; }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
-      background var(--surface);
-      color var(--text);
-      border-radius var(--radius);
-      padding 20px;
-      width 100%;
-      max-width 440px;
-      box-shadow 0 20px 40px rgba(0, 0, 0, 0.3);
-      max-height 90vh;
-      overflow-y auto;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-header {
-      display flex;
-      justify-content space-between;
-      align-items center;
-      margin-bottom 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
-    .modal-title { font-size 1.15rem; font-weight 700; margin 0; }
+    .modal-title { font-size: 1.15rem; font-weight: 700; margin: 0; }
 
     .toast {
-      position fixed;
-      bottom 20px;
-      left 50%;
-      transform translateX(-50%) translateY(80px);
-      background #0f172a;
-      color #ffffff;
-      padding 10px 18px;
-      border-radius 999px;
-      font-size 0.9rem;
-      font-weight 600;
-      box-shadow 0 8px 24px rgba(0, 0, 0, 0.25);
-      z-index 200;
-      opacity 0;
-      transition all 0.25s ease;
-      pointer-events none;
-      white-space nowrap;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
     }
 
-    .toast.show { transform translateX(-50%) translateY(0); opacity 1; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    .print-sheet { display none; }
+    .print-sheet { display: none; }
 
     @media print {
-      @page { size A4 landscape; margin 10mm; }
-      body { background #ffffff !important; color #000000 !important; padding 0 !important; font-size 9pt; }
-      .app-container, .modal-backdrop, .toast { display none !important; }
-      .print-sheet { display block !important; width 100%; color #000000; }
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; font-size: 9pt; }
+      .app-container, .modal-backdrop, .toast { display: none !important; }
+      .print-sheet { display: block !important; width: 100%; color: #000000; }
 
       .print-header {
-        display flex;
-        justify-content space-between;
-        align-items flex-start;
-        border-bottom 2px solid #000;
-        padding-bottom 8px;
-        margin-bottom 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
       }
 
-      .print-title { font-size 16pt; font-weight 800; margin 0 0 3px 0; }
-      .print-logo-wrap { text-align right; }
-      .print-logo { height 34px; width auto; display inline-block; }
-      .print-logo-fallback { font-size 15pt; font-weight 800; letter-spacing 0.05em; color #000; display none; }
-      .print-disposal-note { font-weight 700; font-size 7.8pt; }
+      .print-title { font-size: 16pt; font-weight: 800; margin: 0 0 3px 0; }
+      .print-logo-wrap { text-align: right; }
+      .print-logo { height: 34px; width: auto; display: inline-block; }
+      .print-logo-fallback { font-size: 15pt; font-weight: 800; letter-spacing: 0.05em; color: #000; display: none; }
+      .print-disposal-note { font-weight: 700; font-size: 7.8pt; }
 
-      .print-meta-table { width 100%; border-collapse collapse; margin-bottom 10px; }
-      .print-meta-table td { padding 4px 8px; border 1px solid #333; font-size 9.2pt; }
+      .print-meta-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+      .print-meta-table td { padding: 4px 8px; border: 1px solid #333; font-size: 9.2pt; }
 
-      .print-table { width 100%; border-collapse collapse; margin-bottom 16px; font-size 8.2pt; }
-      .print-table th, .print-table td { border 1px solid #333; padding 4px 5px; text-align left; vertical-align top; }
-      .print-table th { background-color #e5e7eb !important; -webkit-print-color-adjust exact; print-color-adjust exact; font-weight 700; }
-      .print-table td.num, .print-table th.num { text-align right; white-space nowrap; }
-      .print-table tfoot td { font-weight 700; background-color #f3f4f6 !important; -webkit-print-color-adjust exact; print-color-adjust exact; }
+      .print-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 8.2pt; }
+      .print-table th, .print-table td { border: 1px solid #333; padding: 4px 5px; text-align: left; vertical-align: top; }
+      .print-table th { background-color: #e5e7eb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-weight: 700; }
+      .print-table td.num, .print-table th.num { text-align: right; white-space: nowrap; }
+      .print-table tfoot td { font-weight: 700; background-color: #f3f4f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-      .print-signatures { display grid; grid-template-columns 1fr 1fr; gap 40px; margin-top 28px; page-break-inside avoid; }
-      .sig-line { border-top 1px solid #000; padding-top 4px; font-size 8.8pt; }
-      .print-sig-img { max-height 56px; max-width 220px; display block; margin-bottom 4px; }
-      .print-sig-meta { font-size 8pt; color #222; margin-bottom 4px; }
+      .print-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; page-break-inside: avoid; }
+      .sig-line { border-top: 1px solid #000; padding-top: 4px; font-size: 8.8pt; }
+      .print-sig-img { max-height: 56px; max-width: 220px; display: block; margin-bottom: 4px; }
+      .print-sig-meta { font-size: 8pt; color: #222; margin-bottom: 4px; }
     }
-  style
-head
-body
-  div class=app-container
-    !-- Kopfzeile --
-    header class=app-header
-      div class=header-top
-        div class=brand
-          div class=brand-logo-wrap
-            img
-              src=httpsreizer.dewp-contentthemesreizerassets79c25e107ed3d72a228d7b2af0753d5c.svg
-              alt=REIZER
-              class=brand-logo
-              onerror=this.style.display='none';this.nextElementSibling.style.display='inline-block';
-            
-            span class=brand-logo-fallbackREIZERspan
-          div
-          div
-            h1 class=brand-titleStundenzettelh1
-            p class=brand-sub id=headerEmployeeFa. Reizer • 0,25-Std.-Taktp
-          div
-        div
-        div class=header-actions
-          button class=icon-btn id=btnThemeToggle title=HellDunkel umschalten aria-label=Farbschema umschalten
-            svg width=20 height=20 viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
-              path d=M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79zpath
-            svg
-          button
-          button class=icon-btn id=btnOpenSettings title=Einstellungen aria-label=Einstellungen öffnen
-            svg width=20 height=20 viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
-              circle cx=12 cy=12 r=3circle
-              path d=M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zpath
-            svg
-          button
-        div
-      div
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Kopfzeile -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo-wrap">
+            <img
+              src="https://reizer.de/wp-content/themes/reizer/assets/79c25e107ed3d72a228d7b2af0753d5c.svg"
+              alt="REIZER"
+              class="brand-logo"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"
+            />
+            <span class="brand-logo-fallback">REIZER</span>
+          </div>
+          <div>
+            <h1 class="brand-title">Stundenzettel</h1>
+            <p class="brand-sub" id="headerEmployee">Fa. Reizer • 0,25-Std.-Takt</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="btnThemeToggle" title="Hell/Dunkel umschalten" aria-label="Farbschema umschalten">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnOpenSettings" title="Einstellungen" aria-label="Einstellungen öffnen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-      div class=month-bar
-        button class=month-nav-btn id=btnPrevMonth aria-label=Vorheriger Monat‹button
-        div class=month-label id=currentMonthLabelDezember 2026div
-        button class=month-nav-btn id=btnNextMonth aria-label=Nächster Monat›button
-      div
+      <div class="month-bar">
+        <button class="month-nav-btn" id="btnPrevMonth" aria-label="Vorheriger Monat">‹</button>
+        <div class="month-label" id="currentMonthLabel">Dezember 2026</div>
+        <button class="month-nav-btn" id="btnNextMonth" aria-label="Nächster Monat">›</button>
+      </div>
 
-      div class=kpi-row
-        div class=kpi-box
-          div class=kpi-value id=kpiEntryCount0div
-          div class=kpi-labelEinträgediv
-        div
-        div class=kpi-box
-          div class=kpi-value id=kpiNetHours0,00 Std.div
-          div class=kpi-labelArbeit Nettodiv
-        div
-        div class=kpi-box
-          div class=kpi-value id=kpiTravelHours0,00 Std.div
-          div class=kpi-labelAn-Abfahrtdiv
-        div
-        div class=kpi-box
-          div class=kpi-value id=kpiTotalHours0,00 Std.div
-          div class=kpi-labelGesamt Std.div
-        div
-      div
-    header
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiEntryCount">0</div>
+          <div class="kpi-label">Einträge</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiNetHours">0,00 Std.</div>
+          <div class="kpi-label">Arbeit Netto</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiTravelHours">0,00 Std.</div>
+          <div class="kpi-label">An-/Abfahrt</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" id="kpiTotalHours">0,00 Std.</div>
+          <div class="kpi-label">Gesamt Std.</div>
+        </div>
+      </div>
+    </header>
 
-    !-- Export-Aktionsleiste --
-    section class=action-bar aria-label=Export und Sicherung
-      button class=btn-action id=btnPrintPdf
-        svg viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
-          polyline points=6 9 6 2 18 2 18 9polyline
-          path d=M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2path
-          rect x=6 y=14 width=12 height=8rect
-        svg
-        PDF  Drucken
-      button
-      button class=btn-action id=btnExportCsv
-        svg viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
-          path d=M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4path
-          polyline points=7 10 12 15 17 10polyline
-          line x1=12 y1=15 x2=12 y2=3line
-        svg
-        CSV  Excel
-      button
-      button class=btn-action id=btnOpenBackup
-        svg viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
-          path d=M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zpath
-          polyline points=17 21 17 13 7 13 7 21polyline
-          polyline points=7 3 7 8 15 8polyline
-        svg
+    <!-- Export-Aktionsleiste -->
+    <section class="action-bar" aria-label="Export und Sicherung">
+      <button class="btn-action" id="btnPrintPdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        PDF / Drucken
+      </button>
+      <button class="btn-action" id="btnExportCsv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        CSV / Excel
+      </button>
+      <button class="btn-action" id="btnOpenBackup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
         JSON Backup
-      button
-    section
+      </button>
+    </section>
 
-    !-- Schnellerfassung --
-    section class=card
-      div class=tabs role=tablist
-        button class=tab-btn active id=tabBtnManual role=tab aria-selected=trueManuellbutton
-        button class=tab-btn id=tabBtnTimer role=tab aria-selected=falseStechuhr (0,25 Std.)button
-      div
+    <!-- Schnellerfassung -->
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tabBtnManual" role="tab" aria-selected="true">Manuell</button>
+        <button class="tab-btn" id="tabBtnTimer" role="tab" aria-selected="false">Stechuhr (0,25 Std.)</button>
+      </div>
 
-      !-- Tab Live-Timer --
-      div class=tab-panel id=panelTimer
-        div class=timer-box
-          div class=timer-status id=timerStatus
-            span class=status-dotspan
-            span id=timerStatusTextBereitspan
-          div
-          div class=timer-display id=timerDisplay0,00 Std.div
-          div class=timer-meta id=timerMetaRundet live und beim Stoppen automatisch auf 0,25 Std.div
-          div class=timer-controls
-            button class=btn btn-success id=btnTimerStart▶ Startenbutton
-            button class=btn btn-warning id=btnTimerPause style=displaynone;⏸ Pausebutton
-            button class=btn btn-danger id=btnTimerStop style=displaynone;⏹ Stopp &amp; übernehmenbutton
-            button class=btn btn-outline id=btnTimerReset style=displaynone;Verwerfenbutton
-          div
-        div
-      div
+      <!-- Tab: Live-Timer -->
+      <div class="tab-panel" id="panelTimer">
+        <div class="timer-box">
+          <div class="timer-status" id="timerStatus">
+            <span class="status-dot"></span>
+            <span id="timerStatusText">Bereit</span>
+          </div>
+          <div class="timer-display" id="timerDisplay">0,00 Std.</div>
+          <div class="timer-meta" id="timerMeta">Rundet live und beim Stoppen automatisch auf 0,25 Std.</div>
+          <div class="timer-controls">
+            <button class="btn btn-success" id="btnTimerStart">▶ Starten</button>
+            <button class="btn btn-warning" id="btnTimerPause" style="display:none;">⏸ Pause</button>
+            <button class="btn btn-danger" id="btnTimerStop" style="display:none;">⏹ Stopp &amp; übernehmen</button>
+            <button class="btn btn-outline" id="btnTimerReset" style="display:none;">Verwerfen</button>
+          </div>
+        </div>
+      </div>
 
-      !-- Tab Manuelle Eingabe --
-      div class=tab-panel active id=panelManual
-        div class=edit-banner id=editBanner
-          spanEintrag wird bearbeitetspan
-          button type=button class=btn-sm id=btnCancelEditAbbrechenbutton
-        div
+      <!-- Tab: Manuelle Eingabe -->
+      <div class="tab-panel active" id="panelManual">
+        <div class="edit-banner" id="editBanner">
+          <span>Eintrag wird bearbeitet</span>
+          <button type="button" class="btn-sm" id="btnCancelEdit">Abbrechen</button>
+        </div>
 
-        form id=entryForm
-          div class=form-grid
-            div class=form-group
-              label for=inputDateDatumlabel
-              input type=date id=inputDate required 
-            div
-            div class=form-group
-              label for=inputProjectFileNoProjektakten-Nummer label
-              input type=text id=inputProjectFileNo placeholder=z. B. PA-2026-041 required 
-            div
-            div class=form-group full
-              label for=inputProjectBaustelle  Kunde  Kommission label
-              input type=text id=inputProject list=projectSuggestions placeholder=z. B. BV Müller – Geländermontage required 
-              datalist id=projectSuggestionsdatalist
-            div
-            div class=form-group full
-              label for=inputInvoiceRecipientRechnungsempfänger label
-              input type=text id=inputInvoiceRecipient placeholder=z. B. Müller Bau GmbH, Musterstr. 12, 49143 Bissendorf required 
-            div
-            div class=form-group
-              label for=inputStartVon (15-Min.-Takt)label
-              input type=time id=inputStart value=0700 step=900 required 
-            div
-            div class=form-group
-              label for=inputEndBis (15-Min.-Takt)label
-              input type=time id=inputEnd value=1600 step=900 required 
-            div
-            div class=form-group
-              label for=inputPausePause (0,25 Std.)label
-              select id=inputPause required
-                option value=00,00 Std.option
-                option value=0.250,25 Std.option
-                option value=0.5 selected0,50 Std.option
-                option value=0.750,75 Std.option
-                option value=11,00 Std.option
-                option value=1.251,25 Std.option
-                option value=1.51,50 Std.option
-                option value=22,00 Std.option
-              select
-            div
-            div class=form-group
-              label for=inputTravelAn-Abfahrt (0,25 Std.)label
-              select id=inputTravel required
-                option value=0 selected0,00 Std.option
-                option value=0.250,25 Std.option
-                option value=0.50,50 Std.option
-                option value=0.750,75 Std.option
-                option value=11,00 Std.option
-                option value=1.251,25 Std.option
-                option value=1.51,50 Std.option
-                option value=1.751,75 Std.option
-                option value=22,00 Std.option
-                option value=2.52,50 Std.option
-                option value=33,00 Std.option
-                option value=44,00 Std.option
-              select
-            div
+        <form id="entryForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inputDate">Datum</label>
+              <input type="date" id="inputDate" required />
+            </div>
+            <div class="form-group">
+              <label for="inputProjectFileNo">Projektakten-Nummer *</label>
+              <input type="text" id="inputProjectFileNo" placeholder="z. B. PA-2026-041" required />
+            </div>
+            <div class="form-group full">
+              <label for="inputProject">Baustelle / Kunde / Kommission *</label>
+              <input type="text" id="inputProject" list="projectSuggestions" placeholder="z. B. BV Müller – Geländermontage" required />
+              <datalist id="projectSuggestions"></datalist>
+            </div>
+            <div class="form-group full">
+              <label for="inputInvoiceRecipient">Rechnungsempfänger *</label>
+              <input type="text" id="inputInvoiceRecipient" placeholder="z. B. Müller Bau GmbH, Musterstr. 12, 49143 Bissendorf" required />
+            </div>
+            <div class="form-group">
+              <label for="inputStart">Von (15-Min.-Takt)</label>
+              <input type="time" id="inputStart" value="07:00" step="900" required />
+            </div>
+            <div class="form-group">
+              <label for="inputEnd">Bis (15-Min.-Takt)</label>
+              <input type="time" id="inputEnd" value="16:00" step="900" required />
+            </div>
+            <div class="form-group">
+              <label for="inputPause">Pause (0,25 Std.)</label>
+              <select id="inputPause" required>
+                <option value="0">0,00 Std.</option>
+                <option value="0.25">0,25 Std.</option>
+                <option value="0.5" selected>0,50 Std.</option>
+                <option value="0.75">0,75 Std.</option>
+                <option value="1">1,00 Std.</option>
+                <option value="1.25">1,25 Std.</option>
+                <option value="1.5">1,50 Std.</option>
+                <option value="2">2,00 Std.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inputTravel">An-/Abfahrt (0,25 Std.)</label>
+              <select id="inputTravel" required>
+                <option value="0" selected>0,00 Std.</option>
+                <option value="0.25">0,25 Std.</option>
+                <option value="0.5">0,50 Std.</option>
+                <option value="0.75">0,75 Std.</option>
+                <option value="1">1,00 Std.</option>
+                <option value="1.25">1,25 Std.</option>
+                <option value="1.5">1,50 Std.</option>
+                <option value="1.75">1,75 Std.</option>
+                <option value="2">2,00 Std.</option>
+                <option value="2.5">2,50 Std.</option>
+                <option value="3">3,00 Std.</option>
+                <option value="4">4,00 Std.</option>
+              </select>
+            </div>
 
-            div class=form-group full
-              label style=displayflex;align-itemscenter;justify-contentspace-between;
-                spanBeteiligte Mitarbeiter (Geselle &amp; Helfer) span
-                span class=emp-count-badge id=empCountBadgeAnzahl Mitarbeiter 0span
-              label
-              div class=form-grid style=gap8px;margin-bottom6px;
-                div class=emp-picker-row
-                  select id=selectJourneymanAdd aria-label=Geselle auswählenselect
-                  button type=button class=btn btn-primary id=btnAddJourneyman style=padding0 14px;min-height44px;+ Gesellebutton
-                div
-                div class=emp-picker-row
-                  select id=selectHelperAdd aria-label=Helfer auswählenselect
-                  button type=button class=btn btn-outline id=btnAddHelper style=padding0 14px;min-height44px;+ Helferbutton
-                div
-              div
-              div class=emp-chips id=empChipsContainerdiv
-            div
+            <div class="form-group full">
+              <label style="display:flex;align-items:center;justify-content:space-between;">
+                <span>Beteiligte Mitarbeiter (Geselle &amp; Helfer) *</span>
+                <span class="emp-count-badge" id="empCountBadge">Anzahl Mitarbeiter: 0</span>
+              </label>
+              <div class="form-grid" style="gap:8px;margin-bottom:6px;">
+                <div class="emp-picker-row">
+                  <select id="selectJourneymanAdd" aria-label="Geselle auswählen"></select>
+                  <button type="button" class="btn btn-primary" id="btnAddJourneyman" style="padding:0 14px;min-height:44px;">+ Geselle</button>
+                </div>
+                <div class="emp-picker-row">
+                  <select id="selectHelperAdd" aria-label="Helfer auswählen"></select>
+                  <button type="button" class="btn btn-outline" id="btnAddHelper" style="padding:0 14px;min-height:44px;">+ Helfer</button>
+                </div>
+              </div>
+              <div class="emp-chips" id="empChipsContainer"></div>
+            </div>
 
-            div class=form-group full
-              label for=inputNotesTätigkeit  Beschreibung label
-              textarea id=inputNotes placeholder=z. B. Aufmaß genommen, Träger ausgerichtet, Montage abgeschlossen... requiredtextarea
-            div
+            <div class="form-group full">
+              <label for="inputNotes">Tätigkeit / Beschreibung *</label>
+              <textarea id="inputNotes" placeholder="z. B. Aufmaß genommen, Träger ausgerichtet, Montage abgeschlossen..." required></textarea>
+            </div>
 
-            div class=form-group full
-              label for=inputMaterialMaterialien label
-              textarea id=inputMaterial placeholder=z. B. 12× Ankerbolzen M10, 2× Kartusche Dichtstoff, Winkelprofile... requiredtextarea
-            div
+            <div class="form-group full">
+              <label for="inputMaterial">Materialien *</label>
+              <textarea id="inputMaterial" placeholder="z. B. 12× Ankerbolzen M10, 2× Kartusche Dichtstoff, Winkelprofile..." required></textarea>
+            </div>
 
-            div class=form-group
-              label for=inputCustomerEmailKunden-E-Mail (optional)label
-              input type=email id=inputCustomerEmail placeholder=kunde@beispiel.de 
-            div
+            <div class="form-group">
+              <label for="inputCustomerEmail">Kunden-E-Mail (optional)</label>
+              <input type="email" id="inputCustomerEmail" placeholder="kunde@beispiel.de" />
+            </div>
 
-            div class=form-group
-              label for=inputCustomerSignerName des Kunden  Unterzeichners (optional)label
-              input type=text id=inputCustomerSigner placeholder=z. B. M. Müller (Bauleitung) 
-            div
+            <div class="form-group">
+              <label for="inputCustomerSigner">Name des Kunden / Unterzeichners (optional)</label>
+              <input type="text" id="inputCustomerSigner" placeholder="z. B. M. Müller (Bauleitung)" />
+            </div>
 
-            div class=form-group full
-              labelKundenunterschrift (Finger oder Stift, optional)label
-              div class=sig-box id=signatureBox
-                canvas id=signatureCanvas class=sig-canvas aria-label=Kundenunterschriftcanvas
-                div class=sig-toolbar
-                  span id=sigStatusTextNoch keine Unterschrift erfasstspan
-                  button type=button class=btn-sm danger id=btnClearSignatureLöschenbutton
-                div
-              div
-              label class=checkbox-card id=customerAbsentLabel for=inputCustomerAbsent style=margin-top8px;
-                input type=checkbox id=inputCustomerAbsent 
-                span class=checkbox-card-textKunde nicht anwesendspan
-              label
-            div
+            <div class="form-group full">
+              <label>Kundenunterschrift (Finger oder Stift, optional)</label>
+              <div class="sig-box" id="signatureBox">
+                <canvas id="signatureCanvas" class="sig-canvas" aria-label="Kundenunterschrift"></canvas>
+                <div class="sig-toolbar">
+                  <span id="sigStatusText">Noch keine Unterschrift erfasst</span>
+                  <button type="button" class="btn-sm danger" id="btnClearSignature">Löschen</button>
+                </div>
+              </div>
+              <label class="checkbox-card" id="customerAbsentLabel" for="inputCustomerAbsent" style="margin-top:8px;">
+                <input type="checkbox" id="inputCustomerAbsent" />
+                <span class="checkbox-card-text">Kunde nicht anwesend</span>
+              </label>
+            </div>
 
-            div class=form-group full
-              labelEntsorgung durch Fa. Reizer label
-              div class=choice-grid role=radiogroup aria-label=Entsorgung durch Fa. Reizer
-                label class=choice-card id=disposalYesLabel for=inputDisposalYes
-                  input type=radio name=disposalChoice id=inputDisposalYes value=yes required 
-                  span class=checkbox-card-textJa – Entsorgung durch Fa. Reizerspan
-                label
-                label class=choice-card id=disposalNoLabel for=inputDisposalNo
-                  input type=radio name=disposalChoice id=inputDisposalNo value=no required 
-                  span class=checkbox-card-textNeinspan
-                label
-              div
-            div
-          div
+            <div class="form-group full">
+              <label>Entsorgung durch Fa. Reizer *</label>
+              <div class="choice-grid" role="radiogroup" aria-label="Entsorgung durch Fa. Reizer">
+                <label class="choice-card" id="disposalYesLabel" for="inputDisposalYes">
+                  <input type="radio" name="disposalChoice" id="inputDisposalYes" value="yes" required />
+                  <span class="checkbox-card-text">Ja – Entsorgung durch Fa. Reizer</span>
+                </label>
+                <label class="choice-card" id="disposalNoLabel" for="inputDisposalNo">
+                  <input type="radio" name="disposalChoice" id="inputDisposalNo" value="no" required />
+                  <span class="checkbox-card-text">Nein</span>
+                </label>
+              </div>
+            </div>
+          </div>
 
-          div class=calc-preview
-            div class=calc-row
-              spanArbeitszeit Netto (0,25-Std.-Takt)span
-              span id=liveNetDisplay8,50 Std.span
-            div
-            div class=calc-row
-              spanAn-Abfahrtspan
-              span id=liveTravelDisplay0,00 Std.span
-            div
-            div class=calc-row highlight
-              spanGesamt pro Personspan
-              span id=liveTotalPerPersonDisplay8,50 Std.span
-            div
-            div class=calc-row calc-sub id=livePersonHoursRow style=displaynone;
-              spanGesamt-Personalstunden (span id=liveEmpCount0span×)span
-              span id=livePersonHoursDisplay0,00 Std.span
-            div
-          div
+          <div class="calc-preview">
+            <div class="calc-row">
+              <span>Arbeitszeit Netto (0,25-Std.-Takt):</span>
+              <span id="liveNetDisplay">8,50 Std.</span>
+            </div>
+            <div class="calc-row">
+              <span>An-/Abfahrt:</span>
+              <span id="liveTravelDisplay">0,00 Std.</span>
+            </div>
+            <div class="calc-row highlight">
+              <span>Gesamt pro Person:</span>
+              <span id="liveTotalPerPersonDisplay">8,50 Std.</span>
+            </div>
+            <div class="calc-row calc-sub" id="livePersonHoursRow" style="display:none;">
+              <span>Gesamt-Personalstunden (<span id="liveEmpCount">0</span>×):</span>
+              <span id="livePersonHoursDisplay">0,00 Std.</span>
+            </div>
+          </div>
 
-          button type=submit class=btn btn-primary btn-block id=btnSaveEntryEintrag speichernbutton
-        form
-      div
-    section
+          <button type="submit" class="btn btn-primary btn-block" id="btnSaveEntry">Eintrag speichern</button>
+        </form>
+      </div>
+    </section>
 
-    !-- Übersicht  Liste --
-    section class=card
-      div class=section-header
-        h2 class=section-titleErfasste Einträgeh2
-        span id=listMonthBadge style=font-size0.84rem;colorvar(--text-muted);font-weight600;span
-      div
-      div class=entry-list id=entryListdiv
-    section
-  div
+    <!-- Übersicht / Liste -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">Erfasste Einträge</h2>
+        <span id="listMonthBadge" style="font-size:0.84rem;color:var(--text-muted);font-weight:600;"></span>
+      </div>
+      <div class="entry-list" id="entryList"></div>
+    </section>
+  </div>
 
-  !-- Einstellungen Modal --
-  div class=modal-backdrop id=modalSettings role=dialog aria-modal=true aria-labelledby=settingsTitle
-    div class=modal
-      div class=modal-header
-        h3 class=modal-title id=settingsTitleEinstellungenh3
-        button class=btn-sm id=btnCloseSettings✕button
-      div
-      form id=settingsForm
-        div class=form-group
-          label for=setEmployeeEigener Namelabel
-          input type=text id=setEmployee placeholder=Vor- und Nachname 
-        div
-        div class=form-group
-          label for=setCompanyFirma  Betrieblabel
-          input type=text id=setCompany placeholder=Fa. Reizer 
-        div
-        div class=form-group
-          label for=setCompanyEmailFirmen-E-Mail (CC bei Versand)label
-          input type=email id=setCompanyEmail placeholder=buero@reizer.de 
-        div
-        div class=form-group
-          label for=setDefaultCustomerEmailStandard-Kunden-E-Mail (optional)label
-          input type=email id=setDefaultCustomerEmail placeholder=kunde@beispiel.de 
-        div
-        div class=form-group
-          label for=setDefaultPauseStandard-Pause (0,25 Std.)label
-          select id=setDefaultPause
-            option value=00,00 Std.option
-            option value=0.250,25 Std.option
-            option value=0.50,50 Std.option
-            option value=0.750,75 Std.option
-            option value=11,00 Std.option
-            option value=1.251,25 Std.option
-            option value=1.51,50 Std.option
-            option value=22,00 Std.option
-          select
-        div
-        button type=submit class=btn btn-primary btn-blockEinstellungen speichernbutton
-      form
-    div
-  div
+  <!-- Einstellungen Modal -->
+  <div class="modal-backdrop" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="settingsTitle">Einstellungen</h3>
+        <button class="btn-sm" id="btnCloseSettings">✕</button>
+      </div>
+      <form id="settingsForm">
+        <div class="form-group">
+          <label for="setEmployee">Eigener Name</label>
+          <input type="text" id="setEmployee" placeholder="Vor- und Nachname" />
+        </div>
+        <div class="form-group">
+          <label for="setCompany">Firma / Betrieb</label>
+          <input type="text" id="setCompany" placeholder="Fa. Reizer" />
+        </div>
+        <div class="form-group">
+          <label for="setCompanyEmail">Firmen-E-Mail (CC bei Versand)</label>
+          <input type="email" id="setCompanyEmail" placeholder="buero@reizer.de" />
+        </div>
+        <div class="form-group">
+          <label for="setDefaultCustomerEmail">Standard-Kunden-E-Mail (optional)</label>
+          <input type="email" id="setDefaultCustomerEmail" placeholder="kunde@beispiel.de" />
+        </div>
+        <div class="form-group">
+          <label for="setDefaultPause">Standard-Pause (0,25 Std.)</label>
+          <select id="setDefaultPause">
+            <option value="0">0,00 Std.</option>
+            <option value="0.25">0,25 Std.</option>
+            <option value="0.5">0,50 Std.</option>
+            <option value="0.75">0,75 Std.</option>
+            <option value="1">1,00 Std.</option>
+            <option value="1.25">1,25 Std.</option>
+            <option value="1.5">1,50 Std.</option>
+            <option value="2">2,00 Std.</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Einstellungen speichern</button>
+      </form>
+    </div>
+  </div>
 
-  !-- Backup Modal --
-  div class=modal-backdrop id=modalBackup role=dialog aria-modal=true aria-labelledby=backupTitle
-    div class=modal
-      div class=modal-header
-        h3 class=modal-title id=backupTitleJSON Backuph3
-        button class=btn-sm id=btnCloseBackup✕button
-      div
-      p style=font-size0.9rem;colorvar(--text-muted);margin-top0;
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="modalBackup" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="backupTitle">JSON Backup</h3>
+        <button class="btn-sm" id="btnCloseBackup">✕</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">
         Alle Daten liegen sicher offline auf diesem Gerät. Erstelle regelmäßig ein JSON-Backup zur Sicherung.
-      p
-      div style=displayflex;flex-directioncolumn;gap10px;
-        button class=btn btn-primary btn-block id=btnExportJsonJSON-Backup herunterladenbutton
-        label class=btn btn-outline btn-block style=cursorpointer;margin0;
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary btn-block" id="btnExportJson">JSON-Backup herunterladen</button>
+        <label class="btn btn-outline btn-block" style="cursor:pointer;margin:0;">
           JSON-Backup importieren
-          input type=file id=inputImportJson accept=.json,applicationjson style=displaynone; 
-        label
-      div
-    div
-  div
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
 
-  !-- Lösch-Bestätigung Modal --
-  div class=modal-backdrop id=modalConfirmDelete role=dialog aria-modal=true
-    div class=modal
-      div class=modal-header
-        h3 class=modal-titleEintrag löschenh3
-      div
-      p style=font-size0.94rem;colorvar(--text-muted);margin-top0;
-        Möchtest du diesen Eintrag wirklich unwiderruflich löschen
-      p
-      div style=displayflex;gap10px;
-        button class=btn btn-outline btn-block id=btnCancelDeleteAbbrechenbutton
-        button class=btn btn-danger btn-block id=btnConfirmDeleteLöschenbutton
-      div
-    div
-  div
+  <!-- Lösch-Bestätigung Modal -->
+  <div class="modal-backdrop" id="modalConfirmDelete" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Eintrag löschen?</h3>
+      </div>
+      <p style="font-size:0.94rem;color:var(--text-muted);margin-top:0;">
+        Möchtest du diesen Eintrag wirklich unwiderruflich löschen?
+      </p>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-outline btn-block" id="btnCancelDelete">Abbrechen</button>
+        <button class="btn btn-danger btn-block" id="btnConfirmDelete">Löschen</button>
+      </div>
+    </div>
+  </div>
 
-  !-- Druck-  PDF-Ansicht (Querformat für alle Spalten) --
-  div class=print-sheet id=printSheet
-    div class=print-header
-      div
-        div class=print-titleStundenzetteldiv
-        div id=printCompany style=font-size10.5pt;font-weight600;div
-        div style=font-size9pt;margin-top3px;
-          strongMonatstrong span id=printMonthspan &nbsp;&nbsp;
-          strongErstellt amstrong span id=printCreatedspan
-        div
-      div
-      div class=print-logo-wrap
-        img
-          src=httpsreizer.dewp-contentthemesreizerassets79c25e107ed3d72a228d7b2af0753d5c.svg
-          alt=REIZER
-          class=print-logo
-          onerror=this.style.display='none';this.nextElementSibling.style.display='inline-block';
-        
-        span class=print-logo-fallbackREIZERspan
-      div
-    div
+  <!-- Druck- / PDF-Ansicht (Querformat für alle Spalten) -->
+  <div class="print-sheet" id="printSheet">
+    <div class="print-header">
+      <div>
+        <div class="print-title">Stundenzettel</div>
+        <div id="printCompany" style="font-size:10.5pt;font-weight:600;"></div>
+        <div style="font-size:9pt;margin-top:3px;">
+          <strong>Monat:</strong> <span id="printMonth"></span> &nbsp;|&nbsp;
+          <strong>Erstellt am:</strong> <span id="printCreated"></span>
+        </div>
+      </div>
+      <div class="print-logo-wrap">
+        <img
+          src="https://reizer.de/wp-content/themes/reizer/assets/79c25e107ed3d72a228d7b2af0753d5c.svg"
+          alt="REIZER"
+          class="print-logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"
+        />
+        <span class="print-logo-fallback">REIZER</span>
+      </div>
+    </div>
 
-    table class=print-meta-table
-      tr
-        td style=width34%;strongMitarbeiterstrong span id=printEmployeespantd
-        td style=width22%;strongArbeit Nettostrong span id=printTotalNetHeaderspantd
-        td style=width22%;strongAn-Abfahrtstrong span id=printTotalTravelHeaderspantd
-        td style=width22%;strongGesamt Std.strong span id=printTotalAllHeaderspantd
-      tr
-    table
+    <table class="print-meta-table">
+      <tr>
+        <td style="width:34%;"><strong>Mitarbeiter:</strong> <span id="printEmployee"></span></td>
+        <td style="width:22%;"><strong>Arbeit Netto:</strong> <span id="printTotalNetHeader"></span></td>
+        <td style="width:22%;"><strong>An-/Abfahrt:</strong> <span id="printTotalTravelHeader"></span></td>
+        <td style="width:22%;"><strong>Gesamt Std.:</strong> <span id="printTotalAllHeader"></span></td>
+      </tr>
+    </table>
 
-    table class=print-table
-      thead
-        tr
-          th style=width9%;Datumth
-          th style=width9%;Projektakteth
-          th style=width28%;Baustelle  Tätigkeit  Materialienth
-          th style=width16%;Mitarbeiter (Anzahl)th
-          th style=width10%;Zeiten  Pauseth
-          th class=num style=width8%;An-Abf.th
-          th class=num style=width8%;Netto Std.th
-          th style=width12%;Entsorgungth
-        tr
-      thead
-      tbody id=printTableBodytbody
-      tfoot
-        tr
-          td colspan=5Gesamtsumme Monat (Personal-Std. inkl. An-Abfahrt span id=printSumPersonHours0,00 Std.span)td
-          td class=num id=printSumTravel0,00 Std.td
-          td class=num id=printSumNet0,00 Std.td
-          td id=printSumTotalAllGesamt 0,00 Std.td
-        tr
-      tfoot
-    table
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th style="width:9%;">Datum</th>
+          <th style="width:9%;">Projektakte</th>
+          <th style="width:28%;">Baustelle / Tätigkeit / Materialien</th>
+          <th style="width:16%;">Mitarbeiter (Anzahl)</th>
+          <th style="width:10%;">Zeiten / Pause</th>
+          <th class="num" style="width:8%;">An-/Abf.</th>
+          <th class="num" style="width:8%;">Netto Std.</th>
+          <th style="width:12%;">Entsorgung</th>
+        </tr>
+      </thead>
+      <tbody id="printTableBody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5">Gesamtsumme Monat (Personal-Std. inkl. An-/Abfahrt: <span id="printSumPersonHours">0,00 Std.</span>)</td>
+          <td class="num" id="printSumTravel">0,00 Std.</td>
+          <td class="num" id="printSumNet">0,00 Std.</td>
+          <td id="printSumTotalAll">Gesamt: 0,00 Std.</td>
+        </tr>
+      </tfoot>
+    </table>
 
-    div class=print-signatures
-      divdiv class=sig-lineDatum, Unterschrift Mitarbeiterdivdiv
-      div
-        div id=printCustomerSigWrapdiv
-        div class=sig-line id=printCustomerSigLabelDatum, Unterschrift Kundediv
-      div
-    div
-  div
+    <div class="print-signatures">
+      <div><div class="sig-line">Datum, Unterschrift Mitarbeiter</div></div>
+      <div>
+        <div id="printCustomerSigWrap"></div>
+        <div class="sig-line" id="printCustomerSigLabel">Datum, Unterschrift Kunde</div>
+      </div>
+    </div>
+  </div>
 
-  div class=toast id=toastdiv
+  <div class="toast" id="toast"></div>
 
-  script
+  <script>
     (function () {
-      use strict;
+      "use strict";
 
-      const STORAGE_ENTRIES = sz_reizer_entries_v3;
-      const STORAGE_SETTINGS = sz_reizer_settings_v3;
-      const STORAGE_TIMER = sz_reizer_timer_v3;
-      const STORAGE_THEME = sz_reizer_theme_v1;
+      const STORAGE_ENTRIES = "sz_reizer_entries_v3";
+      const STORAGE_SETTINGS = "sz_reizer_settings_v3";
+      const STORAGE_TIMER = "sz_reizer_timer_v3";
+      const STORAGE_THEME = "sz_reizer_theme_v1";
 
       const MONTH_NAMES = [
-        Januar, Februar, März, April, Mai, Juni,
-        Juli, August, September, Oktober, November, Dezember
+        "Januar", "Februar", "März", "April", "Mai", "Juni",
+        "Juli", "August", "September", "Oktober", "November", "Dezember"
       ];
-      const WEEKDAY_SHORT = [So, Mo, Di, Mi, Do, Fr, Sa];
+      const WEEKDAY_SHORT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
-       Exakte Reihenfolge die ersten 6 Namen als Standard-Team oben
+      // Exakte Reihenfolge: die ersten 6 Namen als Standard-Team oben
       const EMPLOYEE_LIST = [
-        Herrlinger,
-        Knaub,
-        Stolze,
-        Hoffmann,
-        Hörnschemeyer,
-        Rinke,
-        Tammling,
-        Konwiarz,
-        Peter,
-        Graf,
-        Reizer
+        "Herrlinger",
+        "Knaub",
+        "Stolze",
+        "Hoffmann",
+        "Hörnschemeyer",
+        "Rinke",
+        "Tammling",
+        "Konwiarz",
+        "Peter",
+        "Graf",
+        "Reizer"
       ];
 
-       Helfer im eigenen Dropdown-Menü, restliche Namen als Gesellen
-      const HELPER_LIST = [Hoffmann, Hörnschemeyer];
-      const JOURNEYMAN_LIST = EMPLOYEE_LIST.filter((name) = !HELPER_LIST.includes(name));
+      // Helfer im eigenen Dropdown-Menü, restliche Namen als Gesellen
+      const HELPER_LIST = ["Hoffmann", "Hörnschemeyer"];
+      const JOURNEYMAN_LIST = EMPLOYEE_LIST.filter((name) => !HELPER_LIST.includes(name));
 
       let entries = loadJson(STORAGE_ENTRIES, []);
       let settings = loadJson(STORAGE_SETTINGS, {
-        employee ,
-        company Fa. Reizer,
-        companyEmail ,
-        defaultCustomerEmail ,
-        defaultPause 0.5
+        employee: "",
+        company: "Fa. Reizer",
+        companyEmail: "",
+        defaultCustomerEmail: "",
+        defaultPause: 0.5
       });
-       Gespeicherte Mitarbeiter als Objekte { name, role Geselle  Helfer }
+      // Gespeicherte Mitarbeiter als Objekte: { name, role: "Geselle" | "Helfer" }
       let selectedEmployees = [];
-      let currentSignatureDataUrl = ;
+      let currentSignatureDataUrl = "";
       let isDrawingSignature = false;
       let lastSigPoint = null;
       let hasSigStroke = false;
       let timerState = loadJson(STORAGE_TIMER, {
-        status idle,
-        date null,
-        startTimeStr null,
-        startTimestamp null,
-        accumulatedMs 0,
-        pauseStartTimestamp null,
-        pausedMs 0
+        status: "idle",
+        date: null,
+        startTimeStr: null,
+        startTimestamp: null,
+        accumulatedMs: 0,
+        pauseStartTimestamp: null,
+        pausedMs: 0
       });
 
       let viewYear = new Date().getFullYear();
@@ -1353,98 +1353,98 @@ body
       let pendingDeleteId = null;
       let timerInterval = null;
 
-      const el = (id) = document.getElementById(id);
+      const el = (id) => document.getElementById(id);
 
       const dom = {
-        headerEmployee el(headerEmployee),
-        currentMonthLabel el(currentMonthLabel),
-        listMonthBadge el(listMonthBadge),
-        kpiEntryCount el(kpiEntryCount),
-        kpiNetHours el(kpiNetHours),
-        kpiTravelHours el(kpiTravelHours),
-        kpiTotalHours el(kpiTotalHours),
-        btnPrevMonth el(btnPrevMonth),
-        btnNextMonth el(btnNextMonth),
-        btnThemeToggle el(btnThemeToggle),
-        btnOpenSettings el(btnOpenSettings),
-        btnCloseSettings el(btnCloseSettings),
-        btnPrintPdf el(btnPrintPdf),
-        btnExportCsv el(btnExportCsv),
-        btnOpenBackup el(btnOpenBackup),
-        btnCloseBackup el(btnCloseBackup),
-        btnExportJson el(btnExportJson),
-        inputImportJson el(inputImportJson),
-        tabBtnManual el(tabBtnManual),
-        tabBtnTimer el(tabBtnTimer),
-        panelManual el(panelManual),
-        panelTimer el(panelTimer),
-        timerStatus el(timerStatus),
-        timerStatusText el(timerStatusText),
-        timerDisplay el(timerDisplay),
-        timerMeta el(timerMeta),
-        btnTimerStart el(btnTimerStart),
-        btnTimerPause el(btnTimerPause),
-        btnTimerStop el(btnTimerStop),
-        btnTimerReset el(btnTimerReset),
-        editBanner el(editBanner),
-        btnCancelEdit el(btnCancelEdit),
-        entryForm el(entryForm),
-        inputDate el(inputDate),
-        inputProjectFileNo el(inputProjectFileNo),
-        inputProject el(inputProject),
-        inputInvoiceRecipient el(inputInvoiceRecipient),
-        projectSuggestions el(projectSuggestions),
-        inputStart el(inputStart),
-        inputEnd el(inputEnd),
-        inputPause el(inputPause),
-        inputTravel el(inputTravel),
-        selectJourneymanAdd el(selectJourneymanAdd),
-        btnAddJourneyman el(btnAddJourneyman),
-        selectHelperAdd el(selectHelperAdd),
-        btnAddHelper el(btnAddHelper),
-        empChipsContainer el(empChipsContainer),
-        empCountBadge el(empCountBadge),
-        inputNotes el(inputNotes),
-        inputMaterial el(inputMaterial),
-        inputCustomerEmail el(inputCustomerEmail),
-        inputCustomerSigner el(inputCustomerSigner),
-        signatureBox el(signatureBox),
-        signatureCanvas el(signatureCanvas),
-        sigStatusText el(sigStatusText),
-        btnClearSignature el(btnClearSignature),
-        inputCustomerAbsent el(inputCustomerAbsent),
-        customerAbsentLabel el(customerAbsentLabel),
-        inputDisposalYes el(inputDisposalYes),
-        inputDisposalNo el(inputDisposalNo),
-        disposalYesLabel el(disposalYesLabel),
-        disposalNoLabel el(disposalNoLabel),
-        liveNetDisplay el(liveNetDisplay),
-        liveTravelDisplay el(liveTravelDisplay),
-        liveTotalPerPersonDisplay el(liveTotalPerPersonDisplay),
-        livePersonHoursRow el(livePersonHoursRow),
-        liveEmpCount el(liveEmpCount),
-        livePersonHoursDisplay el(livePersonHoursDisplay),
-        btnSaveEntry el(btnSaveEntry),
-        entryList el(entryList),
-        modalSettings el(modalSettings),
-        settingsForm el(settingsForm),
-        setEmployee el(setEmployee),
-        setCompany el(setCompany),
-        setCompanyEmail el(setCompanyEmail),
-        setDefaultCustomerEmail el(setDefaultCustomerEmail),
-        setDefaultPause el(setDefaultPause),
-        modalBackup el(modalBackup),
-        modalConfirmDelete el(modalConfirmDelete),
-        btnCancelDelete el(btnCancelDelete),
-        btnConfirmDelete el(btnConfirmDelete),
-        toast el(toast)
+        headerEmployee: el("headerEmployee"),
+        currentMonthLabel: el("currentMonthLabel"),
+        listMonthBadge: el("listMonthBadge"),
+        kpiEntryCount: el("kpiEntryCount"),
+        kpiNetHours: el("kpiNetHours"),
+        kpiTravelHours: el("kpiTravelHours"),
+        kpiTotalHours: el("kpiTotalHours"),
+        btnPrevMonth: el("btnPrevMonth"),
+        btnNextMonth: el("btnNextMonth"),
+        btnThemeToggle: el("btnThemeToggle"),
+        btnOpenSettings: el("btnOpenSettings"),
+        btnCloseSettings: el("btnCloseSettings"),
+        btnPrintPdf: el("btnPrintPdf"),
+        btnExportCsv: el("btnExportCsv"),
+        btnOpenBackup: el("btnOpenBackup"),
+        btnCloseBackup: el("btnCloseBackup"),
+        btnExportJson: el("btnExportJson"),
+        inputImportJson: el("inputImportJson"),
+        tabBtnManual: el("tabBtnManual"),
+        tabBtnTimer: el("tabBtnTimer"),
+        panelManual: el("panelManual"),
+        panelTimer: el("panelTimer"),
+        timerStatus: el("timerStatus"),
+        timerStatusText: el("timerStatusText"),
+        timerDisplay: el("timerDisplay"),
+        timerMeta: el("timerMeta"),
+        btnTimerStart: el("btnTimerStart"),
+        btnTimerPause: el("btnTimerPause"),
+        btnTimerStop: el("btnTimerStop"),
+        btnTimerReset: el("btnTimerReset"),
+        editBanner: el("editBanner"),
+        btnCancelEdit: el("btnCancelEdit"),
+        entryForm: el("entryForm"),
+        inputDate: el("inputDate"),
+        inputProjectFileNo: el("inputProjectFileNo"),
+        inputProject: el("inputProject"),
+        inputInvoiceRecipient: el("inputInvoiceRecipient"),
+        projectSuggestions: el("projectSuggestions"),
+        inputStart: el("inputStart"),
+        inputEnd: el("inputEnd"),
+        inputPause: el("inputPause"),
+        inputTravel: el("inputTravel"),
+        selectJourneymanAdd: el("selectJourneymanAdd"),
+        btnAddJourneyman: el("btnAddJourneyman"),
+        selectHelperAdd: el("selectHelperAdd"),
+        btnAddHelper: el("btnAddHelper"),
+        empChipsContainer: el("empChipsContainer"),
+        empCountBadge: el("empCountBadge"),
+        inputNotes: el("inputNotes"),
+        inputMaterial: el("inputMaterial"),
+        inputCustomerEmail: el("inputCustomerEmail"),
+        inputCustomerSigner: el("inputCustomerSigner"),
+        signatureBox: el("signatureBox"),
+        signatureCanvas: el("signatureCanvas"),
+        sigStatusText: el("sigStatusText"),
+        btnClearSignature: el("btnClearSignature"),
+        inputCustomerAbsent: el("inputCustomerAbsent"),
+        customerAbsentLabel: el("customerAbsentLabel"),
+        inputDisposalYes: el("inputDisposalYes"),
+        inputDisposalNo: el("inputDisposalNo"),
+        disposalYesLabel: el("disposalYesLabel"),
+        disposalNoLabel: el("disposalNoLabel"),
+        liveNetDisplay: el("liveNetDisplay"),
+        liveTravelDisplay: el("liveTravelDisplay"),
+        liveTotalPerPersonDisplay: el("liveTotalPerPersonDisplay"),
+        livePersonHoursRow: el("livePersonHoursRow"),
+        liveEmpCount: el("liveEmpCount"),
+        livePersonHoursDisplay: el("livePersonHoursDisplay"),
+        btnSaveEntry: el("btnSaveEntry"),
+        entryList: el("entryList"),
+        modalSettings: el("modalSettings"),
+        settingsForm: el("settingsForm"),
+        setEmployee: el("setEmployee"),
+        setCompany: el("setCompany"),
+        setCompanyEmail: el("setCompanyEmail"),
+        setDefaultCustomerEmail: el("setDefaultCustomerEmail"),
+        setDefaultPause: el("setDefaultPause"),
+        modalBackup: el("modalBackup"),
+        modalConfirmDelete: el("modalConfirmDelete"),
+        btnCancelDelete: el("btnCancelDelete"),
+        btnConfirmDelete: el("btnConfirmDelete"),
+        toast: el("toast")
       };
 
-       Hilfsfunktionen – strikter Viertelstunden-Takt 
+      /* Hilfsfunktionen – strikter Viertelstunden-Takt */
       function loadJson(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
-          return raw  JSON.parse(raw)  fallback;
+          return raw ? JSON.parse(raw) : fallback;
         } catch (e) {
           return fallback;
         }
@@ -1454,12 +1454,12 @@ body
         try {
           localStorage.setItem(key, JSON.stringify(value));
         } catch (e) {
-          showToast(Speicher voll oder blockiert!);
+          showToast("Speicher voll oder blockiert!");
         }
       }
 
       function pad2(n) {
-        return String(Math.floor(Math.abs(n))).padStart(2, 0);
+        return String(Math.floor(Math.abs(n))).padStart(2, "0");
       }
 
       function todayIso() {
@@ -1468,216 +1468,216 @@ body
       }
 
       function roundToQuarterHour(hours) {
-        return Math.round((Number(hours)  0)  4)  4;
+        return Math.round((Number(hours) || 0) * 4) / 4;
       }
 
       function roundTimeStrTo15(timeStr) {
-        if (!timeStr) return 0700;
-        const [h, m] = timeStr.split().map(Number);
-        const totalMin = Math.round((h  60 + m)  15)  15;
+        if (!timeStr) return "07:00";
+        const [h, m] = timeStr.split(":").map(Number);
+        const totalMin = Math.round((h * 60 + m) / 15) * 15;
         const wrapped = ((totalMin % 1440) + 1440) % 1440;
-        return `${pad2(Math.floor(wrapped  60))}${pad2(wrapped % 60)}`;
+        return `${pad2(Math.floor(wrapped / 60))}:${pad2(wrapped % 60)}`;
       }
 
       function formatTimeHHMMRounded(date) {
-        return roundTimeStrTo15(`${pad2(date.getHours())}${pad2(date.getMinutes())}`);
+        return roundTimeStrTo15(`${pad2(date.getHours())}:${pad2(date.getMinutes())}`);
       }
 
       function formatQuarterHours(hours) {
         const val = roundToQuarterHour(hours);
-        return `${val.toFixed(2).replace(., ,)} Std.`;
+        return `${val.toFixed(2).replace(".", ",")} Std.`;
       }
 
       function calcNetHoursQuarter(startStr, endStr, pauseHours) {
-        if (!startStr  !endStr) return 0;
-        const [sh, sm] = roundTimeStrTo15(startStr).split().map(Number);
-        const [eh, em] = roundTimeStrTo15(endStr).split().map(Number);
-        let diffMin = (eh  60 + em) - (sh  60 + sm);
-        if (diffMin  0) diffMin += 1440;
-        const rawHours = diffMin  60;
+        if (!startStr || !endStr) return 0;
+        const [sh, sm] = roundTimeStrTo15(startStr).split(":").map(Number);
+        const [eh, em] = roundTimeStrTo15(endStr).split(":").map(Number);
+        let diffMin = (eh * 60 + em) - (sh * 60 + sm);
+        if (diffMin < 0) diffMin += 1440;
+        const rawHours = diffMin / 60;
         const net = Math.max(0, rawHours - roundToQuarterHour(pauseHours));
         return roundToQuarterHour(net);
       }
 
       function formatDateDE(iso) {
-        if (!iso) return ;
-        const [y, m, d] = iso.split(-);
+        if (!iso) return "";
+        const [y, m, d] = iso.split("-");
         return `${d}.${m}.${y}`;
       }
 
       function getWeekdayDE(iso) {
-        const [y, m, d] = iso.split(-).map(Number);
+        const [y, m, d] = iso.split("-").map(Number);
         return WEEKDAY_SHORT[new Date(y, m - 1, d).getDay()];
       }
 
       function escapeHtml(str) {
-        return String(str  )
-          .replace(&g, &amp;)
-          .replace(g, &lt;)
-          .replace(g, &gt;)
-          .replace(g, &quot;);
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
       function showToast(msg) {
         dom.toast.textContent = msg;
-        dom.toast.classList.add(show);
+        dom.toast.classList.add("show");
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() = dom.toast.classList.remove(show), 2600);
+        showToast._t = setTimeout(() => dom.toast.classList.remove("show"), 2600);
       }
 
-       Theme 
+      /* Theme */
       function initTheme() {
         const saved = localStorage.getItem(STORAGE_THEME);
-        if (saved === light  saved === dark) {
-          document.documentElement.setAttribute(data-theme, saved);
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
         }
       }
 
-      dom.btnThemeToggle.addEventListener(click, () = {
-        const current = document.documentElement.getAttribute(data-theme);
-        const prefersDark = window.matchMedia && window.matchMedia((prefers-color-scheme dark)).matches;
-        const next = (current  current === dark  prefersDark)  light  dark;
-        document.documentElement.setAttribute(data-theme, next);
+      dom.btnThemeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const next = (current ? current === "dark" : prefersDark) ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
         localStorage.setItem(STORAGE_THEME, next);
       });
 
-       Tabs 
+      /* Tabs */
       function switchTab(tab) {
-        const isManual = tab === manual;
-        dom.tabBtnManual.classList.toggle(active, isManual);
-        dom.tabBtnManual.setAttribute(aria-selected, String(isManual));
-        dom.tabBtnTimer.classList.toggle(active, !isManual);
-        dom.tabBtnTimer.setAttribute(aria-selected, String(!isManual));
-        dom.panelManual.classList.toggle(active, isManual);
-        dom.panelTimer.classList.toggle(active, !isManual);
+        const isManual = tab === "manual";
+        dom.tabBtnManual.classList.toggle("active", isManual);
+        dom.tabBtnManual.setAttribute("aria-selected", String(isManual));
+        dom.tabBtnTimer.classList.toggle("active", !isManual);
+        dom.tabBtnTimer.setAttribute("aria-selected", String(!isManual));
+        dom.panelManual.classList.toggle("active", isManual);
+        dom.panelTimer.classList.toggle("active", !isManual);
       }
 
-      dom.tabBtnManual.addEventListener(click, () = switchTab(manual));
-      dom.tabBtnTimer.addEventListener(click, () = switchTab(timer));
+      dom.tabBtnManual.addEventListener("click", () => switchTab("manual"));
+      dom.tabBtnTimer.addEventListener("click", () => switchTab("timer"));
 
-       Live-Timer 
+      /* Live-Timer */
       function renderTimerUI() {
         const s = timerState;
-        let elapsedMs = s.accumulatedMs  0;
-        if (s.status === running && s.startTimestamp) {
+        let elapsedMs = s.accumulatedMs || 0;
+        if (s.status === "running" && s.startTimestamp) {
           elapsedMs += Date.now() - s.startTimestamp;
         }
-        dom.timerDisplay.textContent = formatQuarterHours(elapsedMs  3600000);
+        dom.timerDisplay.textContent = formatQuarterHours(elapsedMs / 3600000);
 
-        dom.timerStatus.className = timer-status;
-        if (s.status === running) {
-          dom.timerStatus.classList.add(running);
-          dom.timerStatusText.textContent = Läuft (0,25-Std.-Takt);
+        dom.timerStatus.className = "timer-status";
+        if (s.status === "running") {
+          dom.timerStatus.classList.add("running");
+          dom.timerStatusText.textContent = "Läuft (0,25-Std.-Takt)";
           dom.timerMeta.textContent = `Gestartet am ${formatDateDE(s.date)} ab ${s.startTimeStr} Uhr`;
-          dom.btnTimerStart.style.display = none;
-          dom.btnTimerPause.style.display = inline-flex;
-          dom.btnTimerStop.style.display = inline-flex;
-          dom.btnTimerReset.style.display = none;
-        } else if (s.status === paused) {
-          dom.timerStatus.classList.add(paused);
-          dom.timerStatusText.textContent = Pausiert;
+          dom.btnTimerStart.style.display = "none";
+          dom.btnTimerPause.style.display = "inline-flex";
+          dom.btnTimerStop.style.display = "inline-flex";
+          dom.btnTimerReset.style.display = "none";
+        } else if (s.status === "paused") {
+          dom.timerStatus.classList.add("paused");
+          dom.timerStatusText.textContent = "Pausiert";
           dom.timerMeta.textContent = `Gestartet ab ${s.startTimeStr} Uhr – Pause läuft`;
-          dom.btnTimerStart.style.display = inline-flex;
-          dom.btnTimerStart.textContent = ▶ Weiter;
-          dom.btnTimerPause.style.display = none;
-          dom.btnTimerStop.style.display = inline-flex;
-          dom.btnTimerReset.style.display = inline-flex;
+          dom.btnTimerStart.style.display = "inline-flex";
+          dom.btnTimerStart.textContent = "▶ Weiter";
+          dom.btnTimerPause.style.display = "none";
+          dom.btnTimerStop.style.display = "inline-flex";
+          dom.btnTimerReset.style.display = "inline-flex";
         } else {
-          dom.timerStatusText.textContent = Bereit;
-          dom.timerMeta.textContent = Rundet live und beim Stoppen automatisch auf 0,25 Std.;
-          dom.btnTimerStart.style.display = inline-flex;
-          dom.btnTimerStart.textContent = ▶ Starten;
-          dom.btnTimerPause.style.display = none;
-          dom.btnTimerStop.style.display = none;
-          dom.btnTimerReset.style.display = none;
+          dom.timerStatusText.textContent = "Bereit";
+          dom.timerMeta.textContent = "Rundet live und beim Stoppen automatisch auf 0,25 Std.";
+          dom.btnTimerStart.style.display = "inline-flex";
+          dom.btnTimerStart.textContent = "▶ Starten";
+          dom.btnTimerPause.style.display = "none";
+          dom.btnTimerStop.style.display = "none";
+          dom.btnTimerReset.style.display = "none";
         }
       }
 
       function ensureTimerTick() {
         clearInterval(timerInterval);
-        if (timerState.status === running) {
+        if (timerState.status === "running") {
           timerInterval = setInterval(renderTimerUI, 5000);
         }
       }
 
-      dom.btnTimerStart.addEventListener(click, () = {
+      dom.btnTimerStart.addEventListener("click", () => {
         const now = new Date();
-        if (timerState.status === idle) {
+        if (timerState.status === "idle") {
           timerState = {
-            status running,
-            date todayIso(),
-            startTimeStr formatTimeHHMMRounded(now),
-            startTimestamp now.getTime(),
-            accumulatedMs 0,
-            pauseStartTimestamp null,
-            pausedMs 0
+            status: "running",
+            date: todayIso(),
+            startTimeStr: formatTimeHHMMRounded(now),
+            startTimestamp: now.getTime(),
+            accumulatedMs: 0,
+            pauseStartTimestamp: null,
+            pausedMs: 0
           };
-        } else if (timerState.status === paused) {
-          const extraPause = timerState.pauseStartTimestamp  now.getTime() - timerState.pauseStartTimestamp  0;
-          timerState.pausedMs = (timerState.pausedMs  0) + extraPause;
+        } else if (timerState.status === "paused") {
+          const extraPause = timerState.pauseStartTimestamp ? now.getTime() - timerState.pauseStartTimestamp : 0;
+          timerState.pausedMs = (timerState.pausedMs || 0) + extraPause;
           timerState.pauseStartTimestamp = null;
           timerState.startTimestamp = now.getTime();
-          timerState.status = running;
+          timerState.status = "running";
         }
         saveJson(STORAGE_TIMER, timerState);
         renderTimerUI();
         ensureTimerTick();
       });
 
-      dom.btnTimerPause.addEventListener(click, () = {
-        if (timerState.status !== running) return;
+      dom.btnTimerPause.addEventListener("click", () => {
+        if (timerState.status !== "running") return;
         const now = Date.now();
-        timerState.accumulatedMs = (timerState.accumulatedMs  0) + (now - timerState.startTimestamp);
+        timerState.accumulatedMs = (timerState.accumulatedMs || 0) + (now - timerState.startTimestamp);
         timerState.startTimestamp = null;
         timerState.pauseStartTimestamp = now;
-        timerState.status = paused;
+        timerState.status = "paused";
         saveJson(STORAGE_TIMER, timerState);
         renderTimerUI();
         ensureTimerTick();
       });
 
-      dom.btnTimerStop.addEventListener(click, () = {
+      dom.btnTimerStop.addEventListener("click", () => {
         const now = new Date();
-        let pauseMs = timerState.pausedMs  0;
-        if (timerState.status === paused && timerState.pauseStartTimestamp) {
+        let pauseMs = timerState.pausedMs || 0;
+        if (timerState.status === "paused" && timerState.pauseStartTimestamp) {
           pauseMs += now.getTime() - timerState.pauseStartTimestamp;
         }
-        const roundedPause = Math.min(2, Math.max(0, roundToQuarterHour(pauseMs  3600000)));
+        const roundedPause = Math.min(2, Math.max(0, roundToQuarterHour(pauseMs / 3600000)));
 
-        dom.inputDate.value = timerState.date  todayIso();
-        dom.inputStart.value = timerState.startTimeStr  0700;
+        dom.inputDate.value = timerState.date || todayIso();
+        dom.inputStart.value = timerState.startTimeStr || "07:00";
         dom.inputEnd.value = formatTimeHHMMRounded(now);
-        dom.inputPause.value = String(roundedPause  0  roundedPause  (settings.defaultPause  0.5));
+        dom.inputPause.value = String(roundedPause > 0 ? roundedPause : (settings.defaultPause ?? 0.5));
 
-        timerState = { status idle, date null, startTimeStr null, startTimestamp null, accumulatedMs 0, pauseStartTimestamp null, pausedMs 0 };
+        timerState = { status: "idle", date: null, startTimeStr: null, startTimestamp: null, accumulatedMs: 0, pauseStartTimestamp: null, pausedMs: 0 };
         saveJson(STORAGE_TIMER, timerState);
         renderTimerUI();
         ensureTimerTick();
         updateLiveCalc();
-        switchTab(manual);
-        showToast(Zeiten in 0,25-Std.-Takt übernommen);
+        switchTab("manual");
+        showToast("Zeiten in 0,25-Std.-Takt übernommen");
       });
 
-      dom.btnTimerReset.addEventListener(click, () = {
-        timerState = { status idle, date null, startTimeStr null, startTimestamp null, accumulatedMs 0, pauseStartTimestamp null, pausedMs 0 };
+      dom.btnTimerReset.addEventListener("click", () => {
+        timerState = { status: "idle", date: null, startTimeStr: null, startTimestamp: null, accumulatedMs: 0, pauseStartTimestamp: null, pausedMs: 0 };
         saveJson(STORAGE_TIMER, timerState);
         renderTimerUI();
         ensureTimerTick();
       });
 
-       Mitarbeiter-Auswahl (Geselle & Helfer) 
+      /* Mitarbeiter-Auswahl (Geselle & Helfer) */
       function normalizeEmployeeEntries(raw) {
         if (!Array.isArray(raw)) return [];
         return raw
-          .map((item) = {
-            if (typeof item === string) {
+          .map((item) => {
+            if (typeof item === "string") {
               const name = item.trim();
               if (!name) return null;
-              return { name, role HELPER_LIST.includes(name)  Helfer  Geselle };
+              return { name, role: HELPER_LIST.includes(name) ? "Helfer" : "Geselle" };
             }
-            if (item && typeof item === object && item.name) {
+            if (item && typeof item === "object" && item.name) {
               const name = String(item.name).trim();
-              const role = item.role === Helfer  Helfer  Geselle;
+              const role = item.role === "Helfer" ? "Helfer" : "Geselle";
               return { name, role };
             }
             return null;
@@ -1686,46 +1686,46 @@ body
       }
 
       function formatEmployeeNames(empList) {
-        return empList.map((emp) = `${emp.name} (${emp.role})`).join(, );
+        return empList.map((emp) => `${emp.name} (${emp.role})`).join(", ");
       }
 
       function populateEmployeeDropdowns() {
         const topJourneymen = JOURNEYMAN_LIST.slice(0, 4);
         const restJourneymen = JOURNEYMAN_LIST.slice(4);
         dom.selectJourneymanAdd.innerHTML =
-          `option value=+ Geselle wählen…option` +
-          `optgroup label=Standard-Team (Gesellen)` +
-          topJourneymen.map((name) = `option value=${escapeHtml(name)}${escapeHtml(name)}option`).join() +
-          `optgroup` +
-          `optgroup label=Weitere Gesellen` +
-          restJourneymen.map((name) = `option value=${escapeHtml(name)}${escapeHtml(name)}option`).join() +
-          `optgroup`;
+          `<option value="">+ Geselle wählen…</option>` +
+          `<optgroup label="Standard-Team (Gesellen)">` +
+          topJourneymen.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("") +
+          `</optgroup>` +
+          `<optgroup label="Weitere Gesellen">` +
+          restJourneymen.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("") +
+          `</optgroup>`;
 
         dom.selectHelperAdd.innerHTML =
-          `option value=+ Helfer wählen…option` +
-          HELPER_LIST.map((name) = `option value=${escapeHtml(name)}${escapeHtml(name)}option`).join();
+          `<option value="">+ Helfer wählen…</option>` +
+          HELPER_LIST.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
       }
 
       function renderSelectedEmployees() {
-        const journeymenCount = selectedEmployees.filter((e) = e.role === Geselle).length;
-        const helpersCount = selectedEmployees.filter((e) = e.role === Helfer).length;
+        const journeymenCount = selectedEmployees.filter((e) => e.role === "Geselle").length;
+        const helpersCount = selectedEmployees.filter((e) => e.role === "Helfer").length;
         dom.empCountBadge.textContent =
-          `Anzahl Mitarbeiter ${selectedEmployees.length} (${journeymenCount} Geselle, ${helpersCount} Helfer)`;
+          `Anzahl Mitarbeiter: ${selectedEmployees.length} (${journeymenCount} Geselle, ${helpersCount} Helfer)`;
 
         if (selectedEmployees.length === 0) {
-          dom.empChipsContainer.innerHTML = ;
+          dom.empChipsContainer.innerHTML = "";
         } else {
-          dom.empChipsContainer.innerHTML = selectedEmployees.map((emp) = `
-            span class=emp-chip
-              span${escapeHtml(emp.name)} small style=opacity0.75;(${escapeHtml(emp.role)})smallspan
-              button type=button class=emp-chip-remove data-remove-emp=${escapeHtml(emp.name)} aria-label=${escapeHtml(emp.name)} entfernen×button
-            span
-          `).join();
+          dom.empChipsContainer.innerHTML = selectedEmployees.map((emp) => `
+            <span class="emp-chip">
+              <span>${escapeHtml(emp.name)} <small style="opacity:0.75;">(${escapeHtml(emp.role)})</small></span>
+              <button type="button" class="emp-chip-remove" data-remove-emp="${escapeHtml(emp.name)}" aria-label="${escapeHtml(emp.name)} entfernen">×</button>
+            </span>
+          `).join("");
 
-          dom.empChipsContainer.querySelectorAll([data-remove-emp]).forEach((btn) = {
-            btn.addEventListener(click, () = {
-              const target = btn.getAttribute(data-remove-emp);
-              selectedEmployees = selectedEmployees.filter((n) = n.name !== target);
+          dom.empChipsContainer.querySelectorAll("[data-remove-emp]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = btn.getAttribute("data-remove-emp");
+              selectedEmployees = selectedEmployees.filter((n) => n.name !== target);
               renderSelectedEmployees();
             });
           });
@@ -1735,7 +1735,7 @@ body
 
       function addEmployee(name, role) {
         if (!name) return;
-        const existing = selectedEmployees.find((e) = e.name === name);
+        const existing = selectedEmployees.find((e) => e.name === name);
         if (existing) {
           if (existing.role !== role) {
             existing.role = role;
@@ -1750,58 +1750,58 @@ body
         renderSelectedEmployees();
       }
 
-      dom.btnAddJourneyman.addEventListener(click, () = {
-        addEmployee(dom.selectJourneymanAdd.value, Geselle);
-        dom.selectJourneymanAdd.value = ;
+      dom.btnAddJourneyman.addEventListener("click", () => {
+        addEmployee(dom.selectJourneymanAdd.value, "Geselle");
+        dom.selectJourneymanAdd.value = "";
       });
-      dom.selectJourneymanAdd.addEventListener(change, () = {
-        addEmployee(dom.selectJourneymanAdd.value, Geselle);
-        dom.selectJourneymanAdd.value = ;
+      dom.selectJourneymanAdd.addEventListener("change", () => {
+        addEmployee(dom.selectJourneymanAdd.value, "Geselle");
+        dom.selectJourneymanAdd.value = "";
       });
 
-      dom.btnAddHelper.addEventListener(click, () = {
-        addEmployee(dom.selectHelperAdd.value, Helfer);
-        dom.selectHelperAdd.value = ;
+      dom.btnAddHelper.addEventListener("click", () => {
+        addEmployee(dom.selectHelperAdd.value, "Helfer");
+        dom.selectHelperAdd.value = "";
       });
-      dom.selectHelperAdd.addEventListener(change, () = {
-        addEmployee(dom.selectHelperAdd.value, Helfer);
-        dom.selectHelperAdd.value = ;
+      dom.selectHelperAdd.addEventListener("change", () => {
+        addEmployee(dom.selectHelperAdd.value, "Helfer");
+        dom.selectHelperAdd.value = "";
       });
 
       function syncDisposalCardStyle() {
         const isYes = dom.inputDisposalYes.checked;
         const isNo = dom.inputDisposalNo.checked;
-        dom.disposalYesLabel.classList.toggle(checked-yes, isYes);
-        dom.disposalNoLabel.classList.toggle(checked-no, isNo);
-        if (isYes  isNo) {
-          dom.disposalYesLabel.classList.remove(field-invalid);
-          dom.disposalNoLabel.classList.remove(field-invalid);
+        dom.disposalYesLabel.classList.toggle("checked-yes", isYes);
+        dom.disposalNoLabel.classList.toggle("checked-no", isNo);
+        if (isYes || isNo) {
+          dom.disposalYesLabel.classList.remove("field-invalid");
+          dom.disposalNoLabel.classList.remove("field-invalid");
         }
       }
-      dom.inputDisposalYes.addEventListener(change, syncDisposalCardStyle);
-      dom.inputDisposalNo.addEventListener(change, syncDisposalCardStyle);
+      dom.inputDisposalYes.addEventListener("change", syncDisposalCardStyle);
+      dom.inputDisposalNo.addEventListener("change", syncDisposalCardStyle);
 
       function syncCustomerAbsentState() {
         const isAbsent = Boolean(dom.inputCustomerAbsent && dom.inputCustomerAbsent.checked);
         if (dom.customerAbsentLabel) {
-          dom.customerAbsentLabel.classList.toggle(checked, isAbsent);
+          dom.customerAbsentLabel.classList.toggle("checked", isAbsent);
         }
         if (dom.btnClearSignature) {
           dom.btnClearSignature.disabled = isAbsent;
         }
         if (dom.signatureCanvas) {
-          dom.signatureCanvas.style.opacity = isAbsent  0.45  1;
-          dom.signatureCanvas.style.pointerEvents = isAbsent  none  auto;
+          dom.signatureCanvas.style.opacity = isAbsent ? "0.45" : "1";
+          dom.signatureCanvas.style.pointerEvents = isAbsent ? "none" : "auto";
         }
         if (isAbsent) {
           clearSignatureCanvas(true);
-          dom.sigStatusText.textContent = Kunde nicht anwesend;
+          dom.sigStatusText.textContent = "Kunde nicht anwesend";
         } else if (!currentSignatureDataUrl) {
-          dom.sigStatusText.textContent = Noch keine Unterschrift erfasst;
+          dom.sigStatusText.textContent = "Noch keine Unterschrift erfasst";
         }
       }
       if (dom.inputCustomerAbsent) {
-        dom.inputCustomerAbsent.addEventListener(change, syncCustomerAbsentState);
+        dom.inputCustomerAbsent.addEventListener("change", syncCustomerAbsentState);
       }
 
       function clearFieldValidationMarks() {
@@ -1818,34 +1818,34 @@ body
           dom.signatureBox,
           dom.disposalYesLabel,
           dom.disposalNoLabel
-        ].forEach((node) = node && node.classList.remove(field-invalid));
+        ].forEach((node) => node && node.classList.remove("field-invalid"));
       }
 
-       Kundenunterschrift (HiDPI + Pointer Events) 
+      /* Kundenunterschrift (HiDPI + Pointer Events) */
       function resizeSignatureCanvas() {
         const canvas = dom.signatureCanvas;
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
         const width = Math.max(240, Math.round(rect.width));
         const height = Math.max(120, Math.round(rect.height));
-        const ratio = Math.max(1, window.devicePixelRatio  1);
-        canvas.width = width  ratio;
-        canvas.height = height  ratio;
-        const ctx = canvas.getContext(2d);
+        const ratio = Math.max(1, window.devicePixelRatio || 1);
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        const ctx = canvas.getContext("2d");
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        ctx.lineCap = round;
-        ctx.lineJoin = round;
-        ctx.strokeStyle = #0f172a;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#0f172a";
         ctx.lineWidth = 2.4;
-        ctx.fillStyle = #ffffff;
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, width, height);
 
         if (currentSignatureDataUrl) {
           const img = new Image();
-          img.onload = () = {
+          img.onload = () => {
             ctx.drawImage(img, 0, 0, width, height);
             hasSigStroke = true;
-            dom.sigStatusText.textContent = Unterschrift gespeichert;
+            dom.sigStatusText.textContent = "Unterschrift gespeichert";
           };
           img.src = currentSignatureDataUrl;
         }
@@ -1854,53 +1854,53 @@ body
       function getCanvasPoint(e) {
         const rect = dom.signatureCanvas.getBoundingClientRect();
         return {
-          x e.clientX - rect.left,
-          y e.clientY - rect.top
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
         };
       }
 
       function clearSignatureCanvas(clearSaved = true) {
         const canvas = dom.signatureCanvas;
         const rect = canvas.getBoundingClientRect();
-        const ctx = canvas.getContext(2d);
-        const ratio = Math.max(1, window.devicePixelRatio  1);
+        const ctx = canvas.getContext("2d");
+        const ratio = Math.max(1, window.devicePixelRatio || 1);
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        ctx.fillStyle = #ffffff;
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, rect.width, rect.height);
         if (clearSaved) {
-          currentSignatureDataUrl = ;
+          currentSignatureDataUrl = "";
           hasSigStroke = false;
-          dom.sigStatusText.textContent = Noch keine Unterschrift erfasst;
+          dom.sigStatusText.textContent = "Noch keine Unterschrift erfasst";
         }
       }
 
       function snapshotSignatureCanvas() {
-        if (!hasSigStroke) return ;
+        if (!hasSigStroke) return "";
         try {
-          return dom.signatureCanvas.toDataURL(imagepng);
+          return dom.signatureCanvas.toDataURL("image/png");
         } catch (e) {
-          return currentSignatureDataUrl  ;
+          return currentSignatureDataUrl || "";
         }
       }
 
-      dom.signatureCanvas.addEventListener(pointerdown, (e) = {
+      dom.signatureCanvas.addEventListener("pointerdown", (e) => {
         e.preventDefault();
         dom.signatureCanvas.setPointerCapture(e.pointerId);
         isDrawingSignature = true;
         hasSigStroke = true;
         lastSigPoint = getCanvasPoint(e);
-        const ctx = dom.signatureCanvas.getContext(2d);
+        const ctx = dom.signatureCanvas.getContext("2d");
         ctx.beginPath();
         ctx.moveTo(lastSigPoint.x, lastSigPoint.y);
         ctx.lineTo(lastSigPoint.x + 0.1, lastSigPoint.y + 0.1);
         ctx.stroke();
       });
 
-      dom.signatureCanvas.addEventListener(pointermove, (e) = {
+      dom.signatureCanvas.addEventListener("pointermove", (e) => {
         if (!isDrawingSignature) return;
         e.preventDefault();
         const pt = getCanvasPoint(e);
-        const ctx = dom.signatureCanvas.getContext(2d);
+        const ctx = dom.signatureCanvas.getContext("2d");
         ctx.beginPath();
         ctx.moveTo(lastSigPoint.x, lastSigPoint.y);
         ctx.lineTo(pt.x, pt.y);
@@ -1916,75 +1916,75 @@ body
           dom.signatureCanvas.releasePointerCapture(e.pointerId);
         }
         currentSignatureDataUrl = snapshotSignatureCanvas();
-        dom.sigStatusText.textContent = currentSignatureDataUrl  Unterschrift erfasst  Noch keine Unterschrift erfasst;
+        dom.sigStatusText.textContent = currentSignatureDataUrl ? "Unterschrift erfasst" : "Noch keine Unterschrift erfasst";
       }
 
-      dom.signatureCanvas.addEventListener(pointerup, endSignatureStroke);
-      dom.signatureCanvas.addEventListener(pointercancel, endSignatureStroke);
-      dom.btnClearSignature.addEventListener(click, () = clearSignatureCanvas(true));
-      window.addEventListener(resize, resizeSignatureCanvas);
+      dom.signatureCanvas.addEventListener("pointerup", endSignatureStroke);
+      dom.signatureCanvas.addEventListener("pointercancel", endSignatureStroke);
+      dom.btnClearSignature.addEventListener("click", () => clearSignatureCanvas(true));
+      window.addEventListener("resize", resizeSignatureCanvas);
 
       function resetForm() {
         editingId = null;
         selectedEmployees = [];
         clearFieldValidationMarks();
-        dom.editBanner.classList.remove(active);
-        dom.btnSaveEntry.textContent = Eintrag speichern;
+        dom.editBanner.classList.remove("active");
+        dom.btnSaveEntry.textContent = "Eintrag speichern";
         dom.entryForm.reset();
         dom.inputDisposalYes.checked = false;
         dom.inputDisposalNo.checked = false;
         syncDisposalCardStyle();
         dom.inputDate.value = todayIso();
-        dom.inputInvoiceRecipient.value = ;
-        dom.inputStart.value = 0700;
-        dom.inputEnd.value = 1600;
-        dom.inputPause.value = String(settings.defaultPause  0.5);
-        dom.inputTravel.value = 0;
-        dom.inputCustomerEmail.value = settings.defaultCustomerEmail  ;
-        dom.inputCustomerSigner.value = ;
+        dom.inputInvoiceRecipient.value = "";
+        dom.inputStart.value = "07:00";
+        dom.inputEnd.value = "16:00";
+        dom.inputPause.value = String(settings.defaultPause ?? 0.5);
+        dom.inputTravel.value = "0";
+        dom.inputCustomerEmail.value = settings.defaultCustomerEmail || "";
+        dom.inputCustomerSigner.value = "";
         if (dom.inputCustomerAbsent) dom.inputCustomerAbsent.checked = false;
         clearSignatureCanvas(true);
         syncCustomerAbsentState();
         renderSelectedEmployees();
       }
 
-      dom.btnCancelEdit.addEventListener(click, resetForm);
+      dom.btnCancelEdit.addEventListener("click", resetForm);
 
-      dom.entryForm.addEventListener(submit, (e) = {
+      dom.entryForm.addEventListener("submit", (e) => {
         e.preventDefault();
         clearFieldValidationMarks();
 
         const missing = [];
-        const markMissing = (node, label) = {
-          if (node) node.classList.add(field-invalid);
+        const markMissing = (node, label) => {
+          if (node) node.classList.add("field-invalid");
           missing.push(label);
         };
 
-        if (!dom.inputDate.value) markMissing(dom.inputDate, Datum);
-        if (!dom.inputProjectFileNo.value.trim()) markMissing(dom.inputProjectFileNo, Projektakten-Nummer);
-        if (!dom.inputProject.value.trim()) markMissing(dom.inputProject, Baustelle);
-        if (!dom.inputInvoiceRecipient.value.trim()) markMissing(dom.inputInvoiceRecipient, Rechnungsempfänger);
-        if (!dom.inputStart.value) markMissing(dom.inputStart, Von);
-        if (!dom.inputEnd.value) markMissing(dom.inputEnd, Bis);
-        if (selectedEmployees.length === 0) missing.push(Mitarbeiter);
+        if (!dom.inputDate.value) markMissing(dom.inputDate, "Datum");
+        if (!dom.inputProjectFileNo.value.trim()) markMissing(dom.inputProjectFileNo, "Projektakten-Nummer");
+        if (!dom.inputProject.value.trim()) markMissing(dom.inputProject, "Baustelle");
+        if (!dom.inputInvoiceRecipient.value.trim()) markMissing(dom.inputInvoiceRecipient, "Rechnungsempfänger");
+        if (!dom.inputStart.value) markMissing(dom.inputStart, "Von");
+        if (!dom.inputEnd.value) markMissing(dom.inputEnd, "Bis");
+        if (selectedEmployees.length === 0) missing.push("Mitarbeiter");
         const signatureDataUrl = (dom.inputCustomerAbsent && dom.inputCustomerAbsent.checked)
-           
-           snapshotSignatureCanvas();
+          ? ""
+          : snapshotSignatureCanvas();
         const customerAbsent = Boolean(dom.inputCustomerAbsent && dom.inputCustomerAbsent.checked);
 
-        const hasDisposalChoice = dom.inputDisposalYes.checked  dom.inputDisposalNo.checked;
+        const hasDisposalChoice = dom.inputDisposalYes.checked || dom.inputDisposalNo.checked;
         if (!hasDisposalChoice) {
-          dom.disposalYesLabel.classList.add(field-invalid);
-          dom.disposalNoLabel.classList.add(field-invalid);
-          missing.push(Entsorgung (JaNein));
+          dom.disposalYesLabel.classList.add("field-invalid");
+          dom.disposalNoLabel.classList.add("field-invalid");
+          missing.push("Entsorgung (Ja/Nein)");
         }
 
-        if (missing.length  0) {
-          const firstInvalid = dom.entryForm.querySelector(.field-invalid);
-          if (firstInvalid && typeof firstInvalid.scrollIntoView === function) {
-            firstInvalid.scrollIntoView({ behavior smooth, block center });
+        if (missing.length > 0) {
+          const firstInvalid = dom.entryForm.querySelector(".field-invalid");
+          if (firstInvalid && typeof firstInvalid.scrollIntoView === "function") {
+            firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
           }
-          showToast(`Bitte ausfüllen ${missing.slice(0, 3).join(, )}${missing.length  3  …  }`);
+          showToast(`Bitte ausfüllen: ${missing.slice(0, 3).join(", ")}${missing.length > 3 ? "…" : ""}`);
           return;
         }
 
@@ -1997,38 +1997,38 @@ body
         const disposalValue = dom.inputDisposalYes.checked;
 
         const entry = {
-          id editingId  (e_ + Date.now() + _ + Math.random().toString(36).slice(2, 6)),
-          date dom.inputDate.value,
-          projectFileNo dom.inputProjectFileNo.value.trim(),
-          project dom.inputProject.value.trim(),
-          invoiceRecipient dom.inputInvoiceRecipient.value.trim(),
+          id: editingId || ("e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          date: dom.inputDate.value,
+          projectFileNo: dom.inputProjectFileNo.value.trim(),
+          project: dom.inputProject.value.trim(),
+          invoiceRecipient: dom.inputInvoiceRecipient.value.trim(),
           start,
           end,
           pauseHours,
           travelHours,
           netHours,
           totalHours,
-          employees selectedEmployees.map((emp) = ({ ...emp })),
-          employeeCount selectedEmployees.length,
-          notes dom.inputNotes.value.trim(),
-          material dom.inputMaterial.value.trim(),
-          customerEmail dom.inputCustomerEmail.value.trim(),
-          customerSigner customerAbsent    dom.inputCustomerSigner.value.trim(),
+          employees: selectedEmployees.map((emp) => ({ ...emp })),
+          employeeCount: selectedEmployees.length,
+          notes: dom.inputNotes.value.trim(),
+          material: dom.inputMaterial.value.trim(),
+          customerEmail: dom.inputCustomerEmail.value.trim(),
+          customerSigner: customerAbsent ? "" : dom.inputCustomerSigner.value.trim(),
           customerAbsent,
           signatureDataUrl,
-          disposal disposalValue
+          disposal: disposalValue
         };
 
         if (editingId) {
-          const idx = entries.findIndex((item) = item.id === editingId);
+          const idx = entries.findIndex((item) => item.id === editingId);
           if (idx !== -1) entries[idx] = entry;
-          showToast(Eintrag aktualisiert);
+          showToast("Eintrag aktualisiert");
         } else {
           entries.push(entry);
-          showToast(Eintrag gespeichert);
+          showToast("Eintrag gespeichert");
         }
 
-        const [y, m] = entry.date.split(-).map(Number);
+        const [y, m] = entry.date.split("-").map(Number);
         viewYear = y;
         viewMonth = m - 1;
 
@@ -2037,17 +2037,17 @@ body
         renderAll();
       });
 
-       Rendern 
+      /* Rendern */
       function getMonthEntries() {
         const prefix = `${viewYear}-${pad2(viewMonth + 1)}-`;
         return entries
-          .filter((e) = e.date && e.date.startsWith(prefix))
-          .sort((a, b) = (a.date + a.start).localeCompare(b.date + b.start));
+          .filter((e) => e.date && e.date.startsWith(prefix))
+          .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
       }
 
       function renderHeader() {
-        const sub = [settings.employee, settings.company].filter(Boolean).join( • );
-        dom.headerEmployee.textContent = sub  `${sub} • 0,25-Std.-Takt`  Fa. Reizer • 0,25-Std.-Takt;
+        const sub = [settings.employee, settings.company].filter(Boolean).join(" • ");
+        dom.headerEmployee.textContent = sub ? `${sub} • 0,25-Std.-Takt` : "Fa. Reizer • 0,25-Std.-Takt";
         const label = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
         dom.currentMonthLabel.textContent = label;
         dom.listMonthBadge.textContent = label;
@@ -2059,9 +2059,9 @@ body
         let sumTravel = 0;
         let sumTotal = 0;
 
-        list.forEach((e) = {
-          const net = calcNetHoursQuarter(e.start, e.end, e.pauseHours  0);
-          const travel = roundToQuarterHour(e.travelHours  0);
+        list.forEach((e) => {
+          const net = calcNetHoursQuarter(e.start, e.end, e.pauseHours ?? 0);
+          const travel = roundToQuarterHour(e.travelHours ?? 0);
           sumNet += net;
           sumTravel += travel;
           sumTotal += net + travel;
@@ -2073,160 +2073,160 @@ body
         dom.kpiTotalHours.textContent = formatQuarterHours(sumTotal);
 
         if (list.length === 0) {
-          dom.entryList.innerHTML = `div class=empty-stateNoch keine Einträge für ${MONTH_NAMES[viewMonth]} ${viewYear}.brNutze die Stechuhr oder das Formular oben.div`;
+          dom.entryList.innerHTML = `<div class="empty-state">Noch keine Einträge für ${MONTH_NAMES[viewMonth]} ${viewYear}.<br>Nutze die Stechuhr oder das Formular oben.</div>`;
           return;
         }
 
         const reversed = [...list].reverse();
-        dom.entryList.innerHTML = reversed.map((e) = {
-          const pause = roundToQuarterHour(e.pauseHours  0);
-          const travel = roundToQuarterHour(e.travelHours  0);
+        dom.entryList.innerHTML = reversed.map((e) => {
+          const pause = roundToQuarterHour(e.pauseHours ?? 0);
+          const travel = roundToQuarterHour(e.travelHours ?? 0);
           const net = calcNetHoursQuarter(e.start, e.end, pause);
           const total = roundToQuarterHour(net + travel);
           const empList = normalizeEmployeeEntries(e.employees);
-          const empCount = typeof e.employeeCount === number  e.employeeCount  empList.length;
-          const journeymenCount = empList.filter((x) = x.role === Geselle).length;
-          const helpersCount = empList.filter((x) = x.role === Helfer).length;
+          const empCount = typeof e.employeeCount === "number" ? e.employeeCount : empList.length;
+          const journeymenCount = empList.filter((x) => x.role === "Geselle").length;
+          const helpersCount = empList.filter((x) => x.role === "Helfer").length;
           return `
-            article class=entry-card
-              div class=entry-top
-                div class=entry-date
+            <article class="entry-card">
+              <div class="entry-top">
+                <div class="entry-date">
                   ${getWeekdayDE(e.date)}, ${formatDateDE(e.date)}
-                  ${e.projectFileNo  `span class=entry-file-no${escapeHtml(e.projectFileNo)}span`  }
-                div
-                div class=entry-hours${formatQuarterHours(total)}div
-              div
-              div class=entry-project${escapeHtml(e.project)}div
-              ${e.invoiceRecipient  `div class=entry-metaspan🧾 Rechnungsempfänger ${escapeHtml(e.invoiceRecipient)}spandiv`  }
-              div class=entry-meta
-                span🕒 ${escapeHtml(e.start)}–${escapeHtml(e.end)}span
-                span☕ Pause ${formatQuarterHours(pause)}span
-                span🚐 An-Abf. ${formatQuarterHours(travel)}span
-                span⚙️ Netto ${formatQuarterHours(net)}span
-                ${empCount  0  `span∑ Personal ${formatQuarterHours(total  empCount)}span`  }
-              div
-              ${(empCount  0  e.disposal)  `
-                div class=entry-badge-row
-                  ${empCount  0  `span class=badge-emp👥 ${empCount} Mitarbeiter (${journeymenCount} Geselle, ${helpersCount} Helfer) ${escapeHtml(formatEmployeeNames(empList))}span`  }
-                  ${e.disposal  `span class=badge-disposal♻️ Entsorgung durch Fa. Reizerspan`  }
-                div
-              `  }
-              ${e.notes  `div class=entry-notes${escapeHtml(e.notes)}div`  }
-              ${e.material  `div class=entry-materialstrongMaterialstrong ${escapeHtml(e.material)}div`  }
-              ${(e.customerAbsent  e.signatureDataUrl  e.customerSigner)  `
-                div class=entry-material
-                  strongKundenunterschriftstrong ${e.customerAbsent
-                     Kunde nicht anwesend
-                     escapeHtml(e.customerSigner  Ohne Namen)}
-                  ${(!e.customerAbsent && e.signatureDataUrl)  `img src=${e.signatureDataUrl} alt=Kundenunterschrift class=sig-preview-img `  }
-                div
-              `  }
-              div class=entry-actions
-                button class=btn-sm data-mail=${e.id}Mail an Kunde &amp; Firmabutton
-                button class=btn-sm data-edit=${e.id}Bearbeitenbutton
-                button class=btn-sm danger data-delete=${e.id}Löschenbutton
-              div
-            article
+                  ${e.projectFileNo ? `<span class="entry-file-no">${escapeHtml(e.projectFileNo)}</span>` : ""}
+                </div>
+                <div class="entry-hours">${formatQuarterHours(total)}</div>
+              </div>
+              <div class="entry-project">${escapeHtml(e.project)}</div>
+              ${e.invoiceRecipient ? `<div class="entry-meta"><span>🧾 Rechnungsempfänger: ${escapeHtml(e.invoiceRecipient)}</span></div>` : ""}
+              <div class="entry-meta">
+                <span>🕒 ${escapeHtml(e.start)}–${escapeHtml(e.end)}</span>
+                <span>☕ Pause: ${formatQuarterHours(pause)}</span>
+                <span>🚐 An-/Abf.: ${formatQuarterHours(travel)}</span>
+                <span>⚙️ Netto: ${formatQuarterHours(net)}</span>
+                ${empCount > 0 ? `<span>∑ Personal: ${formatQuarterHours(total * empCount)}</span>` : ""}
+              </div>
+              ${(empCount > 0 || e.disposal) ? `
+                <div class="entry-badge-row">
+                  ${empCount > 0 ? `<span class="badge-emp">👥 ${empCount} Mitarbeiter (${journeymenCount} Geselle, ${helpersCount} Helfer): ${escapeHtml(formatEmployeeNames(empList))}</span>` : ""}
+                  ${e.disposal ? `<span class="badge-disposal">♻️ Entsorgung durch Fa. Reizer</span>` : ""}
+                </div>
+              ` : ""}
+              ${e.notes ? `<div class="entry-notes">${escapeHtml(e.notes)}</div>` : ""}
+              ${e.material ? `<div class="entry-material"><strong>Material:</strong> ${escapeHtml(e.material)}</div>` : ""}
+              ${(e.customerAbsent || e.signatureDataUrl || e.customerSigner) ? `
+                <div class="entry-material">
+                  <strong>Kundenunterschrift:</strong> ${e.customerAbsent
+                    ? "Kunde nicht anwesend"
+                    : escapeHtml(e.customerSigner || "Ohne Namen")}
+                  ${(!e.customerAbsent && e.signatureDataUrl) ? `<img src="${e.signatureDataUrl}" alt="Kundenunterschrift" class="sig-preview-img" />` : ""}
+                </div>
+              ` : ""}
+              <div class="entry-actions">
+                <button class="btn-sm" data-mail="${e.id}">Mail an Kunde &amp; Firma</button>
+                <button class="btn-sm" data-edit="${e.id}">Bearbeiten</button>
+                <button class="btn-sm danger" data-delete="${e.id}">Löschen</button>
+              </div>
+            </article>
           `;
-        }).join();
+        }).join("");
 
-        dom.entryList.querySelectorAll([data-mail]).forEach((btn) = {
-          btn.addEventListener(click, () = sendEntryMail(btn.getAttribute(data-mail)));
+        dom.entryList.querySelectorAll("[data-mail]").forEach((btn) => {
+          btn.addEventListener("click", () => sendEntryMail(btn.getAttribute("data-mail")));
         });
-        dom.entryList.querySelectorAll([data-edit]).forEach((btn) = {
-          btn.addEventListener(click, () = startEdit(btn.getAttribute(data-edit)));
+        dom.entryList.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => startEdit(btn.getAttribute("data-edit")));
         });
-        dom.entryList.querySelectorAll([data-delete]).forEach((btn) = {
-          btn.addEventListener(click, () = openDeleteModal(btn.getAttribute(data-delete)));
+        dom.entryList.querySelectorAll("[data-delete]").forEach((btn) => {
+          btn.addEventListener("click", () => openDeleteModal(btn.getAttribute("data-delete")));
         });
       }
 
       function startEdit(id) {
-        const entry = entries.find((e) = e.id === id);
+        const entry = entries.find((e) => e.id === id);
         if (!entry) return;
         editingId = id;
         dom.inputDate.value = entry.date;
-        dom.inputProjectFileNo.value = entry.projectFileNo  ;
+        dom.inputProjectFileNo.value = entry.projectFileNo || "";
         dom.inputProject.value = entry.project;
-        dom.inputInvoiceRecipient.value = entry.invoiceRecipient  ;
+        dom.inputInvoiceRecipient.value = entry.invoiceRecipient || "";
         dom.inputStart.value = roundTimeStrTo15(entry.start);
         dom.inputEnd.value = roundTimeStrTo15(entry.end);
-        dom.inputPause.value = String(roundToQuarterHour(entry.pauseHours  0.5));
-        dom.inputTravel.value = String(roundToQuarterHour(entry.travelHours  0));
+        dom.inputPause.value = String(roundToQuarterHour(entry.pauseHours ?? 0.5));
+        dom.inputTravel.value = String(roundToQuarterHour(entry.travelHours ?? 0));
         selectedEmployees = normalizeEmployeeEntries(entry.employees);
-        dom.inputNotes.value = entry.notes  ;
-        dom.inputMaterial.value = entry.material  ;
-        dom.inputCustomerEmail.value = entry.customerEmail  settings.defaultCustomerEmail  ;
-        dom.inputCustomerSigner.value = entry.customerSigner  ;
+        dom.inputNotes.value = entry.notes || "";
+        dom.inputMaterial.value = entry.material || "";
+        dom.inputCustomerEmail.value = entry.customerEmail || settings.defaultCustomerEmail || "";
+        dom.inputCustomerSigner.value = entry.customerSigner || "";
         if (dom.inputCustomerAbsent) dom.inputCustomerAbsent.checked = Boolean(entry.customerAbsent);
-        currentSignatureDataUrl = entry.customerAbsent    (entry.signatureDataUrl  );
+        currentSignatureDataUrl = entry.customerAbsent ? "" : (entry.signatureDataUrl || "");
         hasSigStroke = Boolean(currentSignatureDataUrl);
         resizeSignatureCanvas();
         syncCustomerAbsentState();
         dom.inputDisposalYes.checked = entry.disposal === true;
         dom.inputDisposalNo.checked = entry.disposal === false;
         syncDisposalCardStyle();
-        dom.editBanner.classList.add(active);
-        dom.btnSaveEntry.textContent = Änderungen speichern;
+        dom.editBanner.classList.add("active");
+        dom.btnSaveEntry.textContent = "Änderungen speichern";
         renderSelectedEmployees();
-        switchTab(manual);
-        window.scrollTo({ top 0, behavior smooth });
+        switchTab("manual");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function openDeleteModal(id) {
         pendingDeleteId = id;
-        dom.modalConfirmDelete.classList.add(open);
+        dom.modalConfirmDelete.classList.add("open");
       }
 
-      dom.btnCancelDelete.addEventListener(click, () = {
+      dom.btnCancelDelete.addEventListener("click", () => {
         pendingDeleteId = null;
-        dom.modalConfirmDelete.classList.remove(open);
+        dom.modalConfirmDelete.classList.remove("open");
       });
 
-      dom.btnConfirmDelete.addEventListener(click, () = {
+      dom.btnConfirmDelete.addEventListener("click", () => {
         if (pendingDeleteId) {
-          entries = entries.filter((e) = e.id !== pendingDeleteId);
+          entries = entries.filter((e) => e.id !== pendingDeleteId);
           saveJson(STORAGE_ENTRIES, entries);
           if (editingId === pendingDeleteId) resetForm();
           pendingDeleteId = null;
           renderAll();
-          showToast(Eintrag gelöscht);
+          showToast("Eintrag gelöscht");
         }
-        dom.modalConfirmDelete.classList.remove(open);
+        dom.modalConfirmDelete.classList.remove("open");
       });
 
-      dom.btnPrevMonth.addEventListener(click, () = {
+      dom.btnPrevMonth.addEventListener("click", () => {
         viewMonth--;
-        if (viewMonth  0) { viewMonth = 11; viewYear--; }
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
         renderAll();
       });
 
-      dom.btnNextMonth.addEventListener(click, () = {
+      dom.btnNextMonth.addEventListener("click", () => {
         viewMonth++;
-        if (viewMonth  11) { viewMonth = 0; viewYear++; }
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
         renderAll();
       });
 
-       Einstellungen 
-      dom.btnOpenSettings.addEventListener(click, () = {
-        dom.setEmployee.value = settings.employee  ;
-        dom.setCompany.value = settings.company  Fa. Reizer;
-        dom.setCompanyEmail.value = settings.companyEmail  ;
-        dom.setDefaultCustomerEmail.value = settings.defaultCustomerEmail  ;
-        dom.setDefaultPause.value = String(settings.defaultPause  0.5);
-        dom.modalSettings.classList.add(open);
+      /* Einstellungen */
+      dom.btnOpenSettings.addEventListener("click", () => {
+        dom.setEmployee.value = settings.employee || "";
+        dom.setCompany.value = settings.company || "Fa. Reizer";
+        dom.setCompanyEmail.value = settings.companyEmail || "";
+        dom.setDefaultCustomerEmail.value = settings.defaultCustomerEmail || "";
+        dom.setDefaultPause.value = String(settings.defaultPause ?? 0.5);
+        dom.modalSettings.classList.add("open");
       });
 
-      dom.btnCloseSettings.addEventListener(click, () = dom.modalSettings.classList.remove(open));
+      dom.btnCloseSettings.addEventListener("click", () => dom.modalSettings.classList.remove("open"));
 
-      dom.settingsForm.addEventListener(submit, (e) = {
+      dom.settingsForm.addEventListener("submit", (e) => {
         e.preventDefault();
         settings = {
-          employee dom.setEmployee.value.trim(),
-          company dom.setCompany.value.trim()  Fa. Reizer,
-          companyEmail dom.setCompanyEmail.value.trim(),
-          defaultCustomerEmail dom.setDefaultCustomerEmail.value.trim(),
-          defaultPause roundToQuarterHour(dom.setDefaultPause.value)
+          employee: dom.setEmployee.value.trim(),
+          company: dom.setCompany.value.trim() || "Fa. Reizer",
+          companyEmail: dom.setCompanyEmail.value.trim(),
+          defaultCustomerEmail: dom.setDefaultCustomerEmail.value.trim(),
+          defaultPause: roundToQuarterHour(dom.setDefaultPause.value)
         };
         saveJson(STORAGE_SETTINGS, settings);
         if (!editingId) {
@@ -2235,289 +2235,289 @@ body
         }
         updateLiveCalc();
         renderHeader();
-        dom.modalSettings.classList.remove(open);
-        showToast(Einstellungen gespeichert);
+        dom.modalSettings.classList.remove("open");
+        showToast("Einstellungen gespeichert");
       });
 
-       E-Mail-Versand an Kunde & Firma (PDF-Workflow) 
+      /* E-Mail-Versand an Kunde & Firma (PDF-Workflow) */
       function buildMailtoUrl(toEmail, ccEmail, subject, body) {
         const params = [];
         if (ccEmail) params.push(`cc=${encodeURIComponent(ccEmail)}`);
         params.push(`subject=${encodeURIComponent(subject)}`);
         params.push(`body=${encodeURIComponent(body)}`);
-        return `mailto${encodeURIComponent(toEmail  )}${params.join(&)}`;
+        return `mailto:${encodeURIComponent(toEmail || "")}?${params.join("&")}`;
       }
 
       function sendEntryMail(id) {
-        const e = entries.find((item) = item.id === id);
+        const e = entries.find((item) => item.id === id);
         if (!e) return;
 
-        const pause = roundToQuarterHour(e.pauseHours  0);
-        const travel = roundToQuarterHour(e.travelHours  0);
+        const pause = roundToQuarterHour(e.pauseHours ?? 0);
+        const travel = roundToQuarterHour(e.travelHours ?? 0);
         const net = calcNetHoursQuarter(e.start, e.end, pause);
         const total = roundToQuarterHour(net + travel);
         const empList = normalizeEmployeeEntries(e.employees);
-        const empCount = typeof e.employeeCount === number  e.employeeCount  empList.length;
-        const journeymenCount = empList.filter((x) = x.role === Geselle).length;
-        const helpersCount = empList.filter((x) = x.role === Helfer).length;
-        const personHours = total  (empCount  0  empCount  1);
+        const empCount = typeof e.employeeCount === "number" ? e.employeeCount : empList.length;
+        const journeymenCount = empList.filter((x) => x.role === "Geselle").length;
+        const helpersCount = empList.filter((x) => x.role === "Helfer").length;
+        const personHours = total * (empCount > 0 ? empCount : 1);
 
-        const toEmail = e.customerEmail  settings.defaultCustomerEmail  ;
-        const ccEmail = settings.companyEmail  ;
+        const toEmail = e.customerEmail || settings.defaultCustomerEmail || "";
+        const ccEmail = settings.companyEmail || "";
 
-        const subject = `Stundenzettel ${settings.company  Fa. Reizer} – ${e.projectFileNo  e.projectFileNo +  –   }${e.project} (${formatDateDE(e.date)})`;
+        const subject = `Stundenzettel ${settings.company || "Fa. Reizer"} – ${e.projectFileNo ? e.projectFileNo + " – " : ""}${e.project} (${formatDateDE(e.date)})`;
         const lines = [
-          Guten Tag,,
-          ,
-          `anbei erhalten Sie den Stundenzettel der ${settings.company  Fa. Reizer} (bitte die zuvor als PDF gespeicherte Datei anhängen)`,
-          ,
-          `Datum ${getWeekdayDE(e.date)}, ${formatDateDE(e.date)}`,
-          `Projektakten-Nr. ${e.projectFileNo  –}`,
-          `Baustelle  Kunde ${e.project}`,
-          `Rechnungsempfänger ${e.invoiceRecipient  –}`,
-          `Zeiten ${e.start}–${e.end} Uhr (Pause ${formatQuarterHours(pause)})`,
-          `Arbeitszeit Netto ${formatQuarterHours(net)}`,
-          `An-Abfahrt ${formatQuarterHours(travel)}`,
-          `Gesamt pro Person ${formatQuarterHours(total)}`,
-          `Mitarbeiter (${empCount}  ${journeymenCount} Geselle, ${helpersCount} Helfer) ${empList.length  formatEmployeeNames(empList)  –}`,
-          `Gesamt-Personalstunden ${formatQuarterHours(personHours)}`,
-          e.disposal  Hinweis Entsorgung durch Fa. Reizer  ,
-          e.notes  `Tätigkeit ${e.notes}`  ,
-          e.material  `Materialien ${e.material}`  ,
-          e.customerAbsent  Kundenunterschrift Kunde nicht anwesend  `Unterzeichner Kunde ${e.customerSigner  –}`,
-          ,
-          Mit freundlichen Grüßen,
-          settings.employee  settings.company  Fa. Reizer
-        ].filter((line) = line !== );
+          "Guten Tag,",
+          "",
+          `anbei erhalten Sie den Stundenzettel der ${settings.company || "Fa. Reizer"} (bitte die zuvor als PDF gespeicherte Datei anhängen):`,
+          "",
+          `Datum: ${getWeekdayDE(e.date)}, ${formatDateDE(e.date)}`,
+          `Projektakten-Nr.: ${e.projectFileNo || "–"}`,
+          `Baustelle / Kunde: ${e.project}`,
+          `Rechnungsempfänger: ${e.invoiceRecipient || "–"}`,
+          `Zeiten: ${e.start}–${e.end} Uhr (Pause: ${formatQuarterHours(pause)})`,
+          `Arbeitszeit Netto: ${formatQuarterHours(net)}`,
+          `An-/Abfahrt: ${formatQuarterHours(travel)}`,
+          `Gesamt pro Person: ${formatQuarterHours(total)}`,
+          `Mitarbeiter (${empCount} | ${journeymenCount} Geselle, ${helpersCount} Helfer): ${empList.length ? formatEmployeeNames(empList) : "–"}`,
+          `Gesamt-Personalstunden: ${formatQuarterHours(personHours)}`,
+          e.disposal ? "Hinweis: Entsorgung durch Fa. Reizer" : "",
+          e.notes ? `Tätigkeit: ${e.notes}` : "",
+          e.material ? `Materialien: ${e.material}` : "",
+          e.customerAbsent ? "Kundenunterschrift: Kunde nicht anwesend" : `Unterzeichner Kunde: ${e.customerSigner || "–"}`,
+          "",
+          "Mit freundlichen Grüßen",
+          settings.employee || settings.company || "Fa. Reizer"
+        ].filter((line) => line !== "");
 
-        if (navigator.share && window.location.protocol.startsWith(http)) {
-          navigator.share({ title subject, text lines.join(n) }).catch(() = {});
+        if (navigator.share && window.location.protocol.startsWith("http")) {
+          navigator.share({ title: subject, text: lines.join("\n") }).catch(() => {});
         }
-        window.location.href = buildMailtoUrl(toEmail, ccEmail, subject, lines.join(n));
-        showToast(E-Mail an Kunde & Firma vorbereitet (PDF anhängen));
+        window.location.href = buildMailtoUrl(toEmail, ccEmail, subject, lines.join("\n"));
+        showToast("E-Mail an Kunde & Firma vorbereitet (PDF anhängen)");
       }
 
-       PDF  Drucken 
-      dom.btnPrintPdf.addEventListener(click, () = {
+      /* PDF / Drucken */
+      dom.btnPrintPdf.addEventListener("click", () => {
         const list = getMonthEntries();
         let sumTravel = 0;
         let sumNet = 0;
         let sumPerson = 0;
         let latestSig = null;
 
-        el(printCompany).textContent = settings.company  Fa. Reizer;
-        el(printEmployee).textContent = settings.employee  _______________________;
-        el(printMonth).textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
-        el(printCreated).textContent = formatDateDE(todayIso());
+        el("printCompany").textContent = settings.company || "Fa. Reizer";
+        el("printEmployee").textContent = settings.employee || "_______________________";
+        el("printMonth").textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+        el("printCreated").textContent = formatDateDE(todayIso());
 
-        const tbody = el(printTableBody);
+        const tbody = el("printTableBody");
         if (list.length === 0) {
-          tbody.innerHTML = `trtd colspan=8 style=text-aligncenter;padding14px;Keine Einträge in diesem Monat.tdtr`;
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:14px;">Keine Einträge in diesem Monat.</td></tr>`;
         } else {
-          tbody.innerHTML = list.map((e) = {
-            const pause = roundToQuarterHour(e.pauseHours  0);
-            const travel = roundToQuarterHour(e.travelHours  0);
+          tbody.innerHTML = list.map((e) => {
+            const pause = roundToQuarterHour(e.pauseHours ?? 0);
+            const travel = roundToQuarterHour(e.travelHours ?? 0);
             const net = calcNetHoursQuarter(e.start, e.end, pause);
             const total = roundToQuarterHour(net + travel);
             const empList = normalizeEmployeeEntries(e.employees);
-            const empCount = typeof e.employeeCount === number  e.employeeCount  empList.length;
-            const journeymenCount = empList.filter((x) = x.role === Geselle).length;
-            const helpersCount = empList.filter((x) = x.role === Helfer).length;
+            const empCount = typeof e.employeeCount === "number" ? e.employeeCount : empList.length;
+            const journeymenCount = empList.filter((x) => x.role === "Geselle").length;
+            const helpersCount = empList.filter((x) => x.role === "Helfer").length;
 
             sumTravel += travel;
             sumNet += net;
-            sumPerson += total  (empCount  0  empCount  1);
-            if (e.customerAbsent  e.signatureDataUrl  e.customerSigner) {
+            sumPerson += total * (empCount > 0 ? empCount : 1);
+            if (e.customerAbsent || e.signatureDataUrl || e.customerSigner) {
               latestSig = e;
             }
             const disposalText = e.disposal
-               `span class=print-disposal-noteEntsorgung durch Fa. Reizerspan`
-               Nein;
-            const empSummary = empCount  0
-               `${empCount} (${journeymenCount}G${helpersCount}H) ${escapeHtml(formatEmployeeNames(empList))}`
-               –;
+              ? `<span class="print-disposal-note">Entsorgung durch Fa. Reizer</span>`
+              : "Nein";
+            const empSummary = empCount > 0
+              ? `${empCount} (${journeymenCount}G/${helpersCount}H): ${escapeHtml(formatEmployeeNames(empList))}`
+              : "–";
             return `
-              tr
-                td${escapeHtml(getWeekdayDE(e.date))}, ${escapeHtml(formatDateDE(e.date))}td
-                td${escapeHtml(e.projectFileNo  –)}td
-                td
-                  strong${escapeHtml(e.project)}strong
-                  ${e.invoiceRecipient  `brsmallRechnung ${escapeHtml(e.invoiceRecipient)}small`  }
-                  ${e.notes  `br${escapeHtml(e.notes)}`  }
-                  ${e.material  `brsmallMaterial ${escapeHtml(e.material)}small`  }
-                td
-                td${empSummary}td
-                td${escapeHtml(e.start)}–${escapeHtml(e.end)}brsmallPause ${formatQuarterHours(pause)}smalltd
-                td class=num${formatQuarterHours(travel)}td
-                td class=num${formatQuarterHours(net)}td
-                td${disposalText}td
-              tr
+              <tr>
+                <td>${escapeHtml(getWeekdayDE(e.date))}, ${escapeHtml(formatDateDE(e.date))}</td>
+                <td>${escapeHtml(e.projectFileNo || "–")}</td>
+                <td>
+                  <strong>${escapeHtml(e.project)}</strong>
+                  ${e.invoiceRecipient ? `<br><small>Rechnung: ${escapeHtml(e.invoiceRecipient)}</small>` : ""}
+                  ${e.notes ? `<br>${escapeHtml(e.notes)}` : ""}
+                  ${e.material ? `<br><small>Material: ${escapeHtml(e.material)}</small>` : ""}
+                </td>
+                <td>${empSummary}</td>
+                <td>${escapeHtml(e.start)}–${escapeHtml(e.end)}<br><small>Pause: ${formatQuarterHours(pause)}</small></td>
+                <td class="num">${formatQuarterHours(travel)}</td>
+                <td class="num">${formatQuarterHours(net)}</td>
+                <td>${disposalText}</td>
+              </tr>
             `;
-          }).join();
+          }).join("");
         }
 
-        el(printTotalNetHeader).textContent = formatQuarterHours(sumNet);
-        el(printTotalTravelHeader).textContent = formatQuarterHours(sumTravel);
-        el(printTotalAllHeader).textContent = formatQuarterHours(sumNet + sumTravel);
-        el(printSumTravel).textContent = formatQuarterHours(sumTravel);
-        el(printSumNet).textContent = formatQuarterHours(sumNet);
-        el(printSumTotalAll).textContent = `Gesamt ${formatQuarterHours(sumNet + sumTravel)}`;
-        el(printSumPersonHours).textContent = formatQuarterHours(sumPerson);
+        el("printTotalNetHeader").textContent = formatQuarterHours(sumNet);
+        el("printTotalTravelHeader").textContent = formatQuarterHours(sumTravel);
+        el("printTotalAllHeader").textContent = formatQuarterHours(sumNet + sumTravel);
+        el("printSumTravel").textContent = formatQuarterHours(sumTravel);
+        el("printSumNet").textContent = formatQuarterHours(sumNet);
+        el("printSumTotalAll").textContent = `Gesamt: ${formatQuarterHours(sumNet + sumTravel)}`;
+        el("printSumPersonHours").textContent = formatQuarterHours(sumPerson);
 
-        const sigWrap = el(printCustomerSigWrap);
-        const sigLabel = el(printCustomerSigLabel);
+        const sigWrap = el("printCustomerSigWrap");
+        const sigLabel = el("printCustomerSigLabel");
         if (latestSig && latestSig.customerAbsent) {
-          sigWrap.innerHTML = `div class=print-sig-metaKunde nicht anwesend (${formatDateDE(latestSig.date)})div`;
-          sigLabel.textContent = Datum, Unterschrift Kunde (Kunde nicht anwesend);
+          sigWrap.innerHTML = `<div class="print-sig-meta">Kunde nicht anwesend (${formatDateDE(latestSig.date)})</div>`;
+          sigLabel.textContent = "Datum, Unterschrift Kunde (Kunde nicht anwesend)";
         } else if (latestSig && latestSig.signatureDataUrl) {
-          sigWrap.innerHTML = `img src=${latestSig.signatureDataUrl} alt=Kundenunterschrift class=print-sig-img `;
-          sigLabel.textContent = `Datum, Unterschrift Kunde (${latestSig.customerSigner  Kunde}, ${formatDateDE(latestSig.date)})`;
+          sigWrap.innerHTML = `<img src="${latestSig.signatureDataUrl}" alt="Kundenunterschrift" class="print-sig-img" />`;
+          sigLabel.textContent = `Datum, Unterschrift Kunde (${latestSig.customerSigner || "Kunde"}, ${formatDateDE(latestSig.date)})`;
         } else {
-          sigWrap.innerHTML = ;
+          sigWrap.innerHTML = "";
           sigLabel.textContent = latestSig && latestSig.customerSigner
-             `Datum, Unterschrift Kunde (${latestSig.customerSigner})`
-             Datum, Unterschrift Kunde;
+            ? `Datum, Unterschrift Kunde (${latestSig.customerSigner})`
+            : "Datum, Unterschrift Kunde";
         }
 
         window.print();
       });
 
-       CSV  Excel Export 
-      dom.btnExportCsv.addEventListener(click, () = {
+      /* CSV / Excel Export */
+      dom.btnExportCsv.addEventListener("click", () => {
         const list = getMonthEntries();
         if (list.length === 0) {
-          showToast(Keine Einträge zum Exportieren vorhanden);
+          showToast("Keine Einträge zum Exportieren vorhanden");
           return;
         }
         const headers = [
-          Datum, Projektakten-Nr., Baustelle, Rechnungsempfänger, Von, Bis,
-          Pause (Std.), An-Abfahrt (Std.), Netto (Std.),
-          GesamtPerson (Std.), Anzahl Mitarbeiter, Gesellen, Helfer, Mitarbeiter,
-          Gesamt-Personalstunden (Std.), Entsorgung, Tätigkeit,
-          Materialien, Kunden-E-Mail, Unterzeichner Kunde
+          "Datum", "Projektakten-Nr.", "Baustelle", "Rechnungsempfänger", "Von", "Bis",
+          "Pause (Std.)", "An-/Abfahrt (Std.)", "Netto (Std.)",
+          "Gesamt/Person (Std.)", "Anzahl Mitarbeiter", "Gesellen", "Helfer", "Mitarbeiter",
+          "Gesamt-Personalstunden (Std.)", "Entsorgung", "Tätigkeit",
+          "Materialien", "Kunden-E-Mail", "Unterzeichner Kunde"
         ];
-        const rows = list.map((e) = {
-          const pause = roundToQuarterHour(e.pauseHours  0);
-          const travel = roundToQuarterHour(e.travelHours  0);
+        const rows = list.map((e) => {
+          const pause = roundToQuarterHour(e.pauseHours ?? 0);
+          const travel = roundToQuarterHour(e.travelHours ?? 0);
           const net = calcNetHoursQuarter(e.start, e.end, pause);
           const total = roundToQuarterHour(net + travel);
           const empList = normalizeEmployeeEntries(e.employees);
-          const empCount = typeof e.employeeCount === number  e.employeeCount  empList.length;
-          const journeymenCount = empList.filter((x) = x.role === Geselle).length;
-          const helpersCount = empList.filter((x) = x.role === Helfer).length;
-          const personHours = total  (empCount  0  empCount  1);
+          const empCount = typeof e.employeeCount === "number" ? e.employeeCount : empList.length;
+          const journeymenCount = empList.filter((x) => x.role === "Geselle").length;
+          const helpersCount = empList.filter((x) => x.role === "Helfer").length;
+          const personHours = total * (empCount > 0 ? empCount : 1);
           return [
             formatDateDE(e.date),
-            e.projectFileNo  ,
-            e.project  ,
-            e.invoiceRecipient  ,
-            e.start  ,
-            e.end  ,
-            pause.toFixed(2).replace(., ,),
-            travel.toFixed(2).replace(., ,),
-            net.toFixed(2).replace(., ,),
-            total.toFixed(2).replace(., ,),
+            e.projectFileNo || "",
+            e.project || "",
+            e.invoiceRecipient || "",
+            e.start || "",
+            e.end || "",
+            pause.toFixed(2).replace(".", ","),
+            travel.toFixed(2).replace(".", ","),
+            net.toFixed(2).replace(".", ","),
+            total.toFixed(2).replace(".", ","),
             String(empCount),
             String(journeymenCount),
             String(helpersCount),
             formatEmployeeNames(empList),
-            personHours.toFixed(2).replace(., ,),
-            e.disposal  Entsorgung durch Fa. Reizer  ,
-            e.notes  ,
-            e.material  ,
-            e.customerEmail  ,
-            e.customerAbsent  Kunde nicht anwesend  (e.customerSigner  )
+            personHours.toFixed(2).replace(".", ","),
+            e.disposal ? "Entsorgung durch Fa. Reizer" : "",
+            e.notes || "",
+            e.material || "",
+            e.customerEmail || "",
+            e.customerAbsent ? "Kunde nicht anwesend" : (e.customerSigner || "")
           ];
         });
 
-        const csvContent = uFEFF + [headers, ...rows]
-          .map((r) = r.map((cell) = `${String(cell).replace(g, '')}`).join(;))
-          .join(rn);
+        const csvContent = "\uFEFF" + [headers, ...rows]
+          .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(";"))
+          .join("\r\n");
 
-        const blob = new Blob([csvContent], { type textcsv;charset=utf-8; });
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement(a);
+        const a = document.createElement("a");
         a.href = url;
         a.download = `Stundenzettel_Reizer_${viewYear}-${pad2(viewMonth + 1)}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast(CSV-Datei heruntergeladen);
+        showToast("CSV-Datei heruntergeladen");
       });
 
-       JSON Backup & Import 
-      dom.btnOpenBackup.addEventListener(click, () = dom.modalBackup.classList.add(open));
-      dom.btnCloseBackup.addEventListener(click, () = dom.modalBackup.classList.remove(open));
+      /* JSON Backup & Import */
+      dom.btnOpenBackup.addEventListener("click", () => dom.modalBackup.classList.add("open"));
+      dom.btnCloseBackup.addEventListener("click", () => dom.modalBackup.classList.remove("open"));
 
-      dom.btnExportJson.addEventListener(click, () = {
+      dom.btnExportJson.addEventListener("click", () => {
         const payload = {
-          version 3,
-          exportedAt new Date().toISOString(),
+          version: 3,
+          exportedAt: new Date().toISOString(),
           settings,
           entries
         };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type applicationjson });
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement(a);
+        const a = document.createElement("a");
         a.href = url;
         a.download = `Stundenzettel_Reizer_Backup_${todayIso()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast(JSON-Backup gespeichert);
+        showToast("JSON-Backup gespeichert");
       });
 
-      dom.inputImportJson.addEventListener(change, (e) = {
+      dom.inputImportJson.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () = {
+        reader.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result  {}));
-            const importedEntries = Array.isArray(parsed)  parsed  parsed.entries;
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            const importedEntries = Array.isArray(parsed) ? parsed : parsed.entries;
             if (!Array.isArray(importedEntries)) {
-              showToast(Ungültiges Backup-Format);
+              showToast("Ungültiges Backup-Format");
               return;
             }
-            const map = new Map(entries.map((item) = [item.id, item]));
-            importedEntries.forEach((item) = {
+            const map = new Map(entries.map((item) => [item.id, item]));
+            importedEntries.forEach((item) => {
               if (item && item.id) {
                 map.set(item.id, {
                   ...item,
-                  employees normalizeEmployeeEntries(item.employees)
+                  employees: normalizeEmployeeEntries(item.employees)
                 });
               }
             });
             entries = Array.from(map.values());
-            if (parsed.settings && typeof parsed.settings === object) {
+            if (parsed.settings && typeof parsed.settings === "object") {
               settings = { ...settings, ...parsed.settings };
               saveJson(STORAGE_SETTINGS, settings);
             }
             saveJson(STORAGE_ENTRIES, entries);
             renderAll();
-            dom.modalBackup.classList.remove(open);
+            dom.modalBackup.classList.remove("open");
             showToast(`${importedEntries.length} Einträge importiert`);
           } catch (err) {
-            showToast(Fehler beim Lesen der JSON-Datei);
+            showToast("Fehler beim Lesen der JSON-Datei");
           }
         };
         reader.readAsText(file);
-        e.target.value = ;
+        e.target.value = "";
       });
 
-       Modals bei Klick auf Hintergrund schließen 
-      [dom.modalSettings, dom.modalBackup, dom.modalConfirmDelete].forEach((backdrop) = {
-        backdrop.addEventListener(click, (e) = {
+      /* Modals bei Klick auf Hintergrund schließen */
+      [dom.modalSettings, dom.modalBackup, dom.modalConfirmDelete].forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
           if (e.target === backdrop) {
-            backdrop.classList.remove(open);
+            backdrop.classList.remove("open");
             if (backdrop === dom.modalConfirmDelete) pendingDeleteId = null;
           }
         });
       });
 
-       Live-Vorschau & Baustellenvorschläge 
+      /* Live-Vorschau & Baustellenvorschläge */
       function updateLiveCalc() {
         const start = roundTimeStrTo15(dom.inputStart.value);
         const end = roundTimeStrTo15(dom.inputEnd.value);
@@ -2531,20 +2531,20 @@ body
         dom.liveTravelDisplay.textContent = formatQuarterHours(travel);
         dom.liveTotalPerPersonDisplay.textContent = formatQuarterHours(total);
 
-        if (empCount  0) {
-          dom.livePersonHoursRow.style.display = flex;
+        if (empCount > 0) {
+          dom.livePersonHoursRow.style.display = "flex";
           dom.liveEmpCount.textContent = String(empCount);
-          dom.livePersonHoursDisplay.textContent = formatQuarterHours(total  empCount);
+          dom.livePersonHoursDisplay.textContent = formatQuarterHours(total * empCount);
         } else {
-          dom.livePersonHoursRow.style.display = none;
+          dom.livePersonHoursRow.style.display = "none";
         }
       }
 
       function updateProjectSuggestions() {
-        const unique = [...new Set(entries.map((e) = e.project).filter(Boolean))];
+        const unique = [...new Set(entries.map((e) => e.project).filter(Boolean))];
         dom.projectSuggestions.innerHTML = unique
-          .map((p) = `option value=${escapeHtml(p)}option`)
-          .join();
+          .map((p) => `<option value="${escapeHtml(p)}"></option>`)
+          .join("");
       }
 
       function renderAll() {
@@ -2553,16 +2553,16 @@ body
         updateProjectSuggestions();
       }
 
-      [dom.inputStart, dom.inputEnd, dom.inputPause, dom.inputTravel].forEach((input) = {
-        input.addEventListener(change, () = {
-          if (input === dom.inputStart  input === dom.inputEnd) {
+      [dom.inputStart, dom.inputEnd, dom.inputPause, dom.inputTravel].forEach((input) => {
+        input.addEventListener("change", () => {
+          if (input === dom.inputStart || input === dom.inputEnd) {
             input.value = roundTimeStrTo15(input.value);
           }
           updateLiveCalc();
         });
       });
 
-       Start 
+      /* Start */
       initTheme();
       populateEmployeeDropdowns();
       renderSelectedEmployees();
@@ -2570,13 +2570,13 @@ body
       syncCustomerAbsentState();
       resizeSignatureCanvas();
       dom.inputDate.value = todayIso();
-      dom.inputPause.value = String(settings.defaultPause  0.5);
-      dom.inputCustomerEmail.value = settings.defaultCustomerEmail  ;
+      dom.inputPause.value = String(settings.defaultPause ?? 0.5);
+      dom.inputCustomerEmail.value = settings.defaultCustomerEmail || "";
       updateLiveCalc();
       renderTimerUI();
       ensureTimerTick();
       renderAll();
     })();
-  script
-body
-html
+  </script>
+</body>
+</html>
