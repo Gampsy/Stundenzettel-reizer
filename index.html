@@ -18,6 +18,8 @@
       --primary-soft: #dbeafe;
       --warning: #b45309;
       --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
       --radius: 14px;
       --radius-sm: 10px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
@@ -36,11 +38,11 @@
       --primary-soft: rgba(59, 130, 246, 0.2);
       --warning: #fbbf24;
       --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.18);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -59,10 +61,7 @@
       gap: 14px;
     }
 
-    .topbar,
-    .card,
-    .kpi-card,
-    .entry-card {
+    .topbar, .card, .kpi-card, .entry-card {
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius);
@@ -78,11 +77,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-logo {
       width: 44px;
@@ -94,31 +89,19 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
 
-    .brand-logo img,
-    .brand-logo svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
+    .brand-logo svg { width: 100%; height: 100%; padding: 4px; }
 
-    .topbar-actions,
-    .row,
-    .quick-chips,
-    .chip-row {
+    .topbar-actions, .row, .quick-chips, .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
-    .card {
-      padding: 16px;
-    }
+    .card { padding: 16px; }
 
     .grid-2 {
       display: grid;
@@ -132,15 +115,8 @@
       gap: 10px;
     }
 
-    .kpi-card {
-      padding: 12px 14px;
-    }
-
-    .kpi-value {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
+    .kpi-card { padding: 12px 14px; }
+    .kpi-value { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
 
     label {
       display: flex;
@@ -150,9 +126,7 @@
       font-weight: 600;
     }
 
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
       min-height: 42px;
       padding: 9px 12px;
@@ -164,10 +138,7 @@
       font-size: 0.95rem;
     }
 
-    textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
+    textarea { min-height: 84px; resize: vertical; }
 
     button {
       min-height: 40px;
@@ -198,36 +169,24 @@
       font-weight: 600;
     }
 
-    .quick-chip {
-      min-height: 32px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-    }
+    .quick-chip { min-height: 32px; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
 
-    .entry-card {
-      padding: 12px 14px;
-      margin-bottom: 10px;
+    .form-error {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      font-size: 0.9rem;
+      font-weight: 600;
     }
+    .form-error.show { display: block; }
 
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
+    .entry-card { padding: 12px 14px; margin-bottom: 10px; }
+    .entry-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .muted { color: var(--text-muted); font-size: 0.86rem; }
+    .empty-state { text-align: center; padding: 28px 12px; color: var(--text-muted); }
 
     .backup-banner {
       display: none;
@@ -240,10 +199,7 @@
       color: var(--warning);
       font-weight: 600;
     }
-
-    .backup-banner.show {
-      display: flex;
-    }
+    .backup-banner.show { display: flex; }
 
     .signature-canvas {
       width: 100%;
@@ -254,35 +210,8 @@
       touch-action: none;
     }
 
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-
-    .toggle-row input[type="checkbox"] {
-      width: auto;
-      min-height: auto;
-    }
-
-    @media print {
-      .topbar-actions,
-      #backupBanner,
-      #backupPanel,
-      .quick-chips,
-      #btnVoiceQuick,
-      #btnTimerStart,
-      #btnTimerStop,
-      #btnResetForm,
-      #btnClearSignature,
-      #inputSearchEntries {
-        display: none !important;
-      }
-      body {
-        background: #ffffff;
-      }
-    }
+    .toggle-row { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .toggle-row input[type="checkbox"] { width: auto; min-height: auto; }
   </style>
 </head>
 <body>
@@ -290,13 +219,11 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reizer Metallbau Logo">
+          <svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg">
             <rect x="34" y="4" width="22" height="18" fill="none" stroke="#0b6fa4" stroke-width="3.2" />
             <rect x="62" y="4" width="22" height="18" fill="none" stroke="#0b6fa4" stroke-width="3.2" />
-            <rect x="44" y="25" width="12" height="10" fill="#111827" />
-            <rect x="62" y="25" width="22" height="10" fill="none" stroke="#0b6fa4" stroke-width="3.2" />
-            <text x="60" y="64" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="29" font-weight="800" fill="#111827" letter-spacing="-0.5">Reizer</text>
-            <text x="60" y="86" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0b6fa4" letter-spacing="4.2">METALLBAU</text>
+            <text x="60" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="29" font-weight="800" fill="#111827">Reizer</text>
+            <text x="60" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0b6fa4" letter-spacing="4.2">METALLBAU</text>
           </svg>
         </div>
         <div>
@@ -353,36 +280,46 @@
       </div>
 
       <details id="scanDebugDetails" style="display:none;margin-bottom:12px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--surface-alt);border:1px solid var(--border-light);">
+        <summary style="cursor:pointer;font-weight:600;">Gelesener Scan-Text (zur Prüfung)</summary>
+        <pre id="scanDebugText" style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;"></pre>
+      </details>
+
+      <form id="entryForm" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <div id="formError" class="form-error" role="alert"></div>
+
+        <div class="grid-2">
+          <label>Datum *<input type="date" id="inputDate" required /></label>
+          <label>
+            Projektakten-Nummer *
             <span class="row" style="gap:6px;">
-              <input type="text" id="inputProjectFileNo" placeholder="z. B. PA-2026-041" style="flex:1;" />
-              <button type="button" class="voice-field-btn" data-target="inputProjectFileNo" title="Projektakten-Nummer diktieren">🎤</button>
+              <input type="text" id="inputProjectFileNo" placeholder="z. B. PA-2026-041" required style="flex:1;" />
+              <button type="button" class="voice-field-btn" data-target="inputProjectFileNo">🎤</button>
             </span>
           </label>
           <label>
             Belegnummer
             <span class="row" style="gap:6px;">
               <input type="text" id="inputReceiptNo" placeholder="z. B. HRAB140426" style="flex:1;" />
-              <button type="button" class="voice-field-btn" data-target="inputReceiptNo" title="Belegnummer diktieren">🎤</button>
+              <button type="button" class="voice-field-btn" data-target="inputReceiptNo">🎤</button>
             </span>
           </label>
           <label>
             Baustelle / Kunde *
             <span class="row" style="gap:6px;">
-              <input type="text" id="inputProject" list="projectSuggestions" placeholder="z. B. Müller Bau" required style="flex:1;" />
-              <button type="button" class="voice-field-btn" data-target="inputProject" title="Baustelle / Kunde diktieren">🎤</button>
+              <input type="text" id="inputProject" placeholder="z. B. Müller Bau" required style="flex:1;" />
+              <button type="button" class="voice-field-btn" data-target="inputProject">🎤</button>
             </span>
           </label>
-          <datalist id="projectSuggestions"></datalist>
           <label>
-            Rechnungsempfänger / Adresse
+            Rechnungsempfänger / Adresse *
             <span class="row" style="gap:6px;">
-              <input type="text" id="inputInvoiceRecipient" placeholder="Straße, PLZ Ort" style="flex:1;" />
-              <button type="button" class="voice-field-btn" data-target="inputInvoiceRecipient" title="Adresse diktieren">🎤</button>
+              <input type="text" id="inputInvoiceRecipient" placeholder="Straße, PLZ Ort" required style="flex:1;" />
+              <button type="button" class="voice-field-btn" data-target="inputInvoiceRecipient">🎤</button>
             </span>
           </label>
           <label>Kunden-E-Mail<input type="email" id="inputCustomerEmail" placeholder="kunde@beispiel.de" /></label>
-          <label>Geselle<select id="selectGeselle"></select></label>
-          <label>Helfer<select id="selectHelfer"></select></label>
+          <label>Geselle *<select id="selectGeselle" required></select></label>
+          <label>Helfer *<select id="selectHelfer" required></select></label>
         </div>
 
         <div class="row" style="justify-content:space-between;align-items:center;">
@@ -411,7 +348,7 @@
         <label>
           <span class="row" style="justify-content:space-between;width:100%;">
             <span>Tätigkeit / Beschreibung *</span>
-            <button type="button" class="voice-field-btn" data-target="inputNotes" title="Tätigkeit diktieren">🎤 Diktieren</button>
+            <button type="button" class="voice-field-btn" data-target="inputNotes">🎤 Diktieren</button>
           </span>
           <textarea id="inputNotes" placeholder="z. B. Aufmaß genommen, Träger montiert"></textarea>
         </label>
@@ -425,14 +362,38 @@
         <label>
           <span class="row" style="justify-content:space-between;width:100%;">
             <span>Materialien</span>
-            <button type="button" class="voice-field-btn" data-target="inputMaterial" title="Materialien diktieren">🎤 Diktieren</button>
+            <span class="row" style="gap:6px;">
+              <button type="button" id="btnToggleMaterialPresetMenu" class="quick-chip" aria-expanded="false">⚙️ Vorauswahl</button>
+              <button type="button" class="voice-field-btn" data-target="inputMaterial">🎤 Diktieren</button>
+            </span>
           </span>
           <textarea id="inputMaterial" placeholder="z. B. 12x Ankerbolzen M10"></textarea>
         </label>
-        <div class="quick-chips" data-target="inputMaterial">
-          <button type="button" class="quick-chip" data-text="Ankerbolzen M10">+ Ankerbolzen M10</button>
-          <button type="button" class="quick-chip" data-text="Dichtstoff">+ Dichtstoff</button>
-          <button type="button" class="quick-chip" data-text="Schrauben / Dübel">+ Schrauben / Dübel</button>
+
+        <div class="row" style="gap:8px;flex-wrap:wrap;">
+          <select id="selectMaterialPreset" style="flex:1;min-width:170px;"></select>
+          <input type="number" id="inputMaterialQty" step="0.5" min="0.5" value="1" style="width:90px;" />
+          <select id="selectMaterialUnit" style="width:95px;">
+            <option value="x">x</option>
+            <option value="Stk.">Stk.</option>
+            <option value="m">m</option>
+            <option value="kg">kg</option>
+          </select>
+          <button type="button" id="btnAddMaterialQty">+ Einfügen</button>
+        </div>
+
+        <div class="quick-chips" id="materialChips" data-target="inputMaterial"></div>
+
+        <div id="materialPresetMenu" style="display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-alt);border:1px solid var(--border-light);">
+          <div class="row" style="justify-content:space-between;">
+            <strong>Material-Vorauswahl bearbeiten</strong>
+            <button type="button" id="btnResetMaterialPresets" class="quick-chip">Standard</button>
+          </div>
+          <div class="row">
+            <input type="text" id="inputNewMaterialPreset" placeholder="Neues Material..." style="flex:1;min-width:160px;" />
+            <button type="button" id="btnAddMaterialPreset" class="primary">Hinzufügen</button>
+          </div>
+          <div id="materialPresetList" class="chip-row"></div>
         </div>
 
         <div class="row" style="justify-content:flex-end;">
@@ -484,471 +445,211 @@
       const STORAGE_TIMER = "reizer_stundenzettel_timer_v1";
       const STORAGE_THEME = "reizer_stundenzettel_theme_v1";
       const STORAGE_LAST_BACKUP = "reizer_stundenzettel_last_backup_v1";
+      const DEFAULT_MATERIAL_PRESETS = ["Kleinmaterial", "Ankerbolzen M10", "Dichtstoff", "Schrauben / Dübel"];
+      const DEFAULT_GESELLEN = ["Herrlinger", "Knaub", "Stolze", "Rinke", "Tammling", "Konwiarz", "Peter", "Graf"];
+      const DEFAULT_HELPERS = ["Hoffmann", "Hörnschemeyer", "Reizer"];
 
       const el = (id) => document.getElementById(id);
-
-      function safeParseJson(raw, fallback) {
-        try {
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_err) {
-          return fallback;
-        }
-      }
-
-      function escapeHtml(value) {
-        return String(value || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function todayIso() {
-        const now = new Date();
-        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-      }
-
-      const dom = {
-        backupBanner: el("backupBanner"),
-        btnBackupBannerNow: el("btnBackupBannerNow"),
-        btnOpenBackup: el("btnOpenBackup"),
-        btnCloseBackup: el("btnCloseBackup"),
-        btnExportJson: el("btnExportJson"),
-        inputImportJson: el("inputImportJson"),
-        btnExportCsv: el("btnExportCsv"),
-        btnPrintPdf: el("btnPrintPdf"),
-        inputDate: el("inputDate"),
-        inputProjectFileNo: el("inputProjectFileNo"),
-        inputReceiptNo: el("inputReceiptNo"),
-        inputProject: el("inputProject"),
-        inputInvoiceRecipient: el("inputInvoiceRecipient"),
-        inputCustomerEmail: el("inputCustomerEmail"),
-        selectGeselle: el("selectGeselle"),
-        selectHelfer: el("selectHelfer"),
-        selectedEmployees: el("selectedEmployees"),
-        inputStart: el("inputStart"),
-        inputEnd: el("inputEnd"),
-        inputPause: el("inputPause"),
-        inputTravel: el("inputTravel"),
-        liveNetHours: el("liveNetHours"),
-        inputNotes: el("inputNotes"),
-        disposalCard: el("disposalCard"),
-        disposalToggle: el("disposalToggle"),
-        inputNewColleagueName: el("inputNewColleagueName"),
-        selectNewColleagueRole: el("selectNewColleagueRole"),
-        btnAddColleague: el("btnAddColleague"),
-        customerAbsentToggle: el("customerAbsentToggle"),
-        signatureCanvas: el("signatureCanvas"),
-        kpiNetHours: el("kpiNetHours"),
-        kpiTravelHours: el("kpiTravelHours"),
-        kpiTotalHours: el("kpiTotalHours"),
-        kpiEntryCount: el("kpiEntryCount"),
-        inputSearchEntries: el("inputSearchEntries"),
-        entryList: el("entryList"),
-        timerStatus: el("timerStatus")
+      const safeParseJson = (raw, fallback) => { try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } };
+      const escapeHtml = (v) => String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const todayIso = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       };
 
-      const DEFAULT_GESELLEN = [
-        "Herrlinger",
-        "Knaub",
-        "Stolze",
-        "Rinke",
-        "Tammling",
-        "Konwiarz",
-        "Peter",
-        "Graf"
-      ];
-      const DEFAULT_HELPERS = [
-        "Hoffmann",
-        "Hörnschemeyer",
-        "Reizer"
-      ];
-
       const settings = Object.assign(
-        {
-          defaultPause: 0.5,
-          employees: [...DEFAULT_GESELLEN],
-          helpers: [...DEFAULT_HELPERS]
-        },
+        { defaultPause: 0.5, employees: [...DEFAULT_GESELLEN], helpers: [...DEFAULT_HELPERS], materialPresets: [...DEFAULT_MATERIAL_PRESETS] },
         safeParseJson(localStorage.getItem(STORAGE_SETTINGS), {})
       );
-      if (!Array.isArray(settings.employees) || settings.employees.length === 0) {
-        settings.employees = [...DEFAULT_GESELLEN];
-        localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
-      }
-      if (!Array.isArray(settings.helpers) || settings.helpers.length === 0) {
-        settings.helpers = [...DEFAULT_HELPERS];
+      if (!Array.isArray(settings.materialPresets) || !settings.materialPresets.length) {
+        settings.materialPresets = [...DEFAULT_MATERIAL_PRESETS];
       }
       let entries = safeParseJson(localStorage.getItem(STORAGE_ENTRIES), []);
       if (!Array.isArray(entries)) entries = [];
+
+      const saveSettings = () => localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+      const saveEntries = () => localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(entries));
 
       function calcNetHoursQuarter(start, end, pause) {
         if (!start || !end) return 0;
         const [sh, sm] = start.split(":").map(Number);
         const [eh, em] = end.split(":").map(Number);
         if ([sh, sm, eh, em].some(Number.isNaN)) return 0;
-        const diffHours = (eh * 60 + em - (sh * 60 + sm)) / 60 - (Number(pause) || 0);
-        return Math.max(0, Math.round(diffHours * 4) / 4);
+        return Math.max(0, Math.round(((eh * 60 + em - (sh * 60 + sm)) / 60 - (Number(pause) || 0)) * 4) / 4);
       }
 
-      function initTheme() {
-        const saved = localStorage.getItem(STORAGE_THEME);
-        if (saved) document.documentElement.setAttribute("data-theme", saved);
-        el("btnThemeToggle")?.addEventListener("click", () => {
-          const current = document.documentElement.getAttribute("data-theme");
-          const next = current === "dark" ? "light" : "dark";
-          document.documentElement.setAttribute("data-theme", next);
-          localStorage.setItem(STORAGE_THEME, next);
-        });
-      }
-
-      function populateEmployeeDropdowns() {
-        const gesellenList = Array.isArray(settings.employees) && settings.employees.length
-          ? settings.employees
-          : DEFAULT_GESELLEN;
-        const helperList = Array.isArray(settings.helpers) && settings.helpers.length
-          ? settings.helpers
-          : DEFAULT_HELPERS;
-        if (dom.selectGeselle) {
-          dom.selectGeselle.innerHTML = gesellenList
-            .filter((n) => n !== "Ohne Helfer")
-            .map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`)
-            .join("");
-        }
-        if (dom.selectHelfer) {
-          dom.selectHelfer.innerHTML = [
-            `<option value="Ohne Helfer">Ohne Helfer</option>`,
-            ...helperList.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`)
-          ].join("");
-        }
+      function populateEmployees() {
+        const g = el("selectGeselle");
+        const h = el("selectHelfer");
+        if (g) g.innerHTML = `<option value="">— Bitte Geselle wählen —</option>` + settings.employees.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        if (h) h.innerHTML = `<option value="">— Bitte Helfer wählen —</option><option value="Ohne Helfer">Ohne Helfer</option>` + settings.helpers.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
         renderSelectedEmployees();
       }
 
       function renderSelectedEmployees() {
-        if (!dom.selectedEmployees) return;
+        const box = el("selectedEmployees");
+        if (!box) return;
         const chips = [];
-        if (dom.selectGeselle?.value) chips.push(`<span class="chip">Geselle: ${escapeHtml(dom.selectGeselle.value)}</span>`);
-        if (dom.selectHelfer?.value && dom.selectHelfer.value !== "Ohne Helfer") {
-          chips.push(`<span class="chip">Helfer: ${escapeHtml(dom.selectHelfer.value)}</span>`);
+        const gv = el("selectGeselle")?.value;
+        const hv = el("selectHelfer")?.value;
+        if (gv) chips.push(`<span class="chip">Geselle: ${escapeHtml(gv)}</span>`);
+        if (hv && hv !== "Ohne Helfer") chips.push(`<span class="chip">Helfer: ${escapeHtml(hv)}</span>`);
+        box.innerHTML = chips.join("");
+      }
+
+      function renderMaterialPresets() {
+        const sel = el("selectMaterialPreset");
+        const chips = el("materialChips");
+        const list = el("materialPresetList");
+        if (sel) sel.innerHTML = settings.materialPresets.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+        if (chips) chips.innerHTML = settings.materialPresets.map((m) => `<button type="button" class="quick-chip" data-text="${escapeHtml(m)}">+ ${escapeHtml(m)}</button>`).join("");
+        if (list) {
+          list.innerHTML = settings.materialPresets.map((m, i) => `<span class="chip">${escapeHtml(m)} <button type="button" data-del-preset="${i}" style="border:none;background:none;min-height:auto;padding:0 0 0 6px;color:inherit;">✕</button></span>`).join("");
         }
-        dom.selectedEmployees.innerHTML = chips.join("");
-      }
-
-      function syncDisposalCardStyle() {
-        if (!dom.disposalCard || !dom.disposalToggle) return;
-        const active = dom.disposalToggle.checked;
-        dom.disposalCard.style.borderColor = active ? "var(--warning)" : "var(--border-light)";
-      }
-
-      function syncCustomerAbsentState() {
-        if (!dom.signatureCanvas || !dom.customerAbsentToggle) return;
-        dom.signatureCanvas.style.opacity = dom.customerAbsentToggle.checked ? "0.45" : "1";
-      }
-
-      function resizeSignatureCanvas() {
-        const canvas = dom.signatureCanvas;
-        if (!canvas) return;
-        const rect = canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        canvas.width = Math.round(rect.width);
-        canvas.height = Math.round(rect.height);
-      }
-
-      function initSignatureDrawing() {
-        const canvas = dom.signatureCanvas;
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        let drawing = false;
-
-        const getPos = (e) => {
-          const rect = canvas.getBoundingClientRect();
-          const point = e.touches && e.touches[0] ? e.touches[0] : e;
-          return {
-            x: (point.clientX - rect.left) * (canvas.width / Math.max(1, rect.width)),
-            y: (point.clientY - rect.top) * (canvas.height / Math.max(1, rect.height))
-          };
-        };
-
-        const start = (e) => {
-          if (dom.customerAbsentToggle?.checked) return;
-          drawing = true;
-          const pos = getPos(e);
-          ctx.beginPath();
-          ctx.moveTo(pos.x, pos.y);
-        };
-
-        const move = (e) => {
-          if (!drawing) return;
-          e.preventDefault();
-          const pos = getPos(e);
-          ctx.lineWidth = 2.2;
-          ctx.lineCap = "round";
-          ctx.strokeStyle = getComputedStyle(document.body).color;
-          ctx.lineTo(pos.x, pos.y);
-          ctx.stroke();
-        };
-
-        const end = () => {
-          drawing = false;
-        };
-
-        canvas.addEventListener("pointerdown", start);
-        canvas.addEventListener("pointermove", move);
-        window.addEventListener("pointerup", end);
       }
 
       function updateLiveCalc() {
-        if (!dom.liveNetHours) return;
-        const net = calcNetHoursQuarter(dom.inputStart?.value, dom.inputEnd?.value, dom.inputPause?.value ?? 0);
-        dom.liveNetHours.textContent = `${net.toFixed(2).replace(".", ",")} h`;
+        const net = calcNetHoursQuarter(el("inputStart")?.value, el("inputEnd")?.value, el("inputPause")?.value ?? 0);
+        if (el("liveNetHours")) el("liveNetHours").textContent = `${net.toFixed(2).replace(".", ",")} h`;
       }
 
-      function renderTimerUI() {
-        if (!dom.timerStatus) return;
-        const timer = safeParseJson(localStorage.getItem(STORAGE_TIMER), null);
-        dom.timerStatus.textContent = timer?.running ? "Läuft..." : "Gestoppt";
-      }
-
-      function ensureTimerTick() {
-        window.setInterval(renderTimerUI, 30000);
+      function showFormError(msg) {
+        const box = el("formError");
+        if (!box) return;
+        box.textContent = msg || "";
+        box.classList.toggle("show", Boolean(msg));
       }
 
       function renderAll() {
-        const query = (dom.inputSearchEntries?.value || "").trim().toLowerCase();
-        const filtered = entries.filter((e) => {
-          if (!query) return true;
-          return [e.project, e.projectFileNo, e.receiptNo, e.invoiceRecipient, e.notes].some((v) =>
-            String(v || "").toLowerCase().includes(query)
-          );
-        });
+        const q = (el("inputSearchEntries")?.value || "").trim().toLowerCase();
+        const filtered = entries.filter((e) => !q || [e.project, e.projectFileNo, e.receiptNo, e.invoiceRecipient, e.notes].some((v) => String(v || "").toLowerCase().includes(q)));
+        let net = 0, travel = 0;
+        entries.forEach((e) => { net += calcNetHoursQuarter(e.start, e.end, e.pause ?? 0); travel += Number(e.travelHours ?? 0); });
+        if (el("kpiNetHours")) el("kpiNetHours").textContent = `${net.toFixed(2).replace(".", ",")} h`;
+        if (el("kpiTravelHours")) el("kpiTravelHours").textContent = `${travel.toFixed(2).replace(".", ",")} h`;
+        if (el("kpiTotalHours")) el("kpiTotalHours").textContent = `${(net + travel).toFixed(2).replace(".", ",")} h`;
+        if (el("kpiEntryCount")) el("kpiEntryCount").textContent = String(entries.length);
+        const list = el("entryList");
+        if (!list) return;
+        list.innerHTML = filtered.length
+          ? filtered.map((e) => `<article class="entry-card"><div class="entry-header"><strong>${escapeHtml(e.project)}</strong><span class="muted">${escapeHtml(e.date)} · ${escapeHtml(e.projectFileNo)}</span></div><div class="muted">${escapeHtml(e.invoiceRecipient)}</div><div>${escapeHtml(e.notes)}</div></article>`).join("")
+          : `<div class="empty-state">Keine Einträge vorhanden.</div>`;
+      }
 
-        let sumNet = 0;
-        let sumTravel = 0;
-        entries.forEach((e) => {
-          sumNet += calcNetHoursQuarter(e.start, e.end, e.pause ?? 0);
-          sumTravel += Number(e.travelHours ?? 0);
-        });
+      el("btnThemeToggle")?.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem(STORAGE_THEME, next);
+      });
 
-        if (dom.kpiNetHours) dom.kpiNetHours.textContent = `${sumNet.toFixed(2).replace(".", ",")} h`;
-        if (dom.kpiTravelHours) dom.kpiTravelHours.textContent = `${sumTravel.toFixed(2).replace(".", ",")} h`;
-        if (dom.kpiTotalHours) dom.kpiTotalHours.textContent = `${(sumNet + sumTravel).toFixed(2).replace(".", ",")} h`;
-        if (dom.kpiEntryCount) dom.kpiEntryCount.textContent = String(entries.length);
+      el("btnToggleColleaguePanel")?.addEventListener("click", () => {
+        const p = el("colleaguePanel");
+        if (p) p.style.display = p.style.display === "none" ? "flex" : "none";
+      });
 
-        if (!dom.entryList) return;
-        if (!filtered.length) {
-          dom.entryList.innerHTML = `<div class="empty-state">Keine Einträge vorhanden.</div>`;
+      el("btnAddColleague")?.addEventListener("click", () => {
+        const name = (el("inputNewColleagueName")?.value || "").trim();
+        if (!name) return;
+        const role = el("selectNewColleagueRole")?.value === "helfer" ? "helpers" : "employees";
+        if (!settings[role].includes(name)) settings[role].push(name);
+        saveSettings();
+        populateEmployees();
+        el(role === "helpers" ? "selectHelfer" : "selectGeselle").value = name;
+        renderSelectedEmployees();
+        el("inputNewColleagueName").value = "";
+        el("colleaguePanel").style.display = "none";
+      });
+
+      el("selectGeselle")?.addEventListener("change", renderSelectedEmployees);
+      el("selectHelfer")?.addEventListener("change", renderSelectedEmployees);
+      ["inputStart", "inputEnd", "inputPause", "inputTravel"].forEach((id) => el(id)?.addEventListener("input", updateLiveCalc));
+
+      el("btnToggleMaterialPresetMenu")?.addEventListener("click", () => {
+        const m = el("materialPresetMenu");
+        if (m) m.style.display = m.style.display === "none" ? "flex" : "none";
+      });
+
+      el("btnAddMaterialPreset")?.addEventListener("click", () => {
+        const name = (el("inputNewMaterialPreset")?.value || "").trim();
+        if (!name) return;
+        if (!settings.materialPresets.includes(name)) settings.materialPresets.push(name);
+        saveSettings();
+        renderMaterialPresets();
+        el("inputNewMaterialPreset").value = "";
+      });
+
+      el("btnResetMaterialPresets")?.addEventListener("click", () => {
+        settings.materialPresets = [...DEFAULT_MATERIAL_PRESETS];
+        saveSettings();
+        renderMaterialPresets();
+      });
+
+      el("materialPresetList")?.addEventListener("click", (e) => {
+        const idx = e.target?.dataset?.delPreset;
+        if (idx === undefined) return;
+        settings.materialPresets.splice(Number(idx), 1);
+        if (!settings.materialPresets.length) settings.materialPresets = [...DEFAULT_MATERIAL_PRESETS];
+        saveSettings();
+        renderMaterialPresets();
+      });
+
+      el("btnAddMaterialQty")?.addEventListener("click", () => {
+        const item = el("selectMaterialPreset")?.value || "Kleinmaterial";
+        const qty = el("inputMaterialQty")?.value || "1";
+        const unit = el("selectMaterialUnit")?.value || "x";
+        const line = unit === "x" ? `${qty}x ${item}` : `${qty} ${unit} ${item}`;
+        const ta = el("inputMaterial");
+        if (ta) ta.value = ta.value ? `${ta.value}, ${line}` : line;
+      });
+
+      document.addEventListener("click", (e) => {
+        const chip = e.target.closest?.(".quick-chip[data-text]");
+        if (!chip) return;
+        const targetId = chip.parentElement?.dataset?.target;
+        const ta = targetId ? el(targetId) : null;
+        if (ta) ta.value = ta.value ? `${ta.value}, ${chip.dataset.text}` : chip.dataset.text;
+      });
+
+      el("entryForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const missing = [];
+        if (!el("inputDate")?.value) missing.push("Datum");
+        if (!el("inputProjectFileNo")?.value.trim()) missing.push("Projektakten-Nummer");
+        if (!el("inputProject")?.value.trim()) missing.push("Baustelle / Kunde");
+        if (!el("inputInvoiceRecipient")?.value.trim()) missing.push("Rechnungsempfänger / Adresse");
+        if (!el("selectGeselle")?.value) missing.push("Geselle");
+        if (!el("selectHelfer")?.value) missing.push("Helfer");
+        if (!el("inputNotes")?.value.trim()) missing.push("Tätigkeit / Beschreibung");
+        if (missing.length) {
+          showFormError(`Bitte ausfüllen: ${missing.join(", ")}.`);
           return;
         }
-        dom.entryList.innerHTML = filtered
-          .map(
-            (e) => `<article class="entry-card">
-              <div class="entry-header">
-                <strong>${escapeHtml(e.project || "Ohne Projekt")}</strong>
-                <span class="muted">${escapeHtml(e.date || "")}${e.manualEntry ? " · Handeintrag" : ""}</span>
-              </div>
-              <div class="muted">${escapeHtml(e.notes || "")}</div>
-              <div class="row" style="margin-top:8px;justify-content:flex-end;">
-                <button type="button" class="entry-edit-btn" data-id="${escapeHtml(e.id)}">Bearbeiten</button>
-                <button type="button" class="entry-delete-btn" data-id="${escapeHtml(e.id)}">Löschen</button>
-              </div>
-            </article>`
-          )
-          .join("");
-      }
-
-      function saveSettings() {
-        localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
-      }
-
-      function saveEntries() {
-        localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(entries));
-      }
-
-      function saveBackupNow() {
-        const payload = JSON.stringify({ exportedAt: new Date().toISOString(), entries, settings }, null, 2);
-        const blob = new Blob([payload], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `stundenzettel-backup-${todayIso()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        localStorage.setItem(STORAGE_LAST_BACKUP, String(Date.now()));
-        updateBackupBanner();
-      }
-
-      function updateBackupBanner() {
-        if (!dom.backupBanner) return;
-        const last = Number(localStorage.getItem(STORAGE_LAST_BACKUP) || 0);
-        const days = last ? (Date.now() - last) / (1000 * 60 * 60 * 24) : 999;
-        dom.backupBanner.classList.toggle("show", days >= 14);
-      }
-
-      function startVoiceInput(onResult) {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        const statusEl = el("voiceStatus");
-        if (!SpeechRecognition) {
-          if (statusEl) statusEl.textContent = "Spracheingabe in diesem Browser nicht verfügbar.";
-          return;
-        }
-        try {
-          const rec = new SpeechRecognition();
-          rec.lang = "de-DE";
-          rec.interimResults = false;
-          if (statusEl) statusEl.textContent = "Höre zu...";
-          rec.onresult = (event) => {
-            const transcript = event.results?.[0]?.[0]?.transcript || "";
-            if (statusEl) statusEl.textContent = `Erkannt: „${transcript}“`;
-            onResult(transcript);
-          };
-          rec.onerror = () => {
-            if (statusEl) statusEl.textContent = "Spracheingabe abgebrochen oder blockiert.";
-          };
-          rec.start();
-        } catch (_err) {
-          if (statusEl) statusEl.textContent = "Mikrofon konnte nicht gestartet werden.";
-        }
-      }
-
-      function applyQuickDictation(text) {
-        const projMatch = text.match(/(?:projekt(?:nummer)?|akte)\s*(?:nr\.?)?\s*([a-z0-9\- ]{3,20})/i);
-        if (projMatch && dom.inputProjectFileNo) {
-          dom.inputProjectFileNo.value = projMatch[1].trim();
-        }
-        const addrMatch = text.match(/(?:adresse|straße)\s+([^,]+)/i);
-        if (addrMatch && dom.inputInvoiceRecipient) {
-          dom.inputInvoiceRecipient.value = addrMatch[1].trim();
-        }
-        if (dom.inputProject && !dom.inputProject.value.trim()) {
-          const custMatch = text.match(/(?:kunde|baustelle)\s+([^,]+)/i);
-          dom.inputProject.value = custMatch ? custMatch[1].trim() : text.trim();
-        }
-      }
-
-      function bindEvents() {
-        const form = el("entryForm");
-        if (form) {
-          form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const entry = {
-              id: String(Date.now()),
-              date: dom.inputDate?.value || todayIso(),
-              projectFileNo: dom.inputProjectFileNo?.value.trim() || "",
-              receiptNo: dom.inputReceiptNo?.value.trim() || "",
-              project: dom.inputProject?.value.trim() || "",
-              invoiceRecipient: dom.inputInvoiceRecipient?.value.trim() || "",
-              customerEmail: dom.inputCustomerEmail?.value.trim() || "",
-              start: dom.inputStart?.value || "",
-              end: dom.inputEnd?.value || "",
-              pause: Number(dom.inputPause?.value || 0),
-              travelHours: Number(dom.inputTravel?.value || 0),
-              notes: dom.inputNotes?.value.trim() || "",
-              material: dom.inputMaterial?.value.trim() || "",
-              disposal: Boolean(dom.disposalToggle?.checked),
-              manualEntry: Boolean(dom.manualEntryToggle?.checked),
-              customerAbsent: Boolean(dom.customerAbsentToggle?.checked),
-              employees: [
-                dom.selectGeselle?.value ? { name: dom.selectGeselle.value, role: "Geselle" } : null,
-                dom.selectHelfer?.value && dom.selectHelfer.value !== "Ohne Helfer"
-                  ? { name: dom.selectHelfer.value, role: "Helfer" }
-                  : null
-              ].filter(Boolean)
-            };
-            entries.unshift(entry);
-            saveEntries();
-            renderAll();
-          });
-        }
-
-        ["inputStart", "inputEnd", "inputPause", "inputTravel"].forEach((key) => {
-          dom[key]?.addEventListener("input", updateLiveCalc);
+        showFormError("");
+        entries.unshift({
+          id: String(Date.now()),
+          date: el("inputDate").value,
+          projectFileNo: el("inputProjectFileNo").value.trim(),
+          receiptNo: el("inputReceiptNo").value.trim(),
+          project: el("inputProject").value.trim(),
+          invoiceRecipient: el("inputInvoiceRecipient").value.trim(),
+          notes: el("inputNotes").value.trim(),
+          start: el("inputStart").value,
+          end: el("inputEnd").value,
+          pause: Number(el("inputPause").value || 0),
+          travelHours: Number(el("inputTravel").value || 0)
         });
-        dom.selectGeselle?.addEventListener("change", renderSelectedEmployees);
-        dom.selectHelfer?.addEventListener("change", renderSelectedEmployees);
+        saveEntries();
+        renderAll();
+      });
 
-        const btnToggleColleague = el("btnToggleColleaguePanel");
-        const colleaguePanel = el("colleaguePanel");
-        btnToggleColleague?.addEventListener("click", () => {
-          if (!colleaguePanel) return;
-          const isOpen = colleaguePanel.style.display !== "none";
-          colleaguePanel.style.display = isOpen ? "none" : "flex";
-          btnToggleColleague.setAttribute("aria-expanded", String(!isOpen));
-          if (!isOpen) dom.inputNewColleagueName?.focus();
-        });
+      el("inputSearchEntries")?.addEventListener("input", renderAll);
 
-        dom.btnAddColleague?.addEventListener("click", () => {
-          const name = (dom.inputNewColleagueName?.value || "").trim();
-          if (!name) return;
-          const role = dom.selectNewColleagueRole?.value === "helfer" ? "helfer" : "geselle";
-
-          if (role === "helfer") {
-            if (!settings.helpers.includes(name)) {
-              settings.helpers.push(name);
-            }
-            saveSettings();
-            populateEmployeeDropdowns();
-            if (dom.selectHelfer) dom.selectHelfer.value = name;
-          } else {
-            if (!settings.employees.includes(name)) {
-              settings.employees.push(name);
-            }
-            saveSettings();
-            populateEmployeeDropdowns();
-            if (dom.selectGeselle) dom.selectGeselle.value = name;
-          }
-
-          if (dom.inputNewColleagueName) dom.inputNewColleagueName.value = "";
-          if (colleaguePanel) colleaguePanel.style.display = "none";
-          btnToggleColleague?.setAttribute("aria-expanded", "false");
-          renderSelectedEmployees();
-        });
-
-        dom.disposalToggle?.addEventListener("change", syncDisposalCardStyle);
-        dom.customerAbsentToggle?.addEventListener("change", syncCustomerAbsentState);
-
-        document.querySelectorAll(".quick-chips").forEach((group) => {
-          const targetId = group.getAttribute("data-target");
-          const target = targetId ? el(targetId) : null;
-          group.querySelectorAll(".quick-chip").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              if (!target) return;
-              const addText = btn.getAttribute("data-text") || "";
-              target.value = target.value ? `${target.value}, ${addText}` : addText;
-            });
-          });
-        });
-
-        el("btnVoiceQuick")?.addEventListener("click", () => {
-          startVoiceInput(applyQuickDictation);
-        });
-
-        el("inputScanOrder")?.addEventListener("change", async (event) => {
-          const file = event.target?.files?.[0];
-          const statusEl = el("voiceStatus");
-          if (!file) return;
-          if (statusEl) statusEl.textContent = "Scan wird vorbereitet...";
-        });
-      }
-
-      if (dom.inputSearchEntries) {
-        dom.inputSearchEntries.addEventListener("input", renderAll);
-      }
-
-      bindEvents();
-      updateBackupBanner();
-      initTheme();
-      populateEmployeeDropdowns();
-      if (dom.inputDate && !dom.inputDate.value) {
-        dom.inputDate.value = todayIso();
-      }
-      if (dom.inputPause && !dom.inputPause.value) {
-        dom.inputPause.value = String(settings.defaultPause ?? 0.5);
-      }
-      resizeSignatureCanvas();
-      initSignatureDrawing();
-      renderTimerUI();
-      ensureTimerTick();
+      const savedTheme = localStorage.getItem(STORAGE_THEME);
+      if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+      if (el("inputDate") && !el("inputDate").value) el("inputDate").value = todayIso();
+      populateEmployees();
+      renderMaterialPresets();
+      updateLiveCalc();
       renderAll();
     })();
   </script>
