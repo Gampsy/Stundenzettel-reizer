@@ -977,8 +977,7 @@
             const preparedCanvas = await preprocessForOcr(file);
             if (statusEl) statusEl.textContent = "Auftrag wird gelesen...";
             const result = await Tesseract.recognize(preparedCanvas, "deu", {
-              tessedit_pageseg_mode: "6",
-              preserve_interword_spaces: "1",
+              tessedit_pageseg_mode: "3",
               logger: (m) => {
                 if (m.status === "recognizing text" && statusEl) {
                   statusEl.textContent = `Texterkennung: ${Math.round((m.progress || 0) * 100)}%`;
