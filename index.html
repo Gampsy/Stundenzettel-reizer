@@ -487,19 +487,18 @@
   </div>
 
   <script>
-    (function () {
-      const STORAGE_ENTRIES = "sz_reizer_entries_v3";
-      const STORAGE_SETTINGS = "sz_reizer_settings_v3";
-      const STORAGE_TIMER = "sz_reizer_timer_v3";
-      const STORAGE_LAST_BACKUP = "sz_reizer_last_backup_v1";
-      const STORAGE_THEME = "sz_reizer_theme_v1";
+    (() => {
+      const STORAGE_ENTRIES = "reizer_stundenzettel_entries_v1";
+      const STORAGE_SETTINGS = "reizer_stundenzettel_settings_v1";
+      const STORAGE_TIMER = "reizer_stundenzettel_timer_v1";
+      const STORAGE_THEME = "reizer_stundenzettel_theme_v1";
+      const STORAGE_LAST_BACKUP = "reizer_stundenzettel_last_backup_v1";
 
       const el = (id) => document.getElementById(id);
 
       function safeParseJson(raw, fallback) {
-        if (!raw) return fallback;
         try {
-          return JSON.parse(raw);
+          return raw ? JSON.parse(raw) : fallback;
         } catch (_err) {
           return fallback;
         }
@@ -1105,8 +1104,18 @@
             const shortTokens = tokens.filter((t) => t.length <= 2).length;
             if (shortTokens / tokens.length >= 0.55) return true;
           }
+          // Zeilen, die fast nur aus Großbuchstaben-Müll oder Zahlen ohne normale Wörter bestehen
+          const realWords = line.match(/[A-ZÄÖÜa-zäöüß]{3,}/g) || [];
+          if (realWords.length === 0) return true;
           return false;
         };
+
+        const cleanDescLine = (line) =>
+          line
+            .replace(/[|\[\]{}()©§\\~`^<>]+/g, " ")
+            .replace(/\s+[A-Za-z0-9]\s+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
 
         let lastCodeIdx = -1;
         lines.forEach((line, idx) => {
@@ -1121,7 +1130,8 @@
             if (isNoiseLine(line)) continue;
             if (codeLineRegex.test(line)) continue;
             if (isBarcodeGarbage(line)) continue;
-            if (line.length > 2) descLines.push(line);
+            const cleaned = cleanDescLine(line);
+            if (cleaned.length > 3) descLines.push(cleaned);
           }
           if (descLines.length && dom.inputNotes) {
             dom.inputNotes.value = descLines.join(" ").replace(/\s+/g, " ").trim();
