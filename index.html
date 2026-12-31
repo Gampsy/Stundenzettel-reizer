@@ -952,6 +952,7 @@
             const Tesseract = await loadTesseract();
 
             // Foto automatisch korrekt drehen (EXIF), skalieren & Kontrast erhöhen
+            // Foto automatisch korrekt drehen (EXIF) & auf gute OCR-Größe skalieren
             const preprocessForOcr = async (imgFile) => {
               const bitmap = await createImageBitmap(imgFile, { imageOrientation: "from-image" });
               const maxWidth = 1800;
@@ -962,21 +963,21 @@
               const ctx = canvas.getContext("2d");
               ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
 
-              // Graustufen + leichter Kontrast-Boost für gestochen scharfe Schrift
+              // Sanftes Graustufenbild ohne harten Kontrast-Boost (verhindert verlorene Schrift)
               const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
               const d = imageData.data;
               for (let i = 0; i < d.length; i += 4) {
                 const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-                const contrasted = Math.max(0, Math.min(255, (gray - 128) * 1.35 + 128));
-                d[i] = d[i + 1] = d[i + 2] = contrasted;
+                d[i] = d[i + 1] = d[i + 2] = gray;
               }
               ctx.putImageData(imageData, 0, 0);
               return canvas;
             };
 
             const preparedCanvas = await preprocessForOcr(file);
-            if (statusEl) statusEl.textContent = "Auftrag wird gelesen... (kann beim 1. Mal kurz dauern)";
+            if (statusEl) statusEl.textContent = "Auftrag wird gelesen...";
             const result = await Tesseract.recognize(preparedCanvas, "deu", {
+              tessedit_pageseg_mode: "6",
               preserve_interword_spaces: "1",
               logger: (m) => {
                 if (m.status === "recognizing text" && statusEl) {
@@ -1135,6 +1136,16 @@
           }
           if (descLines.length && dom.inputNotes) {
             dom.inputNotes.value = descLines.join(" ").replace(/\s+/g, " ").trim();
+          }
+        } else if (dom.inputNotes && !dom.inputNotes.value.trim()) {
+          // Fallback: falls kein Arbeitsbereich-Code erkannt wurde, lesbare Zeilen am Ende nutzen
+          const fallbackLines = lines
+            .slice(Math.max(0, lines.length - 8))
+            .filter((l) => !/^\d+\s*st[üu]ck\b/i.test(l) && !isNoiseLine(l) && !isBarcodeGarbage(l))
+            .map(cleanDescLine)
+            .filter((l) => l.length > 5);
+          if (fallbackLines.length) {
+            dom.inputNotes.value = fallbackLines.join(" ").replace(/\s+/g, " ").trim();
           }
         }
       }
