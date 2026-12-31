@@ -363,6 +363,13 @@
             </span>
           </label>
           <label>
+            Belegnummer
+            <span class="row" style="gap:6px;">
+              <input type="text" id="inputReceiptNo" placeholder="z. B. HRAB140426" style="flex:1;" />
+              <button type="button" class="voice-field-btn" data-target="inputReceiptNo" title="Belegnummer diktieren">🎤</button>
+            </span>
+          </label>
+          <label>
             Baustelle / Kunde *
             <span class="row" style="gap:6px;">
               <input type="text" id="inputProject" list="projectSuggestions" placeholder="z. B. Müller Bau" required style="flex:1;" />
@@ -517,6 +524,7 @@
         btnPrintPdf: el("btnPrintPdf"),
         inputDate: el("inputDate"),
         inputProjectFileNo: el("inputProjectFileNo"),
+        inputReceiptNo: el("inputReceiptNo"),
         inputProject: el("inputProject"),
         inputInvoiceRecipient: el("inputInvoiceRecipient"),
         inputCustomerEmail: el("inputCustomerEmail"),
@@ -715,7 +723,7 @@
         const query = (dom.inputSearchEntries?.value || "").trim().toLowerCase();
         const filtered = entries.filter((e) => {
           if (!query) return true;
-          return [e.project, e.projectFileNo, e.invoiceRecipient, e.notes].some((v) =>
+          return [e.project, e.projectFileNo, e.receiptNo, e.invoiceRecipient, e.notes].some((v) =>
             String(v || "").toLowerCase().includes(query)
           );
         });
@@ -832,6 +840,7 @@
               id: String(Date.now()),
               date: dom.inputDate?.value || todayIso(),
               projectFileNo: dom.inputProjectFileNo?.value.trim() || "",
+              receiptNo: dom.inputReceiptNo?.value.trim() || "",
               project: dom.inputProject?.value.trim() || "",
               invoiceRecipient: dom.inputInvoiceRecipient?.value.trim() || "",
               customerEmail: dom.inputCustomerEmail?.value.trim() || "",
@@ -961,30 +970,32 @@
           .map((l) => l.replace(/\s+/g, " ").trim())
           .filter((l) => l.length > 1);
 
+        const plzCityRegex = /\b\d{5}\s+[A-ZÄÖÜa-zäöüß]/;
+        const streetRegex = /(?:str\.?|straße|weg|allee|platz|ring|damm|gasse|chaussee)\b|\d+\s*[a-z]?$/i;
+
         // Hilfsfunktion: Zeilen ignorieren, die zum eigenen Briefkopf, Tabellengerüst oder Barcodes gehören
         const isNoiseLine = (l) =>
           /reizer|rawiestra|49084\s+osnabr|unser\s+zeichen|belegnummer|nur\s+auf\s+diese|arbeitskarte|tätigkeiten|arbeitsbereiche|lieferadresse|fertigungsauftrag|hrab\d+|\$\d|20\d{2}\.\d{3,6}\s*[\$5]/i.test(
             l
           );
 
-        const plzCityRegex = /\b\d{5}\s+[A-Za-zÄÖÜäöüß\-]{2,}/;
-        const streetRegex = /\b(str\.?|straße|weg|allee|platz|ring|damm|gasse|chaussee)\b|\d+[a-z]?$/i;
-
         // 1. GELB -> Projektakten-Nummer (z. B. 2026.10011)
         const akteMatch =
-          text.match(/Projektakte[\s:]*(\d{4}\.\d{3,6})/i) ||
-          text.match(/\b(20\d{2}\.\d{3,6})\b/);
+          text.match(/Projektakte[\s:]*(\d{4}[.,:\s]\d{3,6})/i) ||
+          text.match(/\b(20\d{2}[.,]\d{3,6})\b/);
         if (akteMatch && dom.inputProjectFileNo) {
-          dom.inputProjectFileNo.value = akteMatch[1].trim();
+          dom.inputProjectFileNo.value = akteMatch[1].replace(/[.,:\s]+/, ".").trim();
         }
 
-        // 2. Datum (z. B. 21.12.2026 -> 2026-12-21)
-        const dateMatch = text.match(/\b(\d{2})\.(\d{2})\.(20\d{2})\b/);
-        if (dateMatch && dom.inputDate) {
-          dom.inputDate.value = `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}`;
+        // 1b. Belegnummer (z. B. HRAB140426)
+        const belegMatch =
+          text.match(/Belegnummer[\s:|]*([A-Z]{2,6}\d{4,10})/i) ||
+          text.match(/\b(HR[A-Z]{1,4}\d{4,8})\b/i);
+        if (belegMatch && dom.inputReceiptNo) {
+          dom.inputReceiptNo.value = belegMatch[1].toUpperCase().trim();
         }
 
-        // 3. E-Mail (falls vorhanden)
+        // 2. E-Mail (falls vorhanden) – Arbeitsdatum bleibt unverändert auf heute
         const emailMatch = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
         if (emailMatch && dom.inputCustomerEmail) {
           dom.inputCustomerEmail.value = emailMatch[0].trim();
@@ -1044,9 +1055,21 @@
         }
 
         // 5. Tätigkeitsbeschreibung: ausschließlich Zeilen nach dem letzten Arbeitsbereich / Barcode und vor "1 Stück"
-        //    (GRÜN = Tätigkeit/Beschreibung, BLAU = Arbeitsbereiche/Beleginfos ignorieren)
+        //    (GRÜN = Tätigkeit/Beschreibung, BLAU = Arbeitsbereiche/Beleginfos/Barcodes ignorieren)
         const codeLineRegex =
           /hilfsarbeit|stundenlohn|fertigung|montage|demontage|arbeitsvorbereitung|gewährleistung|\$\d|\d{4}\.\d{3,6}/i;
+        // Erkennt typischen Barcode-Zeichensalat von Tesseract (viele |, Sonderzeichen oder winzige 1-2-Zeichen-Schnipsel)
+        const isBarcodeGarbage = (line) => {
+          const specialCount = (line.match(/[|\[\]{}()©§\\\/!~`^<>]/g) || []).length;
+          if (specialCount >= 2) return true;
+          const tokens = line.split(/\s+/).filter(Boolean);
+          if (tokens.length >= 4) {
+            const shortTokens = tokens.filter((t) => t.length <= 2).length;
+            if (shortTokens / tokens.length >= 0.55) return true;
+          }
+          return false;
+        };
+
         let lastCodeIdx = -1;
         lines.forEach((line, idx) => {
           if (codeLineRegex.test(line)) lastCodeIdx = idx;
@@ -1059,6 +1082,7 @@
             if (/^\d+\s*st[üu]ck\b/i.test(line)) break;
             if (isNoiseLine(line)) continue;
             if (codeLineRegex.test(line)) continue;
+            if (isBarcodeGarbage(line)) continue;
             if (line.length > 2) descLines.push(line);
           }
           if (descLines.length && dom.inputNotes) {
