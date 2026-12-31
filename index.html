@@ -352,6 +352,11 @@
         <span class="muted" id="voiceStatus"></span>
       </div>
 
+      <details id="scanDebugDetails" style="display:none;margin-bottom:12px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--surface-alt);border:1px solid var(--border-light);">
+        <summary class="muted" style="cursor:pointer;font-weight:600;">Gelesener Scan-Text (zur Prüfung)</summary>
+        <pre id="scanDebugText" style="white-space:pre-wrap;font-size:0.78rem;margin:8px 0 0;max-height:180px;overflow:auto;"></pre>
+      </details>
+
       <form id="entryForm" style="display:flex;flex-direction:column;gap:12px;">
         <div class="grid-2">
           <label>Datum *<input type="date" id="inputDate" required /></label>
@@ -947,6 +952,7 @@
             if (statusEl) statusEl.textContent = "Auftrag wird gelesen... (kann beim 1. Mal kurz dauern)";
             const Tesseract = await loadTesseract();
             const result = await Tesseract.recognize(file, "deu", {
+              preserve_interword_spaces: "1",
               logger: (m) => {
                 if (m.status === "recognizing text" && statusEl) {
                   statusEl.textContent = `Texterkennung: ${Math.round((m.progress || 0) * 100)}%`;
@@ -954,6 +960,12 @@
               }
             });
             const rawText = result?.data?.text || "";
+            const debugDetails = el("scanDebugDetails");
+            const debugText = el("scanDebugText");
+            if (debugDetails && debugText) {
+              debugText.textContent = rawText || "(leer – nichts erkannt)";
+              debugDetails.style.display = "block";
+            }
             applyScannedOrderText(rawText);
             if (statusEl) statusEl.textContent = "Scan fertig – bitte kurz prüfen.";
           } catch (_err) {
