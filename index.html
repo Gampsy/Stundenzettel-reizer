@@ -958,16 +958,24 @@
       function applyScannedOrderText(text) {
         const lines = text
           .split(/\r?\n/)
-          .map((l) => l.trim())
-          .filter(Boolean);
+          .map((l) => l.replace(/\s+/g, " ").trim())
+          .filter((l) => l.length > 1);
 
-        // 1. Projektakte (z. B. 2026.10011) + optional Baust.: 1
-        const akteMatch = text.match(/Projektakte[\s:]*(\d{4}\.\d{3,6})/i) || text.match(/\b(20\d{2}\.\d{3,6})\b/);
-        const baustMatch = text.match(/Baust\.?[\s:]*(\d+)/i);
+        // Hilfsfunktion: Zeilen ignorieren, die zum eigenen Briefkopf, Tabellengerüst oder Barcodes gehören
+        const isNoiseLine = (l) =>
+          /reizer|rawiestra|49084\s+osnabr|unser\s+zeichen|belegnummer|nur\s+auf\s+diese|arbeitskarte|tätigkeiten|arbeitsbereiche|lieferadresse|fertigungsauftrag|hrab\d+|\$\d|20\d{2}\.\d{3,6}\s*[\$5]/i.test(
+            l
+          );
+
+        const plzCityRegex = /\b\d{5}\s+[A-Za-zÄÖÜäöüß\-]{2,}/;
+        const streetRegex = /\b(str\.?|straße|weg|allee|platz|ring|damm|gasse|chaussee)\b|\d+[a-z]?$/i;
+
+        // 1. GELB -> Projektakten-Nummer (z. B. 2026.10011)
+        const akteMatch =
+          text.match(/Projektakte[\s:]*(\d{4}\.\d{3,6})/i) ||
+          text.match(/\b(20\d{2}\.\d{3,6})\b/);
         if (akteMatch && dom.inputProjectFileNo) {
-          dom.inputProjectFileNo.value = baustMatch
-            ? `${akteMatch[1].trim()} (Baust. ${baustMatch[1].trim()})`
-            : akteMatch[1].trim();
+          dom.inputProjectFileNo.value = akteMatch[1].trim();
         }
 
         // 2. Datum (z. B. 21.12.2026 -> 2026-12-21)
@@ -982,42 +990,80 @@
           dom.inputCustomerEmail.value = emailMatch[0].trim();
         }
 
-        // 4. Kundenblock zwischen eigenem Briefkopf und "Fertigungsauftrag"
-        const isOwnHeader = (l) => /reizer|rawiestra|49084\s+osnabr/i.test(l);
-        const headerEndIdx = lines.findIndex((l) => /fertigungsauftrag|lieferadresse/i.test(l));
-        const candidateBlock = (headerEndIdx !== -1 ? lines.slice(0, headerEndIdx) : lines).filter(
-          (l) => !isOwnHeader(l)
+        // 4. ORANGE (Baustelle/Kunde) & ROT (Adresse mit Fallback auf Briefkopf-Kundenadresse)
+        const headerEndIdx = lines.findIndex((l) =>
+          /fertigungsauftrag|lieferadresse|projektakte|belegnummer/i.test(l)
+        );
+        const headerLines = (headerEndIdx !== -1 ? lines.slice(0, headerEndIdx) : lines.slice(0, 10)).filter(
+          (l) => !isNoiseLine(l)
         );
 
-        const plzIdx = candidateBlock.findIndex((l) => /\b\d{5}\s+[A-Za-zÄÖÜäöüß\-]+/.test(l));
-        if (plzIdx !== -1) {
-          const streetLine = plzIdx > 0 ? candidateBlock[plzIdx - 1] : "";
-          const cityLine = candidateBlock[plzIdx];
-          if (dom.inputInvoiceRecipient) {
-            dom.inputInvoiceRecipient.value = [streetLine, cityLine].filter(Boolean).join(", ");
+        // Prüfen, ob unter "Lieferadresse:" / "Baust." eine abweichende Adresse steht
+        let deliveryAddress = "";
+        const deliveryStartIdx = lines.findIndex((l) => /lieferadresse/i.test(l));
+        const deliveryEndIdx = lines.findIndex(
+          (l, idx) => idx > deliveryStartIdx && /unser\s+zeichen|belegnummer|nur\s+auf\s+diese/i.test(l)
+        );
+        if (deliveryStartIdx !== -1) {
+          const deliveryBlock = lines
+            .slice(deliveryStartIdx + 1, deliveryEndIdx !== -1 ? deliveryEndIdx : deliveryStartIdx + 6)
+            .filter((l) => !isNoiseLine(l) && !/^projektakte\b/i.test(l) && !/^baust\.?\s*:?\s*\d*$/i.test(l));
+          const delPlzIdx = deliveryBlock.findIndex((l) => plzCityRegex.test(l));
+          if (delPlzIdx !== -1) {
+            const delStreet = delPlzIdx > 0 && streetRegex.test(deliveryBlock[delPlzIdx - 1])
+              ? deliveryBlock[delPlzIdx - 1]
+              : "";
+            deliveryAddress = [delStreet, deliveryBlock[delPlzIdx]].filter(Boolean).join(", ");
           }
-          const nameLines = candidateBlock.slice(0, Math.max(0, plzIdx - 1));
+        }
+
+        // Adresse & Kundenname aus dem Briefkopf (fremder Adressblock, ohne Hans Reizer)
+        const plzIdx = headerLines.findIndex((l) => plzCityRegex.test(l));
+        if (plzIdx !== -1) {
+          const streetLine = plzIdx > 0 ? headerLines[plzIdx - 1] : "";
+          const cityLine = headerLines[plzIdx];
+          const headerAddress = [streetLine, cityLine].filter(Boolean).join(", ");
+
+          // ROT: Lieferadresse nutzen, sonst Fallback auf Kundenadresse im Briefkopf
+          if (dom.inputInvoiceRecipient) {
+            dom.inputInvoiceRecipient.value = deliveryAddress || headerAddress;
+          }
+
+          // ORANGE: Kundenname (max. 2 Zeilen direkt über der Straße)
+          const nameLines = headerLines.slice(Math.max(0, plzIdx - 3), Math.max(0, plzIdx - 1));
           if (nameLines.length && dom.inputProject) {
             dom.inputProject.value = nameLines.join(" ").trim();
           }
-        } else if (candidateBlock.length && dom.inputProject) {
-          dom.inputProject.value = candidateBlock[0];
+        } else {
+          if (deliveryAddress && dom.inputInvoiceRecipient) {
+            dom.inputInvoiceRecipient.value = deliveryAddress;
+          }
+          if (headerLines.length && dom.inputProject) {
+            dom.inputProject.value = headerLines[0].slice(0, 80);
+          }
         }
 
-        // 5. Tätigkeitsbeschreibung (nach den Arbeitsbereich-Codes / vor "1 Stück")
-        const cleanDescLines = [];
-        let afterCodes = false;
-        for (const line of lines) {
-          if (/\$7\*?$|gewährleistung|arbeitsvorbereitung|demontage|montage|fertigung|hilfsarbeit|stundenlohn/i.test(line)) {
-            afterCodes = true;
-            continue;
+        // 5. Tätigkeitsbeschreibung: ausschließlich Zeilen nach dem letzten Arbeitsbereich / Barcode und vor "1 Stück"
+        //    (GRÜN = Tätigkeit/Beschreibung, BLAU = Arbeitsbereiche/Beleginfos ignorieren)
+        const codeLineRegex =
+          /hilfsarbeit|stundenlohn|fertigung|montage|demontage|arbeitsvorbereitung|gewährleistung|\$\d|\d{4}\.\d{3,6}/i;
+        let lastCodeIdx = -1;
+        lines.forEach((line, idx) => {
+          if (codeLineRegex.test(line)) lastCodeIdx = idx;
+        });
+
+        if (lastCodeIdx !== -1) {
+          const descLines = [];
+          for (let i = lastCodeIdx + 1; i < lines.length; i++) {
+            const line = lines[i];
+            if (/^\d+\s*st[üu]ck\b/i.test(line)) break;
+            if (isNoiseLine(line)) continue;
+            if (codeLineRegex.test(line)) continue;
+            if (line.length > 2) descLines.push(line);
           }
-          if (!afterCodes) continue;
-          if (/^\d+\s*st[üu]ck$/i.test(line)) break;
-          if (line.length > 2) cleanDescLines.push(line);
-        }
-        if (cleanDescLines.length && dom.inputNotes && !dom.inputNotes.value.trim()) {
-          dom.inputNotes.value = cleanDescLines.join(" ").replace(/\s+/g, " ").trim();
+          if (descLines.length && dom.inputNotes) {
+            dom.inputNotes.value = descLines.join(" ").replace(/\s+/g, " ").trim();
+          }
         }
       }
 
