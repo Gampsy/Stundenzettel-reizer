@@ -864,14 +864,16 @@
           <table class="pr-table">
             <thead>
               <tr>
-                <th style="width:11%;">Datum</th>
-                <th style="width:11%;">Projektakte</th>
-                <th style="width:26%;">Baustelle / Tätigkeit / Materialien</th>
-                <th style="width:19%;">Mitarbeiter (Anzahl)</th>
-                <th style="width:10%;">Zeiten / Pause</th>
-                <th class="pr-right" style="width:7%;">An-/Abf.</th>
-                <th class="pr-right" style="width:7%;">Netto Std.</th>
-                <th style="width:9%;">Entsorgung</th>
+                <th style="width:10%;">Datum</th>
+                <th style="width:10%;">Projektakte</th>
+                <th style="width:14%;">Baustelle / Rechnung</th>
+                <th style="width:14%;">Tätigkeit</th>
+                <th style="width:14%;">Materialien</th>
+                <th style="width:14%;">Mitarbeiter (Anzahl)</th>
+                <th style="width:8%;">Zeiten / Pause</th>
+                <th class="pr-right" style="width:5%;">An-/Abf.</th>
+                <th class="pr-right" style="width:5%;">Netto Std.</th>
+                <th style="width:6%;">Entsorgung</th>
               </tr>
             </thead>
             <tbody>
@@ -879,11 +881,11 @@
                 <td>${escapeHtml(fmtDateDe(date))}</td>
                 <td>${escapeHtml(projectFileNo)}${receiptNo ? `<br><span style="font-size:8.5pt;color:#475569;">${escapeHtml(receiptNo)}</span>` : ""}</td>
                 <td>
-                  <strong>${escapeHtml(project)}</strong><br>
-                  ${invoiceRecipient ? `Rechnung: ${escapeHtml(invoiceRecipient)}<br>` : ""}
-                  ${escapeHtml(notes)}
-                  ${material ? `<br>Material: ${escapeHtml(material)}` : ""}
+                  <strong>${escapeHtml(project)}</strong>
+                  ${invoiceRecipient ? `<br>Rechnung: ${escapeHtml(invoiceRecipient)}` : ""}
                 </td>
+                <td style="white-space:pre-line;">${escapeHtml(notes) || "—"}</td>
+                <td style="white-space:pre-line;">${escapeHtml(material) || "—"}</td>
                 <td>${staffSummary}</td>
                 <td>${escapeHtml(start)}–${escapeHtml(end)}<br><span style="font-size:8.5pt;color:#475569;">Pause: ${fmtNum(pause)} Std.</span></td>
                 <td class="pr-right">${fmtNum(travel)} Std.</td>
@@ -891,7 +893,7 @@
                 <td>${disposal ? "<strong>Entsorgung durch Fa. Reizer</strong>" : "—"}</td>
               </tr>
               <tr class="pr-total-row">
-                <td colspan="5">Gesamtsumme (Personal-Std. inkl. An-/Abfahrt: ${fmtNum(personalHours)} Std.)</td>
+                <td colspan="7">Gesamtsumme (Personal-Std. inkl. An-/Abfahrt: ${fmtNum(personalHours)} Std.)</td>
                 <td class="pr-right">${fmtNum(travel)} Std.</td>
                 <td class="pr-right">${fmtNum(netHours)} Std.</td>
                 <td>Gesamt: ${fmtNum(totalHours)} Std.</td>
