@@ -213,69 +213,85 @@
     .toggle-row { display: flex; align-items: center; gap: 8px; font-weight: 600; }
     .toggle-row input[type="checkbox"] { width: auto; min-height: auto; }
 
-    /* Saubere Kunden-PDF (@media print) */
+    /* Eigene A4-Querformat-Druckansicht (auf dem Bildschirm versteckt) */
+    #printReport { display: none; }
+
     @media print {
-      @page { size: A4 portrait; margin: 12mm; }
+      @page { size: A4 landscape; margin: 12mm; }
       body {
         background: #ffffff !important;
-        color: #0f172a !important;
-        font-size: 10.5pt;
-      }
-      .app-container {
-        max-width: 100%;
-        padding: 0;
-        gap: 10px;
-      }
-      .card, .topbar {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        padding: 12px !important;
-        break-inside: avoid;
-      }
-      /* Bedienelemente, Diktier-Buttons, Listen & KPIs ausblenden */
-      .topbar-actions,
-      #backupBanner,
-      #backupPanel,
-      #timerRow,
-      #voiceScanRow,
-      #scanDebugDetails,
-      .voice-field-btn,
-      #btnAddGeselle,
-      #btnAddHelfer,
-      #btnToggleColleaguePanel,
-      #colleaguePanel,
-      #selectGeselle,
-      #selectHelfer,
-      #selectedEmployees button,
-      .quick-chips,
-      #btnToggleMaterialPresetMenu,
-      #materialQtyRow,
-      #materialPresetMenu,
-      #formActionsRow,
-      #btnClearSignature,
-      #kpiSection,
-      #entriesSection,
-      #formError {
-        display: none !important;
-      }
-      /* Eingabefelder wie gedruckte Zeilen darstellen */
-      input, select, textarea {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-        min-height: 32px;
-        padding: 5px 8px;
+        color: #111827 !important;
+        font-family: var(--font);
         font-size: 10pt;
       }
-      /* Leere Felder in der PDF komplett leer lassen (keine grauen Beispiel-Platzhalter) */
-      input::placeholder,
-      textarea::placeholder {
-        color: transparent !important;
+      .app-container { display: none !important; }
+      #printReport {
+        display: block !important;
+        width: 100%;
+        color: #111827;
       }
-      textarea { min-height: 60px; }
-      .signature-canvas { height: 110px; border: 1px solid #94a3b8; }
-      .chip { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #cbd5e1; }
+      .pr-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #111827;
+        margin-bottom: 12px;
+      }
+      .pr-title { font-size: 20pt; font-weight: 800; margin: 0 0 4px 0; }
+      .pr-company { font-size: 12pt; font-weight: 700; margin: 0 0 2px 0; }
+      .pr-meta { font-size: 9.5pt; color: #334155; margin: 0; }
+      .pr-logo svg { width: 92px; height: 68px; }
+
+      .pr-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid #111827;
+        margin-bottom: 12px;
+      }
+      .pr-summary > div {
+        padding: 7px 10px;
+        border-right: 1px solid #111827;
+        font-size: 10pt;
+      }
+      .pr-summary > div:last-child { border-right: none; }
+
+      .pr-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 26px;
+        font-size: 9.2pt;
+      }
+      .pr-table th, .pr-table td {
+        border: 1px solid #111827;
+        padding: 7px 8px;
+        vertical-align: top;
+        text-align: left;
+      }
+      .pr-table th { background: #f1f5f9 !important; font-weight: 700; }
+      .pr-right { text-align: right !important; white-space: nowrap; }
+      .pr-total-row td { background: #f8fafc !important; font-weight: 700; }
+
+      .pr-signatures {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-top: 28px;
+      }
+      .pr-sig-box { width: 45%; }
+      .pr-sig-img {
+        height: 58px;
+        display: flex;
+        align-items: flex-end;
+        margin-bottom: 4px;
+      }
+      .pr-sig-img img { max-height: 56px; max-width: 100%; }
+      .pr-sig-line {
+        border-top: 1px solid #111827;
+        padding-top: 5px;
+        font-size: 9.5pt;
+      }
     }
   </style>
 </head>
@@ -519,6 +535,9 @@
     </section>
   </div>
 
+  <!-- Saubere A4-Querformat-Druckansicht -->
+  <div id="printReport" aria-hidden="true"></div>
+
   <script>
     (() => {
       const STORAGE_ENTRIES = "reizer_stundenzettel_entries_v1";
@@ -536,6 +555,21 @@
       const todayIso = () => {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      };
+      const fmtNum = (n) => Number(n || 0).toFixed(2).replace(".", ",");
+      const fmtDateDe = (iso) => {
+        if (!iso) return "";
+        const [y, m, d] = String(iso).split("-");
+        if (!y || !m || !d) return iso;
+        const dt = new Date(Number(y), Number(m) - 1, Number(d));
+        const wd = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."][dt.getDay()];
+        return `${wd}, ${d}.${m}.${y}`;
+      };
+      const fmtMonthYearDe = (iso) => {
+        if (!iso) return "";
+        const [y, m] = String(iso).split("-");
+        const months = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+        return `${months[Number(m) - 1] || ""} ${y || ""}`.trim();
       };
 
       const settings = Object.assign(
@@ -709,8 +743,8 @@
         const net = calcNetHoursQuarter(el("inputStart")?.value, el("inputEnd")?.value, el("inputPause")?.value ?? 0);
         const travel = Number(el("inputTravel")?.value ?? 0);
         const netWithoutTravel = Math.max(0, net - travel);
-        if (el("liveNetHours")) el("liveNetHours").textContent = `${net.toFixed(2).replace(".", ",")} h`;
-        if (el("liveWorkWithoutTravel")) el("liveWorkWithoutTravel").textContent = `${netWithoutTravel.toFixed(2).replace(".", ",")} h`;
+        if (el("liveNetHours")) el("liveNetHours").textContent = `${fmtNum(net)} h`;
+        if (el("liveWorkWithoutTravel")) el("liveWorkWithoutTravel").textContent = `${fmtNum(netWithoutTravel)} h`;
       }
 
       function showFormError(msg) {
@@ -725,15 +759,15 @@
         const filtered = entries.filter((e) => !q || [e.project, e.projectFileNo, e.receiptNo, e.invoiceRecipient, e.notes].some((v) => String(v || "").toLowerCase().includes(q)));
         let net = 0, travel = 0;
         entries.forEach((e) => { net += calcNetHoursQuarter(e.start, e.end, e.pause ?? 0); travel += Number(e.travelHours ?? 0); });
-        if (el("kpiNetHours")) el("kpiNetHours").textContent = `${net.toFixed(2).replace(".", ",")} h`;
-        if (el("kpiTravelHours")) el("kpiTravelHours").textContent = `${travel.toFixed(2).replace(".", ",")} h`;
-        if (el("kpiTotalHours")) el("kpiTotalHours").textContent = `${(net + travel).toFixed(2).replace(".", ",")} h`;
+        if (el("kpiNetHours")) el("kpiNetHours").textContent = `${fmtNum(net)} h`;
+        if (el("kpiTravelHours")) el("kpiTravelHours").textContent = `${fmtNum(travel)} h`;
+        if (el("kpiTotalHours")) el("kpiTotalHours").textContent = `${fmtNum(net + travel)} h`;
         if (el("kpiEntryCount")) el("kpiEntryCount").textContent = String(entries.length);
         const list = el("entryList");
         if (!list) return;
         list.innerHTML = filtered.length
           ? filtered.map((e) => {
-              const eNet = calcNetHoursQuarter(e.start, e.end, e.pause ?? 0).toFixed(2).replace(".", ",");
+              const eNet = fmtNum(calcNetHoursQuarter(e.start, e.end, e.pause ?? 0));
               const isActive = editingId === e.id;
               return `<article class="entry-card" style="${isActive ? "border:2px solid var(--primary);" : ""}">
                 <div class="entry-header">
@@ -751,6 +785,131 @@
             }).join("")
           : `<div class="empty-state">Keine Einträge vorhanden.</div>`;
         checkBackupBanner();
+      }
+
+      // Druckbericht im Stil der Vorlage (A4 Querformat, ohne Mitarbeiter-Feld oben links)
+      function buildPrintReport() {
+        const container = el("printReport");
+        if (!container) return;
+
+        const date = el("inputDate")?.value || todayIso();
+        const projectFileNo = el("inputProjectFileNo")?.value.trim() || "";
+        const receiptNo = el("inputReceiptNo")?.value.trim() || "";
+        const project = el("inputProject")?.value.trim() || "";
+        const invoiceRecipient = el("inputInvoiceRecipient")?.value.trim() || "";
+        const start = el("inputStart")?.value || "";
+        const end = el("inputEnd")?.value || "";
+        const pause = Number(el("inputPause")?.value || 0);
+        const travel = Number(el("inputTravel")?.value || 0);
+        const notes = el("inputNotes")?.value.trim() || "";
+        const material = el("inputMaterial")?.value.trim() || "";
+        const disposal = Boolean(el("disposalToggle")?.checked);
+        const customerAbsent = Boolean(el("customerAbsentToggle")?.checked);
+
+        const gList = [...selectedGesellen];
+        const hList = selectedHelfer.filter((n) => n !== "Ohne Helfer");
+        const staffCount = gList.length + hList.length;
+        const staffParts = [
+          ...gList.map((n) => `${escapeHtml(n)} (Geselle)`),
+          ...hList.map((n) => `${escapeHtml(n)} (Helfer)`)
+        ];
+        const staffSummary = staffCount
+          ? `${staffCount} (${gList.length}G/${hList.length}H): ${staffParts.join(", ")}`
+          : (selectedHelfer.includes("Ohne Helfer") ? "Ohne Helfer" : "—");
+
+        const netHours = calcNetHoursQuarter(start, end, pause);
+        const totalHours = netHours + travel;
+        const personalHours = totalHours * (staffCount || 1);
+
+        const sigCanvas = el("signatureCanvas");
+        let sigImgHtml = "";
+        if (sigCanvas && !customerAbsent) {
+          try {
+            const dataUrl = sigCanvas.toDataURL("image/png");
+            sigImgHtml = `<img src="${dataUrl}" alt="Unterschrift Kunde" />`;
+          } catch {
+            sigImgHtml = "";
+          }
+        } else if (customerAbsent) {
+          sigImgHtml = `<span style="font-style:italic;color:#475569;">Kunde nicht vor Ort</span>`;
+        }
+
+        const dateParts = date.split("-");
+        const shortDate = dateParts.length === 3 ? `${dateParts[2]}.${dateParts[1]}.${dateParts[0]}` : date;
+        const createdAt = fmtDateDe(todayIso()).replace(/^[A-Za-z.]+\s*,\s*/, "");
+
+        container.innerHTML = `
+          <div class="pr-header">
+            <div>
+              <h1 class="pr-title">Stundenzettel</h1>
+              <p class="pr-company">Fa. Reizer</p>
+              <p class="pr-meta">Monat: ${escapeHtml(fmtMonthYearDe(date))} &nbsp;|&nbsp; Erstellt am: ${escapeHtml(createdAt)}</p>
+            </div>
+            <div class="pr-logo" aria-hidden="true">
+              <svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg">
+                <rect x="34" y="4" width="22" height="18" fill="none" stroke="#0b6fa4" stroke-width="3.2" />
+                <rect x="62" y="4" width="22" height="18" fill="none" stroke="#0b6fa4" stroke-width="3.2" />
+                <text x="60" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="29" font-weight="800" fill="#111827">Reizer</text>
+                <text x="60" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0b6fa4" letter-spacing="4.2">METALLBAU</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="pr-summary">
+            <div><strong>Arbeit Netto:</strong> ${fmtNum(netHours)} Std.</div>
+            <div><strong>An-/Abfahrt:</strong> ${fmtNum(travel)} Std.</div>
+            <div><strong>Gesamt Std.:</strong> ${fmtNum(totalHours)} Std.</div>
+          </div>
+
+          <table class="pr-table">
+            <thead>
+              <tr>
+                <th style="width:11%;">Datum</th>
+                <th style="width:11%;">Projektakte</th>
+                <th style="width:26%;">Baustelle / Tätigkeit / Materialien</th>
+                <th style="width:19%;">Mitarbeiter (Anzahl)</th>
+                <th style="width:10%;">Zeiten / Pause</th>
+                <th class="pr-right" style="width:7%;">An-/Abf.</th>
+                <th class="pr-right" style="width:7%;">Netto Std.</th>
+                <th style="width:9%;">Entsorgung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>${escapeHtml(fmtDateDe(date))}</td>
+                <td>${escapeHtml(projectFileNo)}${receiptNo ? `<br><span style="font-size:8.5pt;color:#475569;">${escapeHtml(receiptNo)}</span>` : ""}</td>
+                <td>
+                  <strong>${escapeHtml(project)}</strong><br>
+                  ${invoiceRecipient ? `Rechnung: ${escapeHtml(invoiceRecipient)}<br>` : ""}
+                  ${escapeHtml(notes)}
+                  ${material ? `<br>Material: ${escapeHtml(material)}` : ""}
+                </td>
+                <td>${staffSummary}</td>
+                <td>${escapeHtml(start)}–${escapeHtml(end)}<br><span style="font-size:8.5pt;color:#475569;">Pause: ${fmtNum(pause)} Std.</span></td>
+                <td class="pr-right">${fmtNum(travel)} Std.</td>
+                <td class="pr-right">${fmtNum(netHours)} Std.</td>
+                <td>${disposal ? "<strong>Entsorgung durch Fa. Reizer</strong>" : "—"}</td>
+              </tr>
+              <tr class="pr-total-row">
+                <td colspan="5">Gesamtsumme (Personal-Std. inkl. An-/Abfahrt: ${fmtNum(personalHours)} Std.)</td>
+                <td class="pr-right">${fmtNum(travel)} Std.</td>
+                <td class="pr-right">${fmtNum(netHours)} Std.</td>
+                <td>Gesamt: ${fmtNum(totalHours)} Std.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pr-signatures">
+            <div class="pr-sig-box">
+              <div class="pr-sig-img"></div>
+              <div class="pr-sig-line">Datum, Unterschrift Mitarbeiter</div>
+            </div>
+            <div class="pr-sig-box">
+              <div class="pr-sig-img">${sigImgHtml}</div>
+              <div class="pr-sig-line">Datum, Unterschrift Kunde (${escapeHtml(project || "Kunde")}, ${escapeHtml(shortDate)})</div>
+            </div>
+          </div>
+        `;
       }
 
       // Stechuhr
@@ -824,13 +983,16 @@
         const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
         const rows = entries.map((e) => [
           e.date, e.projectFileNo, e.receiptNo, e.project, e.invoiceRecipient, e.geselle, e.helfer,
-          e.start, e.end, e.pause, calcNetHoursQuarter(e.start, e.end, e.pause).toFixed(2).replace(".", ","),
+          e.start, e.end, e.pause, fmtNum(calcNetHoursQuarter(e.start, e.end, e.pause)),
           String(e.travelHours ?? 0).replace(".", ","), e.notes, e.material
         ].map(escCsv).join(";"));
         downloadFile(`stundenzettel-${todayIso()}.csv`, "\uFEFF" + [header.join(";"), ...rows].join("\n"), "text/csv;charset=utf-8");
       });
 
-      el("btnPrintPdf")?.addEventListener("click", () => window.print());
+      el("btnPrintPdf")?.addEventListener("click", () => {
+        buildPrintReport();
+        window.print();
+      });
 
       // Spracheingabe (Schnelldiktat + einzelne Felder)
       function startVoice(onResult) {
