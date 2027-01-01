@@ -318,8 +318,20 @@
             </span>
           </label>
           <label>Kunden-E-Mail<input type="email" id="inputCustomerEmail" placeholder="kunde@beispiel.de" /></label>
-          <label>Geselle *<select id="selectGeselle" required></select></label>
-          <label>Helfer *<select id="selectHelfer" required></select></label>
+          <label>
+            Geselle *
+            <span class="row" style="gap:6px;">
+              <select id="selectGeselle" style="flex:1;"></select>
+              <button type="button" id="btnAddGeselle" class="quick-chip" title="Weiteren Gesellen hinzufügen">+ Hinzufügen</button>
+            </span>
+          </label>
+          <label>
+            Helfer *
+            <span class="row" style="gap:6px;">
+              <select id="selectHelfer" style="flex:1;"></select>
+              <button type="button" id="btnAddHelfer" class="quick-chip" title="Weiteren Helfer hinzufügen">+ Hinzufügen</button>
+            </span>
+          </label>
         </div>
 
         <div class="row" style="justify-content:space-between;align-items:center;">
@@ -466,16 +478,83 @@
       }
       let entries = safeParseJson(localStorage.getItem(STORAGE_ENTRIES), []);
       if (!Array.isArray(entries)) entries = [];
+      let editingId = null;
+      let selectedGesellen = [];
+      let selectedHelfer = [];
 
       const saveSettings = () => localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
       const saveEntries = () => localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(entries));
+      const formatTime = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      const downloadFile = (name, content, type) => {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
 
-      function calcNetHoursQuarter(start, end, pause) {
-        if (!start || !end) return 0;
-        const [sh, sm] = start.split(":").map(Number);
-        const [eh, em] = end.split(":").map(Number);
-        if ([sh, sm, eh, em].some(Number.isNaN)) return 0;
-        return Math.max(0, Math.round(((eh * 60 + em - (sh * 60 + sm)) / 60 - (Number(pause) || 0)) * 4) / 4);
+      function checkBackupBanner() {
+        const last = Number(localStorage.getItem(STORAGE_LAST_BACKUP) || 0);
+        const banner = el("backupBanner");
+        if (!banner) return;
+        const days = (Date.now() - last) / (1000 * 60 * 60 * 24);
+        banner.classList.toggle("show", entries.length > 0 && (!last || days > 14));
+      }
+
+      function clearForm() {
+        editingId = null;
+        selectedGesellen = [];
+        selectedHelfer = [];
+        el("entryForm")?.reset();
+        if (el("inputDate")) el("inputDate").value = todayIso();
+        if (el("inputStart")) el("inputStart").value = "07:30";
+        if (el("inputEnd")) el("inputEnd").value = "16:00";
+        if (el("inputPause")) el("inputPause").value = settings.defaultPause ?? 0.5;
+        if (el("inputTravel")) el("inputTravel").value = "0.5";
+        if (el("selectGeselle")) el("selectGeselle").value = "";
+        if (el("selectHelfer")) el("selectHelfer").value = "";
+        if (el("disposalToggle")) el("disposalToggle").checked = false;
+        if (el("customerAbsentToggle")) el("customerAbsentToggle").checked = false;
+        showFormError("");
+        renderSelectedEmployees();
+        updateLiveCalc();
+        const submitBtn = el("entryForm")?.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.textContent = "Eintrag speichern";
+      }
+
+      function loadEntryIntoForm(entry) {
+        if (!entry) return;
+        editingId = entry.id;
+        if (el("inputDate")) el("inputDate").value = entry.date || todayIso();
+        if (el("inputProjectFileNo")) el("inputProjectFileNo").value = entry.projectFileNo || "";
+        if (el("inputReceiptNo")) el("inputReceiptNo").value = entry.receiptNo || "";
+        if (el("inputProject")) el("inputProject").value = entry.project || "";
+        if (el("inputInvoiceRecipient")) el("inputInvoiceRecipient").value = entry.invoiceRecipient || "";
+        if (el("inputCustomerEmail")) el("inputCustomerEmail").value = entry.customerEmail || "";
+        selectedGesellen = Array.isArray(entry.gesellen)
+          ? [...entry.gesellen]
+          : (entry.geselle ? String(entry.geselle).split(",").map((s) => s.trim()).filter(Boolean) : []);
+        selectedHelfer = Array.isArray(entry.helferList)
+          ? [...entry.helferList]
+          : (entry.helfer ? String(entry.helfer).split(",").map((s) => s.trim()).filter(Boolean) : []);
+        if (el("selectGeselle")) el("selectGeselle").value = "";
+        if (el("selectHelfer")) el("selectHelfer").value = "";
+        if (el("inputStart")) el("inputStart").value = entry.start || "07:30";
+        if (el("inputEnd")) el("inputEnd").value = entry.end || "16:00";
+        if (el("inputPause")) el("inputPause").value = entry.pause ?? 0.5;
+        if (el("inputTravel")) el("inputTravel").value = entry.travelHours ?? 0;
+        if (el("inputNotes")) el("inputNotes").value = entry.notes || "";
+        if (el("inputMaterial")) el("inputMaterial").value = entry.material || "";
+        if (el("disposalToggle")) el("disposalToggle").checked = Boolean(entry.disposal);
+        if (el("customerAbsentToggle")) el("customerAbsentToggle").checked = Boolean(entry.customerAbsent);
+        renderSelectedEmployees();
+        updateLiveCalc();
+        showFormError("");
+        const submitBtn = el("entryForm")?.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.textContent = "Änderungen speichern";
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function populateEmployees() {
@@ -490,22 +569,71 @@
         const box = el("selectedEmployees");
         if (!box) return;
         const chips = [];
-        const gv = el("selectGeselle")?.value;
-        const hv = el("selectHelfer")?.value;
-        if (gv) chips.push(`<span class="chip">Geselle: ${escapeHtml(gv)}</span>`);
-        if (hv && hv !== "Ohne Helfer") chips.push(`<span class="chip">Helfer: ${escapeHtml(hv)}</span>`);
-        box.innerHTML = chips.join("");
+        selectedGesellen.forEach((name, idx) => {
+          chips.push(`<span class="chip" style="gap:6px;">Geselle: ${escapeHtml(name)} <button type="button" data-del-geselle="${idx}" style="min-height:auto;padding:0 4px;border:none;background:transparent;color:var(--danger);font-size:0.85rem;">✕</button></span>`);
+        });
+        selectedHelfer.forEach((name, idx) => {
+          chips.push(`<span class="chip" style="gap:6px;">Helfer: ${escapeHtml(name)} <button type="button" data-del-helfer="${idx}" style="min-height:auto;padding:0 4px;border:none;background:transparent;color:var(--danger);font-size:0.85rem;">✕</button></span>`);
+        });
+        box.innerHTML = chips.join("") || `<span class="muted">Noch keine Mitarbeiter ausgewählt.</span>`;
+      }
+
+      function addSelectedGeselle() {
+        const sel = el("selectGeselle");
+        const val = sel?.value;
+        if (!val) return;
+        if (!selectedGesellen.includes(val)) selectedGesellen.push(val);
+        sel.value = "";
+        renderSelectedEmployees();
+      }
+
+      function addSelectedHelfer() {
+        const sel = el("selectHelfer");
+        const val = sel?.value;
+        if (!val) return;
+        if (val === "Ohne Helfer") {
+          selectedHelfer = ["Ohne Helfer"];
+        } else {
+          selectedHelfer = selectedHelfer.filter((n) => n !== "Ohne Helfer");
+          if (!selectedHelfer.includes(val)) selectedHelfer.push(val);
+        }
+        sel.value = "";
+        renderSelectedEmployees();
       }
 
       function renderMaterialPresets() {
-        const sel = el("selectMaterialPreset");
-        const chips = el("materialChips");
-        const list = el("materialPresetList");
-        if (sel) sel.innerHTML = settings.materialPresets.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-        if (chips) chips.innerHTML = settings.materialPresets.map((m) => `<button type="button" class="quick-chip" data-text="${escapeHtml(m)}">+ ${escapeHtml(m)}</button>`).join("");
-        if (list) {
-          list.innerHTML = settings.materialPresets.map((m, i) => `<span class="chip">${escapeHtml(m)} <button type="button" data-del-preset="${i}" style="border:none;background:none;min-height:auto;padding:0 0 0 6px;color:inherit;">✕</button></span>`).join("");
+        const presets = Array.isArray(settings.materialPresets) && settings.materialPresets.length
+          ? settings.materialPresets
+          : [...DEFAULT_MATERIAL_PRESETS];
+
+        const select = el("selectMaterialPreset");
+        if (select) {
+          const prev = select.value;
+          select.innerHTML = presets.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+          if (presets.includes(prev)) select.value = prev;
         }
+
+        const chips = el("materialChips");
+        if (chips) {
+          chips.innerHTML = presets.map((p) => `<button type="button" class="quick-chip" data-text="${escapeHtml(p)}">+ ${escapeHtml(p)}</button>`).join("");
+        }
+
+        const list = el("materialPresetList");
+        if (list) {
+          list.innerHTML = presets.map((p, idx) => `<span class="chip" style="gap:6px;">${escapeHtml(p)} <button type="button" data-del-preset="${idx}" style="min-height:auto;padding:0 4px;border:none;background:transparent;color:var(--danger);font-size:0.85rem;">✕</button></span>`).join("");
+        }
+      }
+
+      function calcNetHoursQuarter(startStr, endStr, pauseHours) {
+        if (!startStr || !endStr) return 0;
+        const [sh, sm] = String(startStr).split(":").map(Number);
+        const [eh, em] = String(endStr).split(":").map(Number);
+        if ([sh, sm, eh, em].some((n) => Number.isNaN(n))) return 0;
+        let diffMinutes = (eh * 60 + em) - (sh * 60 + sm);
+        if (diffMinutes < 0) diffMinutes += 24 * 60;
+        const rawHours = diffMinutes / 60 - (Number(pauseHours) || 0);
+        if (rawHours <= 0) return 0;
+        return Math.round(rawHours * 4) / 4;
       }
 
       function updateLiveCalc() {
@@ -532,8 +660,180 @@
         const list = el("entryList");
         if (!list) return;
         list.innerHTML = filtered.length
-          ? filtered.map((e) => `<article class="entry-card"><div class="entry-header"><strong>${escapeHtml(e.project)}</strong><span class="muted">${escapeHtml(e.date)} · ${escapeHtml(e.projectFileNo)}</span></div><div class="muted">${escapeHtml(e.invoiceRecipient)}</div><div>${escapeHtml(e.notes)}</div></article>`).join("")
+          ? filtered.map((e) => {
+              const eNet = calcNetHoursQuarter(e.start, e.end, e.pause ?? 0).toFixed(2).replace(".", ",");
+              const isActive = editingId === e.id;
+              return `<article class="entry-card" style="${isActive ? "border:2px solid var(--primary);" : ""}">
+                <div class="entry-header">
+                  <strong>${escapeHtml(e.project)}</strong>
+                  <span class="muted">${escapeHtml(e.date)} · ${escapeHtml(e.projectFileNo)}</span>
+                </div>
+                <div class="muted">${escapeHtml(e.invoiceRecipient)}${e.geselle ? ` · Gesellen: ${escapeHtml(e.geselle)}` : ""}${e.helfer && e.helfer !== "Ohne Helfer" ? ` · Helfer: ${escapeHtml(e.helfer)}` : ""} · ${eNet} h</div>
+                <div style="margin:6px 0;">${escapeHtml(e.notes)}</div>
+                ${e.material ? `<div class="muted">Material: ${escapeHtml(e.material)}</div>` : ""}
+                <div class="row" style="margin-top:8px;">
+                  <button type="button" class="quick-chip" data-edit-id="${escapeHtml(e.id)}">✏️ Bearbeiten</button>
+                  <button type="button" class="quick-chip" data-delete-id="${escapeHtml(e.id)}" style="color:var(--danger);border-color:var(--danger);">🗑️ Löschen</button>
+                </div>
+              </article>`;
+            }).join("")
           : `<div class="empty-state">Keine Einträge vorhanden.</div>`;
+        checkBackupBanner();
+      }
+
+      // Stechuhr
+      function renderTimerState() {
+        const timer = safeParseJson(localStorage.getItem(STORAGE_TIMER), null);
+        const status = el("timerStatus");
+        if (!status) return;
+        if (timer?.startIso) {
+          const d = new Date(timer.startIso);
+          status.textContent = `Läuft seit ${formatTime(d)}`;
+        } else {
+          status.textContent = "Gestoppt";
+        }
+      }
+
+      el("btnTimerStart")?.addEventListener("click", () => {
+        const now = new Date();
+        localStorage.setItem(STORAGE_TIMER, JSON.stringify({ startIso: now.toISOString() }));
+        if (el("inputStart")) el("inputStart").value = formatTime(now);
+        updateLiveCalc();
+        renderTimerState();
+      });
+
+      el("btnTimerStop")?.addEventListener("click", () => {
+        const timer = safeParseJson(localStorage.getItem(STORAGE_TIMER), null);
+        const now = new Date();
+        if (timer?.startIso && el("inputStart")) el("inputStart").value = formatTime(new Date(timer.startIso));
+        if (el("inputEnd")) el("inputEnd").value = formatTime(now);
+        localStorage.removeItem(STORAGE_TIMER);
+        updateLiveCalc();
+        renderTimerState();
+      });
+
+      // Backup, CSV & PDF
+      el("btnOpenBackup")?.addEventListener("click", () => {
+        const p = el("backupPanel");
+        if (p) p.style.display = p.style.display === "none" ? "block" : "none";
+      });
+      el("btnCloseBackup")?.addEventListener("click", () => {
+        if (el("backupPanel")) el("backupPanel").style.display = "none";
+      });
+      const doJsonExport = () => {
+        downloadFile(`stundenzettel-backup-${todayIso()}.json`, JSON.stringify({ settings, entries }, null, 2), "application/json");
+        localStorage.setItem(STORAGE_LAST_BACKUP, String(Date.now()));
+        checkBackupBanner();
+      };
+      el("btnExportJson")?.addEventListener("click", doJsonExport);
+      el("btnBackupBannerNow")?.addEventListener("click", doJsonExport);
+      el("inputImportJson")?.addEventListener("change", (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const data = safeParseJson(String(reader.result || ""), null);
+          if (data && Array.isArray(data.entries)) {
+            entries = data.entries;
+            if (data.settings) Object.assign(settings, data.settings);
+            saveSettings();
+            saveEntries();
+            populateEmployees();
+            renderMaterialPresets();
+            renderAll();
+          }
+        };
+        reader.readAsText(file);
+        ev.target.value = "";
+      });
+
+      el("btnExportCsv")?.addEventListener("click", () => {
+        const header = ["Datum", "Projektakte", "Belegnummer", "Kunde", "Adresse", "Geselle", "Helfer", "Start", "Ende", "Pause", "Netto(h)", "Fahrtzeit(h)", "Tätigkeit", "Material"];
+        const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = entries.map((e) => [
+          e.date, e.projectFileNo, e.receiptNo, e.project, e.invoiceRecipient, e.geselle, e.helfer,
+          e.start, e.end, e.pause, calcNetHoursQuarter(e.start, e.end, e.pause).toFixed(2).replace(".", ","),
+          String(e.travelHours ?? 0).replace(".", ","), e.notes, e.material
+        ].map(escCsv).join(";"));
+        downloadFile(`stundenzettel-${todayIso()}.csv`, "\uFEFF" + [header.join(";"), ...rows].join("\n"), "text/csv;charset=utf-8");
+      });
+
+      el("btnPrintPdf")?.addEventListener("click", () => window.print());
+
+      // Spracheingabe (Schnelldiktat + einzelne Felder)
+      function startVoice(onResult) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const status = el("voiceStatus");
+        if (!SR) {
+          if (status) status.textContent = "Spracherkennung wird von diesem Browser nicht unterstützt.";
+          return;
+        }
+        const rec = new SR();
+        rec.lang = "de-DE";
+        rec.interimResults = false;
+        if (status) status.textContent = "Hört zu…";
+        rec.onresult = (ev) => {
+          const text = ev.results?.[0]?.[0]?.transcript || "";
+          if (status) status.textContent = text ? `Erkannt: ${text}` : "";
+          onResult(text);
+        };
+        rec.onerror = () => { if (status) status.textContent = "Diktat fehlgeschlagen oder abgebrochen."; };
+        rec.start();
+      }
+
+      el("btnVoiceQuick")?.addEventListener("click", () => {
+        startVoice((text) => {
+          const parts = text.split(/,|;|\bund\b/i).map((s) => s.trim()).filter(Boolean);
+          if (parts[0] && el("inputProjectFileNo")) el("inputProjectFileNo").value = parts[0];
+          if (parts[1] && el("inputProject")) el("inputProject").value = parts[1];
+          if (parts[2] && el("inputInvoiceRecipient")) el("inputInvoiceRecipient").value = parts[2];
+        });
+      });
+
+      document.addEventListener("click", (ev) => {
+        const vBtn = ev.target.closest?.(".voice-field-btn");
+        if (vBtn?.dataset?.target) {
+          const target = el(vBtn.dataset.target);
+          if (target) startVoice((text) => { target.value = target.value ? `${target.value} ${text}` : text; });
+          return;
+        }
+        const editBtn = ev.target.closest?.("[data-edit-id]");
+        if (editBtn) {
+          const found = entries.find((item) => item.id === editBtn.dataset.editId);
+          loadEntryIntoForm(found);
+          return;
+        }
+        const delBtn = ev.target.closest?.("[data-delete-id]");
+        if (delBtn) {
+          entries = entries.filter((item) => item.id !== delBtn.dataset.deleteId);
+          if (editingId === delBtn.dataset.deleteId) clearForm();
+          saveEntries();
+          renderAll();
+        }
+      });
+
+      el("btnResetForm")?.addEventListener("click", clearForm);
+
+      // Unterschrift-Canvas
+      const sigCanvas = el("signatureCanvas");
+      if (sigCanvas) {
+        const ctx = sigCanvas.getContext("2d");
+        let drawing = false;
+        const pos = (ev) => {
+          const r = sigCanvas.getBoundingClientRect();
+          const pt = ev.touches ? ev.touches[0] : ev;
+          return { x: (pt.clientX - r.left) * (sigCanvas.width / r.width), y: (pt.clientY - r.top) * (sigCanvas.height / r.height) };
+        };
+        const start = (ev) => { drawing = true; const p = pos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); ev.preventDefault(); };
+        const move = (ev) => { if (!drawing) return; const p = pos(ev); ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = "#0f172a"; ctx.lineTo(p.x, p.y); ctx.stroke(); ev.preventDefault(); };
+        const stop = () => { drawing = false; };
+        sigCanvas.addEventListener("mousedown", start);
+        sigCanvas.addEventListener("mousemove", move);
+        window.addEventListener("mouseup", stop);
+        sigCanvas.addEventListener("touchstart", start, { passive: false });
+        sigCanvas.addEventListener("touchmove", move, { passive: false });
+        window.addEventListener("touchend", stop);
+        el("btnClearSignature")?.addEventListener("click", () => ctx.clearRect(0, 0, sigCanvas.width, sigCanvas.height));
       }
 
       el("btnThemeToggle")?.addEventListener("click", () => {
@@ -554,14 +854,32 @@
         if (!settings[role].includes(name)) settings[role].push(name);
         saveSettings();
         populateEmployees();
-        el(role === "helpers" ? "selectHelfer" : "selectGeselle").value = name;
+        if (role === "helpers") {
+          selectedHelfer = selectedHelfer.filter((n) => n !== "Ohne Helfer");
+          if (!selectedHelfer.includes(name)) selectedHelfer.push(name);
+        } else if (!selectedGesellen.includes(name)) {
+          selectedGesellen.push(name);
+        }
         renderSelectedEmployees();
         el("inputNewColleagueName").value = "";
         el("colleaguePanel").style.display = "none";
       });
 
-      el("selectGeselle")?.addEventListener("change", renderSelectedEmployees);
-      el("selectHelfer")?.addEventListener("change", renderSelectedEmployees);
+      el("selectGeselle")?.addEventListener("change", addSelectedGeselle);
+      el("selectHelfer")?.addEventListener("change", addSelectedHelfer);
+      el("btnAddGeselle")?.addEventListener("click", addSelectedGeselle);
+      el("btnAddHelfer")?.addEventListener("click", addSelectedHelfer);
+      el("selectedEmployees")?.addEventListener("click", (ev) => {
+        const gIdx = ev.target?.dataset?.delGeselle;
+        const hIdx = ev.target?.dataset?.delHelfer;
+        if (gIdx !== undefined) {
+          selectedGesellen.splice(Number(gIdx), 1);
+          renderSelectedEmployees();
+        } else if (hIdx !== undefined) {
+          selectedHelfer.splice(Number(hIdx), 1);
+          renderSelectedEmployees();
+        }
+      });
       ["inputStart", "inputEnd", "inputPause", "inputTravel"].forEach((id) => el(id)?.addEventListener("input", updateLiveCalc));
 
       el("btnToggleMaterialPresetMenu")?.addEventListener("click", () => {
@@ -617,28 +935,43 @@
         if (!el("inputProjectFileNo")?.value.trim()) missing.push("Projektakten-Nummer");
         if (!el("inputProject")?.value.trim()) missing.push("Baustelle / Kunde");
         if (!el("inputInvoiceRecipient")?.value.trim()) missing.push("Rechnungsempfänger / Adresse");
-        if (!el("selectGeselle")?.value) missing.push("Geselle");
-        if (!el("selectHelfer")?.value) missing.push("Helfer");
+        if (!selectedGesellen.length) missing.push("Geselle");
+        if (!selectedHelfer.length) missing.push("Helfer");
         if (!el("inputNotes")?.value.trim()) missing.push("Tätigkeit / Beschreibung");
         if (missing.length) {
           showFormError(`Bitte ausfüllen: ${missing.join(", ")}.`);
           return;
         }
         showFormError("");
-        entries.unshift({
-          id: String(Date.now()),
+        const payload = {
+          id: editingId || String(Date.now()),
           date: el("inputDate").value,
           projectFileNo: el("inputProjectFileNo").value.trim(),
           receiptNo: el("inputReceiptNo").value.trim(),
           project: el("inputProject").value.trim(),
           invoiceRecipient: el("inputInvoiceRecipient").value.trim(),
+          customerEmail: el("inputCustomerEmail").value.trim(),
+          geselle: selectedGesellen.join(", "),
+          helfer: selectedHelfer.join(", "),
+          gesellen: [...selectedGesellen],
+          helferList: [...selectedHelfer],
           notes: el("inputNotes").value.trim(),
+          material: el("inputMaterial").value.trim(),
           start: el("inputStart").value,
           end: el("inputEnd").value,
           pause: Number(el("inputPause").value || 0),
-          travelHours: Number(el("inputTravel").value || 0)
-        });
+          travelHours: Number(el("inputTravel").value || 0),
+          disposal: Boolean(el("disposalToggle")?.checked),
+          customerAbsent: Boolean(el("customerAbsentToggle")?.checked)
+        };
+        if (editingId) {
+          const idx = entries.findIndex((item) => item.id === editingId);
+          if (idx >= 0) entries[idx] = payload;
+        } else {
+          entries.unshift(payload);
+        }
         saveEntries();
+        clearForm();
         renderAll();
       });
 
@@ -649,6 +982,7 @@
       if (el("inputDate") && !el("inputDate").value) el("inputDate").value = todayIso();
       populateEmployees();
       renderMaterialPresets();
+      renderTimerState();
       updateLiveCalc();
       renderAll();
     })();
