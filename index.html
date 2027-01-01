@@ -265,6 +265,11 @@
         padding: 5px 8px;
         font-size: 10pt;
       }
+      /* Leere Felder in der PDF komplett leer lassen (keine grauen Beispiel-Platzhalter) */
+      input::placeholder,
+      textarea::placeholder {
+        color: transparent !important;
+      }
       textarea { min-height: 60px; }
       .signature-canvas { height: 110px; border: 1px solid #94a3b8; }
       .chip { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #cbd5e1; }
@@ -423,9 +428,9 @@
         </label>
         <div class="quick-chips" data-target="inputNotes">
           <button type="button" class="quick-chip" data-text="Aufmaß">+ Aufmaß</button>
-          <button type="button" class="quick-chip" data-text="Montage">+ Montage</button>
-          <button type="button" class="quick-chip" data-text="Demontage">+ Demontage</button>
-          <button type="button" class="quick-chip" data-text="Ausrichten">+ Ausrichten</button>
+        <div class="muted">
+          Arbeitszeit (abzgl. Pause): <strong id="liveNetHours">0,00 h</strong>
+          · Gesamt (abzgl. Pause &amp; An-/Abfahrt): <strong id="liveWorkWithoutTravel">0,00 h</strong>
         </div>
 
         <label>
@@ -695,7 +700,10 @@
 
       function updateLiveCalc() {
         const net = calcNetHoursQuarter(el("inputStart")?.value, el("inputEnd")?.value, el("inputPause")?.value ?? 0);
+        const travel = Number(el("inputTravel")?.value ?? 0);
+        const netWithoutTravel = Math.max(0, net - travel);
         if (el("liveNetHours")) el("liveNetHours").textContent = `${net.toFixed(2).replace(".", ",")} h`;
+        if (el("liveWorkWithoutTravel")) el("liveWorkWithoutTravel").textContent = `${netWithoutTravel.toFixed(2).replace(".", ",")} h`;
       }
 
       function showFormError(msg) {
