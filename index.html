@@ -212,6 +212,63 @@
 
     .toggle-row { display: flex; align-items: center; gap: 8px; font-weight: 600; }
     .toggle-row input[type="checkbox"] { width: auto; min-height: auto; }
+
+    /* Saubere Kunden-PDF (@media print) */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+      .app-container {
+        max-width: 100%;
+        padding: 0;
+        gap: 10px;
+      }
+      .card, .topbar {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        padding: 12px !important;
+        break-inside: avoid;
+      }
+      /* Bedienelemente, Diktier-Buttons, Listen & KPIs ausblenden */
+      .topbar-actions,
+      #backupBanner,
+      #backupPanel,
+      #timerRow,
+      #voiceScanRow,
+      #scanDebugDetails,
+      .voice-field-btn,
+      #btnAddGeselle,
+      #btnAddHelfer,
+      #btnToggleColleaguePanel,
+      #colleaguePanel,
+      .quick-chips,
+      #btnToggleMaterialPresetMenu,
+      #materialQtyRow,
+      #materialPresetMenu,
+      #formActionsRow,
+      #btnClearSignature,
+      #kpiSection,
+      #entriesSection,
+      #formError {
+        display: none !important;
+      }
+      /* Eingabefelder wie gedruckte Zeilen darstellen */
+      input, select, textarea {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        min-height: 32px;
+        padding: 5px 8px;
+        font-size: 10pt;
+      }
+      textarea { min-height: 60px; }
+      .signature-canvas { height: 110px; border: 1px solid #94a3b8; }
+      .chip { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #cbd5e1; }
+    }
   </style>
 </head>
 <body>
@@ -259,7 +316,7 @@
     </section>
 
     <section class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+      <div class="row" id="timerRow" style="justify-content:space-between;margin-bottom:10px;">
         <div>
           <strong>Stechuhr</strong>
           <span class="muted" id="timerStatus" style="margin-left:8px;">Gestoppt</span>
@@ -270,7 +327,7 @@
         </div>
       </div>
 
-      <div class="row" style="margin-bottom:12px;">
+      <div class="row" id="voiceScanRow" style="margin-bottom:12px;">
         <button type="button" id="btnVoiceQuick">Schnelldiktat (Projekt, Kunde, Adresse)</button>
         <label style="flex-direction:row;align-items:center;cursor:pointer;margin:0;">
           <span class="chip" style="padding:8px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);font-size:0.9rem;">📷 Auftrag scannen</span>
@@ -382,7 +439,7 @@
           <textarea id="inputMaterial" placeholder="z. B. 12x Ankerbolzen M10"></textarea>
         </label>
 
-        <div class="row" style="gap:8px;flex-wrap:wrap;">
+        <div class="row" id="materialQtyRow" style="gap:8px;flex-wrap:wrap;">
           <select id="selectMaterialPreset" style="flex:1;min-width:170px;"></select>
           <input type="number" id="inputMaterialQty" step="0.5" min="0.5" value="1" style="width:90px;" />
           <select id="selectMaterialUnit" style="width:95px;">
@@ -408,7 +465,7 @@
           <div id="materialPresetList" class="chip-row"></div>
         </div>
 
-        <div class="row" style="justify-content:flex-end;">
+        <div class="row" id="formActionsRow" style="justify-content:flex-end;">
           <button type="button" id="btnResetForm">Formular leeren</button>
           <button type="submit" class="primary">Eintrag speichern</button>
         </div>
@@ -434,14 +491,14 @@
       <canvas id="signatureCanvas" class="signature-canvas"></canvas>
     </section>
 
-    <section class="kpi-grid">
+    <section class="kpi-grid" id="kpiSection">
       <div class="kpi-card"><div class="muted">Netto-Arbeitszeit</div><div class="kpi-value" id="kpiNetHours">0,00 h</div></div>
       <div class="kpi-card"><div class="muted">Fahrtzeit</div><div class="kpi-value" id="kpiTravelHours">0,00 h</div></div>
       <div class="kpi-card"><div class="muted">Gesamtstunden</div><div class="kpi-value" id="kpiTotalHours">0,00 h</div></div>
       <div class="kpi-card"><div class="muted">Einträge</div><div class="kpi-value" id="kpiEntryCount">0</div></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="entriesSection">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
         <strong>Erfasste Einträge</strong>
         <input type="search" id="inputSearchEntries" placeholder="Suchen nach Kunde, Projekt, Akte..." style="max-width:320px;" />
