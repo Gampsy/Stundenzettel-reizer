@@ -245,6 +245,9 @@
       #btnAddHelfer,
       #btnToggleColleaguePanel,
       #colleaguePanel,
+      #selectGeselle,
+      #selectHelfer,
+      #selectedEmployees button,
       .quick-chips,
       #btnToggleMaterialPresetMenu,
       #materialQtyRow,
@@ -417,7 +420,11 @@
           <label>Fahrtzeit (Std.)<input type="number" id="inputTravel" step="0.25" min="0" value="0.5" /></label>
         </div>
 
-        <div class="muted">Live-Berechnung: <strong id="liveNetHours">0,00 h</strong></div>
+        <div class="muted" style="padding:8px 10px;border-radius:var(--radius-sm);background:var(--surface-alt);border:1px solid var(--border-light);">
+          <strong>Arbeitszeit (abzgl. Pause):</strong> <strong id="liveNetHours">0,00 h</strong>
+          &nbsp;·&nbsp;
+          <strong>Gesamt (abzgl. Pause &amp; An-/Abfahrt):</strong> <strong id="liveWorkWithoutTravel">0,00 h</strong>
+        </div>
 
         <label>
           <span class="row" style="justify-content:space-between;width:100%;">
@@ -428,9 +435,9 @@
         </label>
         <div class="quick-chips" data-target="inputNotes">
           <button type="button" class="quick-chip" data-text="Aufmaß">+ Aufmaß</button>
-        <div class="muted">
-          Arbeitszeit (abzgl. Pause): <strong id="liveNetHours">0,00 h</strong>
-          · Gesamt (abzgl. Pause &amp; An-/Abfahrt): <strong id="liveWorkWithoutTravel">0,00 h</strong>
+          <button type="button" class="quick-chip" data-text="Montage">+ Montage</button>
+          <button type="button" class="quick-chip" data-text="Demontage">+ Demontage</button>
+          <button type="button" class="quick-chip" data-text="Ausrichten">+ Ausrichten</button>
         </div>
 
         <label>
